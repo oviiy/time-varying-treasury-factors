@@ -6,8 +6,9 @@
 
 - [Research proposal](supervisor-research-proposal.html)：沿用上一版格式，可离线打开，含完整公式和初步结论。
 - [LaTeX 源文件](supervisor-research-proposal.tex)：可编辑公式与正文；排版预览是 HTML，本机未编译此源文件。
-- [九页汇报 slides](presentation/treasury-factors-monthly-proposal.pptx)：沿用原九页版式，包含可编辑结果表、图表和 speaker notes。
-- [汇报讲稿](presentation/talking-points.html)。
+- [新版学术风格 slides](presentation/treasury-factors-academic-final.pptx)：九页，含规范公式、可编辑结果表、实际 bootstrap 零假设分布图和 speaker notes。
+- [新版汇报讲稿](presentation/academic-talking-points.html)。
+- [上一版 slides](presentation/treasury-factors-monthly-proposal.pptx) 和 [对应讲稿](presentation/talking-points.html)：保留对照。
 - [此前确认的中文 working proposal](working-proposal-review.md)：保留会议讨论依据，正式排版与数值以以上新版为准。
 
 主要参考文献：Diebold and Li（2006）、Bai（2003）、Su and Wang（2017）。
@@ -43,6 +44,8 @@ python tool/check_replication.py
 生成 proposal：`python tool/write_research_proposal.py`，另需 Matplotlib，仅用于公式排版。该命令同时生成 slides 所用公式。生成 slides：使用已配置的 Artifact Tool Node 环境运行 `node tool/build_slides.mjs presentation/new-version.pptx`，设置 `RUNTIME_NODE_MODULES`、`RUNTIME_PYTHON` 和 `PRESENTATIONS_SKILL_DIR` 为运行环境路径。新输出名称避免覆盖已交付 PPTX。文稿样式保存在 `tool/proposal_style.css`，原九页模板保存在 `presentation/template/supervisor-template.pptx`；生成文稿和 slides 不依赖本地 archive。
 
 ## 清理与归档
+
+新版 slides 的生成入口为 `tool/build_academic_slides.mjs`，使用同一组运行环境变量；先运行 `python tool/write_research_proposal.py --equations-only` 生成公式，再运行 `node tool/build_academic_slides.mjs presentation/new-academic-version.pptx`。图中分布直接来自已保留的 9,999 次五因子 bootstrap 统计量，未改变原有估计结果。
 
 `references/` 保留导师 Word 建议、Su–Wang 原文和 JKV 示例；`data/`、`results/`、`tool/` 保留当前复现材料。
 
