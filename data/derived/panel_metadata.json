@@ -1,0 +1,39 @@
+{
+  "start_month": "2006-09",
+  "end_month": "2026-08",
+  "T": 240,
+  "N": 17,
+  "first_observation_date": "2006-09-29",
+  "last_observation_date": "2026-08-31",
+  "maturity_months": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    30,
+    36,
+    48,
+    60,
+    72,
+    84,
+    96,
+    108,
+    120
+  ],
+  "units": "percentage points per annum, mixed published conventions",
+  "short_end_rule": "3M=DGS3MO; 6M=DGS6MO; 9M=(6M+GSW 12M)/2, throughout the sample",
+  "long_end_rule": "12M+ continuously compounded Svensson zero yields",
+  "month_end_rule": "last available GSW parameter row in each month; FRED same date or latest earlier date in same month",
+  "gsw_max_annual_validation_error_pp": 5.001410318117294e-05,
+  "fred_prior_date_counts": {
+    "3": 0,
+    "6": 0
+  },
+  "missing_yields": 0,
+  "sha256": "80cc85f27f8bcc2b8d138eb10cefe019231611cc9477bd72dc3b9df89dfb533c",
+  "construction_note": "Standalone panel: no 2009/2010 splice; 2010 in JKV refers to the start of its extension, not the start of this short-end rule."
+}

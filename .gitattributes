@@ -1,0 +1,10 @@
+# Preserve downloaded source bytes so provenance hashes survive checkout.
+data/raw/* -text
+data/derived/*.csv -text
+
+# Preserve document bytes on every platform.
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.npy binary
+*.npz binary

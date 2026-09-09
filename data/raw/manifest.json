@@ -1,0 +1,26 @@
+[
+  {
+    "file": "feds200628.csv",
+    "url": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv",
+    "source": "downloaded",
+    "retrieved_or_copied_utc": "2026-09-09T05:09:48.655927+00:00",
+    "sha256": "813fc140725c0695d60da5309aacecc8a88d88f8c61c09c6577b4044a62fcbac",
+    "bytes": 16639239
+  },
+  {
+    "file": "dgs3mo.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+    "source": "downloaded",
+    "retrieved_or_copied_utc": "2026-09-09T05:09:49.035328+00:00",
+    "sha256": "504030af381b2ee828c3012ba91dcc9ea7cdbbcaa3297026acd500ed9c4b4e44",
+    "bytes": 186343
+  },
+  {
+    "file": "dgs6mo.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS6MO",
+    "source": "downloaded",
+    "retrieved_or_copied_utc": "2026-09-09T05:09:49.232233+00:00",
+    "sha256": "451e6f07c0fa505417fbfc68e0378f739f21741972757a4db3807a15ded47da4",
+    "bytes": 186399
+  }
+]

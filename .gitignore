@@ -1,0 +1,22 @@
+# Recoverable local history is not a current deliverable.
+archive/
+# Machine-specific dependency junction and temporary renders.
+.pptx-build/node_modules/
+.pptx-build/*render*/
+.codex-finalizer/*candidate*
+__pycache__/
+*.pyc
+tmp/
+.build/
+.chart-data-*/
+.env
+.env.*
+!.env.example
+
+# Local LaTeX compilation byproducts.
+*.aux
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk

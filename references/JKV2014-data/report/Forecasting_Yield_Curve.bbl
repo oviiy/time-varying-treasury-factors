@@ -1,0 +1,15 @@
+\begin{thebibliography}{1}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Jungbacker et~al.(2014)Jungbacker, Koopman, and van~der Wel]{JKV2014}
+Borus Jungbacker, Siem~Jan Koopman, and Michel van~der Wel.
+\newblock Smooth dynamic factor analysis with application to the {US} term
+  structure of interest rates.
+\newblock \emph{Journal of Applied Econometrics}, 29\penalty0 (1):\penalty0
+  65--90, 2014.
+
+\end{thebibliography}

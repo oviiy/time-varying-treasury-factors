@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "weighted SVD equivalence",
+    "factor and loading normalization",
+    "kernel convolution numerical integration",
+    "bias and variance explicit sums",
+    "constant-space noiseless example",
+    "time-varying rank-three fixed-rank-four counterexample",
+    "240 consecutive months and 17 complete yields",
+    "short-end interpolation and source equality",
+    "raw source SHA-256 checks"
+  ],
+  "scope": "Arithmetic and provenance checks; not statistical size validation or author-code replication."
+}

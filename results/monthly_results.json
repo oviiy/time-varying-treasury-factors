@@ -1,0 +1,118 @@
+{
+  "sample": {
+    "T": 240,
+    "N": 17,
+    "start": "2006-09-29",
+    "end": "2026-08-31",
+    "h": 0.1707615541417174,
+    "Th_months": 40.98277299401217,
+    "maturity_columns": [
+      "m3",
+      "m6",
+      "m9",
+      "m12",
+      "m15",
+      "m18",
+      "m21",
+      "m24",
+      "m30",
+      "m36",
+      "m48",
+      "m60",
+      "m72",
+      "m84",
+      "m96",
+      "m108",
+      "m120"
+    ]
+  },
+  "tests": [
+    {
+      "M": 0.0003640805154273145,
+      "bias": 0.0035937842599817887,
+      "variance": 1.8180617543985972e-06,
+      "J": 107.74862166192449,
+      "R": 3,
+      "B": 9999,
+      "seed": 20170003,
+      "exceedances": 0,
+      "bootstrap_p_paper": 0.0,
+      "bootstrap_p_add_one": 0.0001,
+      "critical_95": 4.774158301476852,
+      "critical_90": 3.7751345709850432,
+      "critical_99": 6.868927159534356,
+      "reject_1pct": true,
+      "static_residual_mse": 0.0006542165753541281,
+      "local_residual_mse": 0.00026444036970198523,
+      "static_variance_share": 0.9993430461167992,
+      "local_residual_lag1_median": 0.598305167673292
+    },
+    {
+      "M": 4.5231053269304686e-05,
+      "bias": 0.0010959082503704152,
+      "variance": 1.0325021873001319e-07,
+      "J": 54.14957239072594,
+      "R": 4,
+      "B": 9999,
+      "seed": 20170004,
+      "exceedances": 0,
+      "bootstrap_p_paper": 0.0,
+      "bootstrap_p_add_one": 0.0001,
+      "critical_95": 8.103927059597671,
+      "critical_90": 6.7200834428950875,
+      "critical_99": 11.320243865827953,
+      "reject_1pct": true,
+      "static_residual_mse": 9.647170484675763e-05,
+      "local_residual_mse": 4.624363537793462e-05,
+      "static_variance_share": 0.9999031246478526,
+      "local_residual_lag1_median": 0.45458061401785627
+    },
+    {
+      "M": 1.1331470148665537e-05,
+      "bias": 0.000397353551015852,
+      "variance": 1.9802247175581278e-08,
+      "J": 30.103868373310412,
+      "R": 5,
+      "B": 9999,
+      "seed": 20170005,
+      "exceedances": 841,
+      "bootstrap_p_paper": 0.08410841084108411,
+      "bootstrap_p_add_one": 0.0842,
+      "critical_95": 33.27325048355409,
+      "critical_90": 29.11301872012999,
+      "critical_99": 41.28523330557577,
+      "reject_1pct": false,
+      "static_residual_mse": 2.1751539517299436e-05,
+      "local_residual_mse": 1.2228386007197369e-05,
+      "static_variance_share": 0.9999781574498571,
+      "local_residual_lag1_median": 0.12480561212549203
+    }
+  ],
+  "decisions": {
+    "alpha": 0.01,
+    "p_question_1": 0.0001,
+    "p_question_2": 0.0842,
+    "p_overall": 0.0842,
+    "question_2_rejected": false,
+    "overall_chain_passed": false
+  },
+  "fixed_approximation_of_local_three_factor_common": [
+    {
+      "fixed_R": 3,
+      "mean_squared_gap": 0.00035050359605032905,
+      "unexplained_common_percent": 0.035206362766813895
+    },
+    {
+      "fixed_R": 4,
+      "mean_squared_gap": 2.631891316854508e-05,
+      "unexplained_common_percent": 0.002643605415412124
+    },
+    {
+      "fixed_R": 5,
+      "mean_squared_gap": 3.5779424098638924e-06,
+      "unexplained_common_percent": 0.0003593867220191057
+    }
+  ],
+  "method": "Su-Wang feasible J, p.92; Section 4.6 Gaussian covariance bootstrap, epsilon=0.01; first-maturity sign convention; Sigma_F_hat=F_hat.T@F_hat/T",
+  "qualification": "New equation-based implementation. Large-N and martingale-error assumptions are not certified by this monthly N=17 application. A.9 is an asymptotic assumption, not proven by these sample results."
+}
