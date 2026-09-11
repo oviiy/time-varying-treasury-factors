@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath, amsthm, amssymb}
+
+\title{Are Factor Models with Time-Invariant Loadings Adequate for Yield Curves?}
+\author{Junhui Qian, Xihao Wang}
+
+
+\date{September 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\tau=(\tau_1,\ldots, \tau_m)'$ be a vector of maturities and $\beta_t=(\beta_{1t},\ldots,\beta_{dt})'$ be a vector of factors. Both $m$ and $d$ are positive integers, and $d$ is usually much smaller than $m$.
+
+The existing parametric models of yield curves take the following form:
+\begin{equation}\label{eq.model}
+  y_t(\tau_i) = w(\tau_i)'\beta_t + \varepsilon_t(\tau_i), \ i=1,\ldots,m, \ t=1,\ldots, T.
+\end{equation}
+Here, $y_t(\tau_i)$ is the yield at time $t$ for the $i$-th maturity $\tau_i$. $\beta_t$ and $w(\tau_i)$ are $d$-by-1 vector of factors and their loadings, respectively. Their inner product is the \emph{signal} of the yield curves. And $\varepsilon_t(\tau_i)$ are the noise or error processes for each maturity.
+
+This general framework encompasses models of Diebold and Li (2006), Bowsher and Meeks (2008), Jungbaker et al. (2014), Almeida et al. (2017), among others.
+
+This framework assumes that the loading matrix $W$ is time-invariant. From the standpoint of fitting the yield curves, this framework is no doubt adequate. If the goodness of fit is not satisfactory, then additional factors can be incorporated into the model. For example, Svensson (1994) improves on Nelson and Siegel (1987) by introducing a fourth factor. From the standpoint of theoretical understanding of the yield-curve evolutions, the time-invariant loading matrix may be over restrictive a priori and requires empirical justification.
+
+In this paper, we apply the test for constancy of factor loadings developed by Su and Wang (2017) to the empirical modeling of yield curves. We find that ...
+
+
+
+Allowing the loading matrix to change over time necessarily increases model complexity.
+
+A practical consequence of using too many factors (overfitting) may be the poor performance of out-of-sample forecasting.
+
+\section{The Model and the Specification Test}
+
+Consider the following unrestricted model,
+\[y_{it} = w_{it}'\beta_t + \varepsilon_{it},\]
+where $y_{it}=y_t(\tau_i)$, $w_{it}=w_t(\tau_i)$, and $\varepsilon_{it}=\varepsilon_t(\tau_i)$. Note that the loading function $w_t(\cdot)$ is time-varying. The restricted model is (\ref{eq.model}), which can be rewritten as
+\[y_{it} = w_{it_0}'\beta_t + \varepsilon_{it},\]
+where the factor loadings remain constant over time. We formulate the null and alternative hypotheses as
+\begin{eqnarray*}
+H_0: & w_{it} = w_{it_0} \mbox{for all}\ (i,t), \\
+H_1: & w_{it} \neq w_{it_0} \mbox{for some}\ (i,t).
+\end{eqnarray*}
+
+For unrestricted estimation,
+Su and Wang (2017, SW hereafter) propose a local PCA method based on kernel smoothing. Let $K(\cdot)$ be a kernel function, $h$ a bandwidth parameter, and denote $K_h(x)=K(x/h)/h$. We jointly estimate $w_{it}$ and $\beta_t$ by solving:
+\[\min_{\{w_{ir}\},\{\beta_t\}} \frac{1}{NT}\sum_{i=1}^{N}\sum_{t=1}^{T}\left(y_{it}-w_{ir}'\beta_t\right)^2K_h\left((t-r)/T\right).\]
+Note that $w_{it}$ and $\beta_t$ are not identifiable individually. But their product $C_{it}=w_{it}'\beta_t$ can be consistently estimated, and the estimator $\hat{C}_{it}=\hat{w}_{it}'\hat{\beta}_{t}$ has a standard normal limiting distribution (Theorem 3.4, SW). Denote the restricted estimator of $w_{it_0}$ and $\beta_t$ by $\tilde{w}_{it_0}$ and $\tilde{\beta}_{t}$, respectively. SW's the test statistic $J_{NT}$ is obtained by centering and scaling the quadratic distance between restricted and unrestricted estimators of $C_{it}$,
+$\frac{1}{NT}\sum_{i=1}^{N}\sum_{t=1}^{T}\left( \hat{w}_{it}'\hat{\beta}_{t} - \tilde{w}_{it}'\tilde{\beta}_{t}\right)^2$. The $J_{NT}$ statistic has a $N(0,1)$ limiting distribution. For practical applications, SW also proposes a bootstrap procedure.
+
+Since the test is conducted with a given number of factors, $d$, the rejection of $H_0$ means that the yield curve data cannot be adequately characterized by a constant-loading factor model with $f\le d$ factors. To see this, note that a low-dimensional factor structure can always be rewritten as a higher-dimensional factor structure. In other words, if a yield curve can be characterized by a low-dimensional constant-loading factor structure, then there exists a higher-dimensional constant-loading factor structure that can adequately characterize the curve. The contrapositive proposition leads to the following:
+
+\paragraph{Proposition 1:} Let $f\le d$. If $H_0$ is rejected for $d$-dimensional factor structure, then the signals of the yield curves cannot be represented by $s_{it}=v_i'\gamma_t$ for any $v_i$ and $\gamma_t \in \mathbb R^f$.
+
+In the following, we apply the SW test to the US yield curve data.
+
+\section{Data and Implementation Issues}
+
+We investigate three data sets: JKV2014, the Treasury Yield Curve, and the Federal Reserve Board’s nominal Treasury yield-curve estimates.
+
+We can set $d=3, 4, 5$. It may be that the $H_0$ is rejected for $d=3$, but not rejected for $d=5$. This does not mean that a constant-loading factor model is acceptable. A lower-dimensional model with time-varying loadings may be better.
+
+If we find any data set that rejects $H_0$ for $d=4$, then it means that all existing parametric models are inapplicable to the entire sample. But we may apply them to sub-samples. We can do the following exercise:
+
+We start with an initial sample $(Y_t, t=1,\ldots,T_0)$, where $Y_t$ represents $N-by-1$ yield curve data at time $t$. $T_0$ is chosen such that $H_0$ is not rejected for all $T\le T_0$. Then we add $Y_{T_0+1}$ to the sample and apply the test again. Repeat this until we reach a point $T_1>T_0$ such that the sample $(Y_t, t=1,\ldots,T_1)$ rejects $H_0$. $T_1$ is the first break date. Do the same to the remaining data sample and find a set of break dates, $\{T_1,\ldots,T_m\}$. In each of the regimes that are separated by these break dates, constant-loading factor models may be adequate.
+
+We need to list the break dates and discuss why a break occurs at these points. Are there any major events close to these dates? Economy, monetary policy, fiscal policy, or geopolitical events.
+
+We use the Epanechnikov kernel with boundary corrections and Silverman’s rule of thumb to set
+the bandwidth as $h=2.35/\sqrt{12}T^{-1/5}N^{-1/10}$.
+
+\section{Results}
+
+\section{Conclusions}
+
+\end{document}
+
