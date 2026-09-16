@@ -4,18 +4,12 @@
 
 ## 当前入口
 
+- [最终文章 PDF](QianWang20260911.pdf)。
+- [最终文章 LaTeX](QianWang20260911.tex)：当前研究方向和文章结构的权威文稿。
 - [研究 notebook](treasury_curve_research.ipynb)：现有检验、图形和初步断点扫描。
 - [最新会议 deck](meeting_deck.pptx)。
 - [代码核查、数据状态与四项 TODO](SU_WANG_CODE_AND_DATA_PRELIMINARY_AUDIT.md)：当前工作的主要任务清单。
 - [Su & Wang MATLAB 参考代码](references/matlab%20code-revised/)：来自 Su & Wang（2017）的参考实现。
-
-## Review 文件
-
-- [Research proposal](supervisor-research-proposal.html)：沿用上一版格式，可离线打开，含完整公式和初步结论。
-- [LaTeX 源文件](supervisor-research-proposal.tex)：可编辑公式与正文；排版预览是 HTML，本机未编译此源文件。
-- [新版学术风格 slides](presentation/treasury-factors-academic-final.pptx)：九页，含规范公式、可编辑结果表、实际 bootstrap 零假设分布图和 speaker notes。
-- [新版汇报讲稿](presentation/academic-talking-points.html)。
-- [上一版 slides](presentation/treasury-factors-monthly-proposal.pptx) 和 [对应讲稿](presentation/talking-points.html)：保留对照。
 
 主要参考文献：Diebold and Li（2006）、Bai（2003）、Su and Wang（2017）。
 
@@ -51,11 +45,7 @@ python tool/check_replication.py
 
 原始下载文件已保留，不需要重新联网。`results/validation.json` 记录公式和数据检查，不是统计 size 验证。
 
-生成 proposal：`python tool/write_research_proposal.py`，另需 Matplotlib，仅用于公式排版。该命令同时生成 slides 所用公式。生成 slides：使用已配置的 Artifact Tool Node 环境运行 `node tool/build_slides.mjs presentation/new-version.pptx`，设置 `RUNTIME_NODE_MODULES`、`RUNTIME_PYTHON` 和 `PRESENTATIONS_SKILL_DIR` 为运行环境路径。新输出名称避免覆盖已交付 PPTX。文稿样式保存在 `tool/proposal_style.css`，原九页模板保存在 `presentation/template/supervisor-template.pptx`；生成文稿和 slides 不依赖本地 archive。
-
 ## 清理与归档
-
-新版 slides 的生成入口为 `tool/build_academic_slides.mjs`，使用同一组运行环境变量；先运行 `python tool/write_research_proposal.py --equations-only` 生成公式，再运行 `node tool/build_academic_slides.mjs presentation/new-academic-version.pptx`。图中分布直接来自已保留的 9,999 次五因子 bootstrap 统计量，未改变原有估计结果。
 
 `references/` 保留导师 Word 建议、Su–Wang 原文和 JKV 示例；`data/`、`results/`、`tool/` 保留当前复现材料。
 
@@ -63,5 +53,6 @@ python tool/check_replication.py
 - `archive/2026-09-09-before-final-proposal/`：旧月度草稿、旧 working paper、旧生成脚本、试算结果与临时参考材料。
 - `archive/2026-09-09-final-build-review/`：排版草稿、渲染预览和检查记录。
 - `archive/2026-09-16-repo-cleanup/`：本次整理移入的可再生成构建缓存和已被新版核查/TODO 文档取代的旧 working review。
+- `archive/2026-09-16-superseded-proposal/`：旧 `supervisor-research-proposal` 文稿、旧 proposal slides、讲稿、模板及其专用生成工具。
 
-旧 working paper 已归档，避免与这次正式交付的 proposal 混淆。未删除原始文献或数据。`archive/` 只在本地保留，不上传 GitHub；`.build/` 是可再生成的本地排版缓存，也不上传。
+旧 proposal 与 working review 已归档，避免和根目录的最终文章混淆。未删除原始文献或数据。`archive/` 只在本地保留，不上传 GitHub；历史文件仍可从 Git 历史恢复。
