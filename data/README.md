@@ -1,5 +1,16 @@
 # Monthly yield panel
 
+This directory now contains two distinct data families:
+
+1. the mixed GSW + FRED zero/constant-maturity panel described below; and
+2. official U.S. Treasury par yield curves in
+   `derived/treasury_par_yields_daily_1990_2026.csv` and
+   `derived/treasury_par_yields_monthly_1990_2026.csv`.
+
+They use different yield definitions and maturity grids and must not be
+silently pooled. The Treasury raw annual downloads and source note are in
+`raw/treasury_par_yield_curve/`.
+
 ## Sample and observation rule
 
 The standalone panel covers September 2006 through August 2026, inclusive:
