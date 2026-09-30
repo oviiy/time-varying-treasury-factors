@@ -1,0 +1,268 @@
+{
+  "spec": {
+    "dataset": "treasury",
+    "rank": 3,
+    "T": 440,
+    "N": 8,
+    "sample": [
+      "1990-01-31",
+      "2026-08-31"
+    ],
+    "min_window": 100,
+    "screen_reps": 999,
+    "confirm_reps": 9999,
+    "standardization": "within each window",
+    "bandwidth": "own h per window",
+    "break_rule": "first month whose inclusion rejects at 1%; next segment starts at that month"
+  },
+  "segments": [
+    {
+      "start_date": "1990-01-31",
+      "break_date": "1998-04-30",
+      "rejected_at_min_window": true,
+      "trajectory": [
+        {
+          "end": 100,
+          "J": 42.93158521403581,
+          "critical_99": 13.337062639605607,
+          "p": 0.0001,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 75000100,
+          "Th_months": 21.93654566620374,
+          "end_date": "1998-04-30"
+        }
+      ]
+    },
+    {
+      "start_date": "1998-04-30",
+      "break_date": "2006-07-31",
+      "rejected_at_min_window": true,
+      "trajectory": [
+        {
+          "end": 199,
+          "J": 25.472508282908414,
+          "critical_99": 11.633702073907424,
+          "p": 0.0001,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 75990199,
+          "Th_months": 21.93654566620374,
+          "end_date": "2006-07-31"
+        }
+      ]
+    },
+    {
+      "start_date": "2006-07-31",
+      "break_date": "2014-10-31",
+      "rejected_at_min_window": true,
+      "trajectory": [
+        {
+          "end": 298,
+          "J": 48.56458645699026,
+          "critical_99": 28.519396844589323,
+          "p": 0.0001,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 76980298,
+          "Th_months": 21.93654566620374,
+          "end_date": "2014-10-31"
+        }
+      ]
+    },
+    {
+      "start_date": "2014-10-31",
+      "break_date": "2024-05-31",
+      "rejected_at_min_window": false,
+      "trajectory": [
+        {
+          "end": 397,
+          "J": 18.161978674271264,
+          "critical_99": 27.857686677607173,
+          "p": 0.045,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970397,
+          "Th_months": 21.93654566620374,
+          "end_date": "2023-01-31"
+        },
+        {
+          "end": 398,
+          "J": 16.691998226316773,
+          "critical_99": 25.80464135360956,
+          "p": 0.046,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970398,
+          "Th_months": 22.11186323730121,
+          "end_date": "2023-02-28"
+        },
+        {
+          "end": 399,
+          "J": 16.262463688014673,
+          "critical_99": 25.332016126459962,
+          "p": 0.055,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970399,
+          "Th_months": 22.286833982163852,
+          "end_date": "2023-03-31"
+        },
+        {
+          "end": 400,
+          "J": 16.071205948253457,
+          "critical_99": 23.81275061070043,
+          "p": 0.033,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970400,
+          "Th_months": 22.461461977233746,
+          "end_date": "2023-04-28"
+        },
+        {
+          "end": 401,
+          "J": 15.642540460756596,
+          "critical_99": 21.12699081133334,
+          "p": 0.033,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970401,
+          "Th_months": 22.635751211963814,
+          "end_date": "2023-05-31"
+        },
+        {
+          "end": 402,
+          "J": 14.470933867424574,
+          "critical_99": 17.762265251222402,
+          "p": 0.033,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970402,
+          "Th_months": 22.809705591491994,
+          "end_date": "2023-06-30"
+        },
+        {
+          "end": 403,
+          "J": 13.30019960722265,
+          "critical_99": 18.793861545810504,
+          "p": 0.042,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970403,
+          "Th_months": 22.98332893920855,
+          "end_date": "2023-07-31"
+        },
+        {
+          "end": 404,
+          "J": 12.214402603242648,
+          "critical_99": 18.65021786609099,
+          "p": 0.044,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970404,
+          "Th_months": 23.156624999221737,
+          "end_date": "2023-08-31"
+        },
+        {
+          "end": 405,
+          "J": 12.002163430258598,
+          "critical_99": 17.252974497639663,
+          "p": 0.043,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970405,
+          "Th_months": 23.32959743872678,
+          "end_date": "2023-09-29"
+        },
+        {
+          "end": 406,
+          "J": 12.47792528513825,
+          "critical_99": 15.798787910378337,
+          "p": 0.023,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970406,
+          "Th_months": 23.50224985028277,
+          "end_date": "2023-10-31"
+        },
+        {
+          "end": 407,
+          "J": 12.668156553008146,
+          "critical_99": 14.083487010299878,
+          "p": 0.021,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970407,
+          "Th_months": 23.674585754001953,
+          "end_date": "2023-11-30"
+        },
+        {
+          "end": 408,
+          "J": 12.28176381460376,
+          "critical_99": 13.031870455422979,
+          "p": 0.016,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970408,
+          "Th_months": 23.846608599655458,
+          "end_date": "2023-12-29"
+        },
+        {
+          "end": 409,
+          "J": 12.363086375992221,
+          "critical_99": 14.55809448999031,
+          "p": 0.02,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970409,
+          "Th_months": 24.018321768699426,
+          "end_date": "2024-01-31"
+        },
+        {
+          "end": 410,
+          "J": 12.603182320259668,
+          "critical_99": 14.12117702339965,
+          "p": 0.024,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970410,
+          "Th_months": 24.189728576225242,
+          "end_date": "2024-02-29"
+        },
+        {
+          "end": 411,
+          "J": 12.567234161769386,
+          "critical_99": 16.47775128793824,
+          "p": 0.019,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970411,
+          "Th_months": 24.360832272837293,
+          "end_date": "2024-03-28"
+        },
+        {
+          "end": 412,
+          "J": 13.302195017078356,
+          "critical_99": 14.57873245714362,
+          "p": 0.014,
+          "reject": false,
+          "stage": "screen",
+          "seed": 72970412,
+          "Th_months": 24.53163604646167,
+          "end_date": "2024-04-30"
+        },
+        {
+          "end": 413,
+          "J": 13.775924025518245,
+          "critical_99": 13.39173941985155,
+          "p": 0.0093,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 77970413,
+          "Th_months": 24.702143024088794,
+          "end_date": "2024-05-31"
+        }
+      ]
+    }
+  ]
+}

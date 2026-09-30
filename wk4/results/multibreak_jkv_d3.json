@@ -1,0 +1,488 @@
+{
+  "spec": {
+    "dataset": "jkv",
+    "rank": 3,
+    "T": 480,
+    "N": 17,
+    "sample": [
+      "1970-01-30",
+      "2009-12-31"
+    ],
+    "min_window": 100,
+    "screen_reps": 999,
+    "confirm_reps": 9999,
+    "standardization": "within each window",
+    "bandwidth": "own h per window",
+    "break_rule": "first month whose inclusion rejects at 1%; next segment starts at that month"
+  },
+  "segments": [
+    {
+      "start_date": "1970-01-30",
+      "break_date": "1978-04-28",
+      "rejected_at_min_window": true,
+      "trajectory": [
+        {
+          "end": 100,
+          "J": 37.79860894842659,
+          "critical_99": 25.060946702650998,
+          "p": 0.0003,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 75000100,
+          "Th_months": 20.343812623002247,
+          "end_date": "1978-04-28"
+        }
+      ]
+    },
+    {
+      "start_date": "1978-04-28",
+      "break_date": "1989-07-31",
+      "rejected_at_min_window": false,
+      "trajectory": [
+        {
+          "end": 199,
+          "J": 19.833724294486206,
+          "critical_99": 20.029958570799327,
+          "p": 0.013,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990199,
+          "Th_months": 20.343812623002247,
+          "end_date": "1986-07-31"
+        },
+        {
+          "end": 200,
+          "J": 19.714930284956047,
+          "critical_99": 21.886172649942296,
+          "p": 0.034,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990200,
+          "Th_months": 20.506401020929534,
+          "end_date": "1986-08-29"
+        },
+        {
+          "end": 201,
+          "J": 19.66372228369101,
+          "critical_99": 21.34444004912204,
+          "p": 0.029,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990201,
+          "Th_months": 20.668667774417376,
+          "end_date": "1986-09-30"
+        },
+        {
+          "end": 202,
+          "J": 19.498690676233394,
+          "critical_99": 21.30281088785139,
+          "p": 0.031,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990202,
+          "Th_months": 20.83061666393218,
+          "end_date": "1986-10-31"
+        },
+        {
+          "end": 203,
+          "J": 19.269345926924508,
+          "critical_99": 21.846454456202835,
+          "p": 0.031,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990203,
+          "Th_months": 20.992251389267153,
+          "end_date": "1986-11-28"
+        },
+        {
+          "end": 204,
+          "J": 19.245768100545003,
+          "critical_99": 22.403448224233777,
+          "p": 0.044,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990204,
+          "Th_months": 21.153575572022326,
+          "end_date": "1986-12-31"
+        },
+        {
+          "end": 205,
+          "J": 19.23144198050794,
+          "critical_99": 23.888317570810454,
+          "p": 0.06,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990205,
+          "Th_months": 21.314592757985466,
+          "end_date": "1987-01-30"
+        },
+        {
+          "end": 206,
+          "J": 19.40031243139842,
+          "critical_99": 23.016523136565265,
+          "p": 0.051,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990206,
+          "Th_months": 21.475306419418693,
+          "end_date": "1987-02-27"
+        },
+        {
+          "end": 207,
+          "J": 19.790089388351106,
+          "critical_99": 22.4398795317688,
+          "p": 0.056,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990207,
+          "Th_months": 21.635719957255493,
+          "end_date": "1987-03-31"
+        },
+        {
+          "end": 208,
+          "J": 18.87306620313982,
+          "critical_99": 24.65048961676669,
+          "p": 0.084,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990208,
+          "Th_months": 21.795836703212256,
+          "end_date": "1987-04-30"
+        },
+        {
+          "end": 209,
+          "J": 15.258174156421978,
+          "critical_99": 20.289428143647232,
+          "p": 0.074,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990209,
+          "Th_months": 21.95565992181865,
+          "end_date": "1987-05-29"
+        },
+        {
+          "end": 210,
+          "J": 14.62756044686871,
+          "critical_99": 18.50645740582544,
+          "p": 0.053,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990210,
+          "Th_months": 22.115192812370427,
+          "end_date": "1987-06-30"
+        },
+        {
+          "end": 211,
+          "J": 14.381191251067431,
+          "critical_99": 18.87168037471776,
+          "p": 0.046,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990211,
+          "Th_months": 22.27443851080846,
+          "end_date": "1987-07-31"
+        },
+        {
+          "end": 212,
+          "J": 14.228714838390012,
+          "critical_99": 20.703543951173728,
+          "p": 0.072,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990212,
+          "Th_months": 22.433400091527368,
+          "end_date": "1987-08-31"
+        },
+        {
+          "end": 213,
+          "J": 14.042739407112197,
+          "critical_99": 19.237044758022225,
+          "p": 0.053,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990213,
+          "Th_months": 22.592080569116934,
+          "end_date": "1987-09-30"
+        },
+        {
+          "end": 214,
+          "J": 13.228599407654489,
+          "critical_99": 17.370425979581167,
+          "p": 0.045,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990214,
+          "Th_months": 22.750482900039504,
+          "end_date": "1987-10-30"
+        },
+        {
+          "end": 215,
+          "J": 13.07772636312089,
+          "critical_99": 17.447791197154874,
+          "p": 0.044,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990215,
+          "Th_months": 22.908609984246052,
+          "end_date": "1987-11-30"
+        },
+        {
+          "end": 216,
+          "J": 13.078333500219552,
+          "critical_99": 17.170044747197625,
+          "p": 0.056,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990216,
+          "Th_months": 23.066464666733903,
+          "end_date": "1987-12-31"
+        },
+        {
+          "end": 217,
+          "J": 12.992047594923909,
+          "critical_99": 18.49056717237945,
+          "p": 0.071,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990217,
+          "Th_months": 23.22404973904848,
+          "end_date": "1988-01-29"
+        },
+        {
+          "end": 218,
+          "J": 12.955638069955759,
+          "critical_99": 18.725799140117676,
+          "p": 0.068,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990218,
+          "Th_months": 23.381367940731717,
+          "end_date": "1988-02-29"
+        },
+        {
+          "end": 219,
+          "J": 13.115350256083962,
+          "critical_99": 18.271110921283523,
+          "p": 0.072,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990219,
+          "Th_months": 23.53842196071935,
+          "end_date": "1988-03-31"
+        },
+        {
+          "end": 220,
+          "J": 13.349646301211802,
+          "critical_99": 19.483389375933985,
+          "p": 0.083,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990220,
+          "Th_months": 23.69521443868935,
+          "end_date": "1988-04-29"
+        },
+        {
+          "end": 221,
+          "J": 13.500898416749015,
+          "critical_99": 19.422676507712307,
+          "p": 0.086,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990221,
+          "Th_months": 23.851747966363607,
+          "end_date": "1988-05-31"
+        },
+        {
+          "end": 222,
+          "J": 13.474375423013122,
+          "critical_99": 21.047016305320962,
+          "p": 0.093,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990222,
+          "Th_months": 24.008025088764775,
+          "end_date": "1988-06-30"
+        },
+        {
+          "end": 223,
+          "J": 13.335222520901235,
+          "critical_99": 19.19115639320574,
+          "p": 0.114,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990223,
+          "Th_months": 24.16404830543031,
+          "end_date": "1988-07-29"
+        },
+        {
+          "end": 224,
+          "J": 13.043338020353223,
+          "critical_99": 21.178135992967377,
+          "p": 0.151,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990224,
+          "Th_months": 24.31982007158539,
+          "end_date": "1988-08-31"
+        },
+        {
+          "end": 225,
+          "J": 12.841799134217807,
+          "critical_99": 19.54364700754128,
+          "p": 0.137,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990225,
+          "Th_months": 24.475342799276422,
+          "end_date": "1988-09-30"
+        },
+        {
+          "end": 226,
+          "J": 12.664652823057144,
+          "critical_99": 21.300936557833722,
+          "p": 0.161,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990226,
+          "Th_months": 24.630618858466836,
+          "end_date": "1988-10-31"
+        },
+        {
+          "end": 227,
+          "J": 12.609122822977538,
+          "critical_99": 20.410501266879265,
+          "p": 0.113,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990227,
+          "Th_months": 24.785650578096664,
+          "end_date": "1988-11-30"
+        },
+        {
+          "end": 228,
+          "J": 12.689095852577664,
+          "critical_99": 17.155902902967473,
+          "p": 0.072,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990228,
+          "Th_months": 24.940440247107325,
+          "end_date": "1988-12-30"
+        },
+        {
+          "end": 229,
+          "J": 13.014264145657371,
+          "critical_99": 17.747478003873574,
+          "p": 0.049,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990229,
+          "Th_months": 25.094990115433145,
+          "end_date": "1989-01-31"
+        },
+        {
+          "end": 230,
+          "J": 13.65997280875915,
+          "critical_99": 16.154874355046175,
+          "p": 0.026,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990230,
+          "Th_months": 25.249302394960818,
+          "end_date": "1989-02-28"
+        },
+        {
+          "end": 231,
+          "J": 14.979500754065741,
+          "critical_99": 15.907855765607342,
+          "p": 0.019,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990231,
+          "Th_months": 25.40337926045814,
+          "end_date": "1989-03-31"
+        },
+        {
+          "end": 232,
+          "J": 15.633578185481596,
+          "critical_99": 15.493853418018766,
+          "p": 0.01,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990232,
+          "Th_months": 25.55722285047319,
+          "end_date": "1989-04-28"
+        },
+        {
+          "end": 233,
+          "J": 16.191922662393868,
+          "critical_99": 16.074411895214006,
+          "p": 0.011,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990233,
+          "Th_months": 25.710835268205205,
+          "end_date": "1989-05-31"
+        },
+        {
+          "end": 234,
+          "J": 16.159314824161974,
+          "critical_99": 15.792456099084216,
+          "p": 0.011,
+          "reject": false,
+          "stage": "screen",
+          "seed": 70990234,
+          "Th_months": 25.8642185823481,
+          "end_date": "1989-06-30"
+        },
+        {
+          "end": 235,
+          "J": 16.102681715889506,
+          "critical_99": 15.390224978715048,
+          "p": 0.0079,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 75990235,
+          "Th_months": 26.01737482790779,
+          "end_date": "1989-07-31"
+        }
+      ]
+    },
+    {
+      "start_date": "1989-07-31",
+      "break_date": "1997-10-31",
+      "rejected_at_min_window": true,
+      "trajectory": [
+        {
+          "end": 334,
+          "J": 51.60961087086664,
+          "critical_99": 12.642737630967849,
+          "p": 0.0001,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 77340334,
+          "Th_months": 20.343812623002247,
+          "end_date": "1997-10-31"
+        }
+      ]
+    },
+    {
+      "start_date": "1997-10-31",
+      "break_date": "2006-01-31",
+      "rejected_at_min_window": true,
+      "trajectory": [
+        {
+          "end": 433,
+          "J": 55.04589616801761,
+          "critical_99": 18.267785476442498,
+          "p": 0.0001,
+          "reject": true,
+          "stage": "confirm",
+          "seed": 78330433,
+          "Th_months": 20.343812623002247,
+          "end_date": "2006-01-31"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+Data-source verification run 2026-09-28 03:02
+
+1. treasury.gov Daily Treasury Par Yield Curve Rates
+   XML feed 1962: 0 daily rows
+   XML feed 1970: 0 daily rows
+   XML feed 1980: 0 daily rows
+   XML feed 1985: 0 daily rows
+   XML feed 1989: 0 daily rows
+   first official row: 01/02/1990
+   per-year row counts 1990-2025: all equal to local files
+2. federalreserve.gov feds200628.csv (Gurkaynak-Sack-Wright)
+   coverage: 1961-06-14 -> 2026-09-18 (17028 days)
+   SVENY01 first: 1961-06-14
+   SVENY10 first: 1971-08-16
+   SVENY20 first: 1981-07-02
+   SVENY30 first: 1985-11-25
+3. JAE Data Archive: Jungbacker, Koopman & van der Wel (2014)
+   official file (480, 18), 19700130 -> 20091231; identical to local copy: True
+4. Federal Reserve H.15 CMT vs treasury.gov par yields (month-end)
+   shared month-ends: 430; max |difference|: 0.0000
