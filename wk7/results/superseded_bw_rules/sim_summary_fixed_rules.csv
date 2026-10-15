@@ -1,0 +1,29 @@
+rule,setup,d,reps,scan_any_break,full_sample_rejects,scan_only,mean_breaks,false_before,found_within_36m,median_lag_36m,found_after,median_lag_all
+wk6 PCA (Silverman),null3,3,100,0.03,,,0.03,,,,,
+wk6 PCA (Silverman),null3,4,100,0.09,,,0.09,,,,,
+wk6 PCA (Silverman),null4,3,100,1.0,,,4.71,,,,,
+wk6 PCA (Silverman),null4,4,100,0.05,,,0.05,,,,,
+wk6 PCA (Silverman),break,3,100,1.0,,,2.83,0.05,0.55,14.0,1.0,33.0
+wk6 PCA (Silverman),break,4,100,0.99,,,1.05,0.04,0.08,26.5,0.99,104.0
+wk6 PCA (Silverman),break_same4,3,50,1.0,,,2.98,0.08,0.74,13.0,1.0,21.0
+wk6 PCA (Silverman),break_same4,4,50,0.08,,,0.08,0.06,0.02,8.0,0.02,8.0
+Silverman (current),null3,3,100,0.04,0.0,0.04,0.04,,,,,
+Silverman (current),null3,4,100,0.1,0.01,0.09,0.11,,,,,
+Silverman (current),null4,3,100,1.0,0.97,0.03,5.69,,,,,
+Silverman (current),null4,4,100,0.05,0.01,0.04,0.05,,,,,
+Silverman (current),break,3,100,1.0,1.0,0.0,3.24,0.06,0.66,17.5,1.0,27.0
+Silverman (current),break,4,100,0.97,0.94,0.03,0.98,0.03,0.12,26.5,0.95,92.0
+Silverman (current),break_same4,3,100,1.0,1.0,0.0,3.4,0.03,0.84,10.5,1.0,13.0
+Silverman (current),break_same4,4,100,0.14,0.0,0.14,0.14,0.09,0.04,16.0,0.05,21.0
+T·h = 36 months,null3,3,100,0.09,0.0,0.09,0.09,,,,,
+T·h = 36 months,null3,4,100,0.09,0.01,0.08,0.1,,,,,
+T·h = 36 months,null4,3,100,1.0,0.97,0.03,4.39,,,,,
+T·h = 36 months,null4,4,100,0.03,0.01,0.03,0.03,,,,,
+T·h = 36 months,break,3,100,1.0,1.0,0.0,2.75,0.07,0.65,15.0,1.0,27.5
+T·h = 36 months,break,4,100,0.9,0.94,0.01,0.91,0.03,0.02,24.5,0.88,105.5
+h = 0.149,null3,3,100,0.04,0.0,0.04,0.05,,,,,
+h = 0.149,null3,4,100,0.08,0.01,0.07,0.08,,,,,
+h = 0.149,null4,3,100,1.0,0.97,0.03,6.09,,,,,
+h = 0.149,null4,4,100,0.05,0.01,0.04,0.05,,,,,
+h = 0.149,break,3,100,1.0,1.0,0.0,3.45,0.1,0.65,17.0,1.0,27.0
+h = 0.149,break,4,100,0.97,0.94,0.03,0.98,0.02,0.08,26.5,0.96,92.0
