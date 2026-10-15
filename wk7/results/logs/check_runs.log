@@ -1,0 +1,20 @@
+FAIL multibreak_jkv_d3_mw60_restart60_fixed_th36.json: 6 segments, 149 window tests, last segment open, spec bandwidth = fixed_th = 36.0
+FAIL multibreak_jkv_d3_mw60_restart60_fixed_h0.149.json: 8 segments, 241 window tests, last segment open, spec bandwidth = fixed_h = 0.149
+ok   multibreak_jkv_d4_mw60_restart60_fixed_th36.json: 6 segments, 138 window tests, last segment open, spec bandwidth = fixed_th = 36.0
+FAIL multibreak_jkv_d4_mw60_restart60_fixed_h0.149.json: 6 segments, 141 window tests, last segment open, spec bandwidth = fixed_h = 0.149
+FAIL multibreak_jkv_d5_mw60_restart60_fixed_th36.json: 4 segments, 226 window tests, last segment open, spec bandwidth = fixed_th = 36.0
+ok   multibreak_jkv_d5_mw60_restart60_fixed_h0.149.json: 3 segments, 352 window tests, last segment open, spec bandwidth = fixed_h = 0.149
+FAIL multibreak_treasury_cmt_d3_mw60_restart60_fixed_th36.json: 7 segments, 139 window tests, last segment open, spec bandwidth = fixed_th = 36.0
+FAIL multibreak_treasury_cmt_d3_mw60_restart60_fixed_h0.149.json: 8 segments, 292 window tests, last segment open, spec bandwidth = fixed_h = 0.149
+FAIL multibreak_treasury_cmt_d4_mw60_restart60_fixed_th36.json: 5 segments, 222 window tests, last segment open, spec bandwidth = fixed_th = 36.0
+ok   multibreak_treasury_cmt_d4_mw60_restart60_fixed_h0.149.json: 5 segments, 249 window tests, last segment open, spec bandwidth = fixed_h = 0.149
+ok   multibreak_treasury_cmt_d5_mw60_restart60_fixed_th36.json: 3 segments, 365 window tests, last segment open, spec bandwidth = fixed_th = 36.0
+ok   multibreak_treasury_cmt_d5_mw60_restart60_fixed_h0.149.json: 6 segments, 263 window tests, last segment open, spec bandwidth = fixed_h = 0.149
+ok   simreg_jkv_break_f0.5_mw60_restart60_quick.json: 100 reps, NSS, full-sample p present
+ok   simreg_jkv_null3_f0.5_mw60_restart60_quick.json: 100 reps, NSS, full-sample p present
+ok   simreg_jkv_null4_f0.5_mw60_restart60_quick.json: 100 reps, NSS, full-sample p present
+ok   full_sample_bw.csv: 24 rows, no NaN
+ok   regression vs wk6 (JKV d=4 60/60 Silverman): ['1981-08-31', '2004-12-31', None] == ['1981-08-31', '2004-12-31', None]
+7 FAILED
+exit 1
+[03:43:11] checks done

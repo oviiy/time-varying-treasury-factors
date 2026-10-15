@@ -1,0 +1,29 @@
+[22:23:00] sim --setup null3
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 0.00; scan finds a break 0.05; scan breaks while full sample does not 0.05; full rejects but scan finds none 0.00
+d=3: mean #breaks 0.05; P(any break) 0.05
+d=4: full-sample rejects 0.01; scan finds a break 0.05; scan breaks while full sample does not 0.04; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.05; P(any break) 0.05
+[23:08:48] sim --setup null4
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 0.97; scan finds a break 1.00; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.00
+d=3: mean #breaks 5.89; P(any break) 1.00
+d=4: full-sample rejects 0.01; scan finds a break 0.04; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.04; P(any break) 0.04
+[01:15:26] sim --setup break
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 1.00; scan finds a break 1.00; scan breaks while full sample does not 0.00; full rejects but scan finds none 0.00
+d=3: mean #breaks 3.42; P(any break) 1.00; P(false break before truth-12) 0.07; P(first break after truth within 36m) 0.68; median lag 16m
+d=4: full-sample rejects 0.94; scan finds a break 0.95; scan breaks while full sample does not 0.02; full rejects but scan finds none 0.01
+d=4: mean #breaks 0.95; P(any break) 0.95; P(false break before truth-12) 0.01; P(first break after truth within 36m) 0.09; median lag 28m
+[03:44:30] sim --setup break --resid same4
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 1.00; scan finds a break 1.00; scan breaks while full sample does not 0.00; full rejects but scan finds none 0.00
+d=3: mean #breaks 3.58; P(any break) 1.00; P(false break before truth-12) 0.04; P(first break after truth within 36m) 0.85; median lag 10m
+d=4: full-sample rejects 0.00; scan finds a break 0.14; scan breaks while full sample does not 0.14; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.14; P(any break) 0.14; P(false break before truth-12) 0.10; P(first break after truth within 36m) 0.03; median lag 19m
+[05:08:03] full sims done

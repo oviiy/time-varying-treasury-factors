@@ -1,0 +1,47 @@
+[20:52:43] null3
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0258 0.1106]
+d=3: full-sample rejects 0.00; scan finds a break 0.04; scan breaks while full sample does not 0.04; full rejects but scan finds none 0.00
+d=3: mean #breaks 0.04; P(any break) 0.04
+d=4: full-sample rejects 0.01; scan finds a break 0.10; scan breaks while full sample does not 0.09; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.11; P(any break) 0.10
+[00:20:41] null4
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0258 0.1106]
+d=3: full-sample rejects 0.98; scan finds a break 1.00; scan breaks while full sample does not 0.02; full rejects but scan finds none 0.00
+d=3: mean #breaks 5.88; P(any break) 1.00
+d=4: full-sample rejects 0.01; scan finds a break 0.09; scan breaks while full sample does not 0.08; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.09; P(any break) 0.09
+[01:59:01] break
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0258 0.1106]
+d=3: full-sample rejects 1.00; scan finds a break 1.00; scan breaks while full sample does not 0.00; full rejects but scan finds none 0.00
+d=3: mean #breaks 3.12; P(any break) 1.00; P(false break before truth-12) 0.06; P(first break after truth within 36m) 0.57; median lag 22m
+d=4: full-sample rejects 0.96; scan finds a break 0.98; scan breaks while full sample does not 0.02; full rejects but scan finds none 0.00
+d=4: mean #breaks 1.02; P(any break) 0.98; P(false break before truth-12) 0.03; P(first break after truth within 36m) 0.13; median lag 31m
+[03:22:12] sims done
+{'data': 'JKV 1970-2009', 'd': 3, 'bandwidth': 'silverman', 'Th_months': 71.4, 'J': 90.97616603804319, 'critical_99': 25.05856247952682, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'JKV 1970-2009', 'd': 3, 'bandwidth': 'Th=36', 'Th_months': 36.0, 'J': 151.35207918807254, 'critical_99': 58.507651300206625, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'JKV 1970-2009', 'd': 3, 'bandwidth': 'Th=24', 'Th_months': 24.0, 'J': 176.41263496159485, 'critical_99': 80.80439023344624, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'JKV 1970-2009', 'd': 3, 'bandwidth': 'Th=12', 'Th_months': 12.0, 'J': 194.2634157265409, 'critical_99': 105.1906470608565, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'JKV 1970-2009', 'd': 4, 'bandwidth': 'silverman', 'Th_months': 71.4, 'J': 65.11523959026204, 'critical_99': 87.02300205114388, 'p': 0.3415, 'reject_1pct': False}
+{'data': 'JKV 1970-2009', 'd': 4, 'bandwidth': 'Th=36', 'Th_months': 36.0, 'J': 94.00232148943356, 'critical_99': 94.54452972688058, 'p': 0.0115, 'reject_1pct': False}
+{'data': 'JKV 1970-2009', 'd': 4, 'bandwidth': 'Th=24', 'Th_months': 24.0, 'J': 111.4539790891286, 'critical_99': 90.4756621188389, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'JKV 1970-2009', 'd': 4, 'bandwidth': 'Th=12', 'Th_months': 12.0, 'J': 151.05475129363697, 'critical_99': 110.82191516141101, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'JKV 1970-2009', 'd': 5, 'bandwidth': 'silverman', 'Th_months': 71.4, 'J': 79.33183041491287, 'critical_99': 92.59720753246133, 'p': 0.2472, 'reject_1pct': False}
+{'data': 'JKV 1970-2009', 'd': 5, 'bandwidth': 'Th=36', 'Th_months': 36.0, 'J': 100.17985096718479, 'critical_99': 110.89673933153298, 'p': 0.212, 'reject_1pct': False}
+{'data': 'JKV 1970-2009', 'd': 5, 'bandwidth': 'Th=24', 'Th_months': 24.0, 'J': 122.86661327148082, 'critical_99': 118.98426535881802, 'p': 0.0017, 'reject_1pct': True}
+{'data': 'JKV 1970-2009', 'd': 5, 'bandwidth': 'Th=12', 'Th_months': 12.0, 'J': 138.284993853729, 'critical_99': 143.01936060438933, 'p': 0.0425, 'reject_1pct': False}
+{'data': 'Treasury 1981-2026', 'd': 3, 'bandwidth': 'silverman', 'Th_months': 84.5, 'J': 108.82934640318963, 'critical_99': 6.766589026583432, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 3, 'bandwidth': 'Th=36', 'Th_months': 36.0, 'J': 128.89895909309365, 'critical_99': 23.626200261429396, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 3, 'bandwidth': 'Th=24', 'Th_months': 24.0, 'J': 141.3799467159854, 'critical_99': 58.44694815938494, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 3, 'bandwidth': 'Th=12', 'Th_months': 12.0, 'J': 164.20892267357235, 'critical_99': 121.24231767885675, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 4, 'bandwidth': 'silverman', 'Th_months': 84.5, 'J': 92.16942083291052, 'critical_99': 20.515574111605954, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 4, 'bandwidth': 'Th=36', 'Th_months': 36.0, 'J': 154.59935948299957, 'critical_99': 77.1835024684397, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 4, 'bandwidth': 'Th=24', 'Th_months': 24.0, 'J': 174.0610339922104, 'critical_99': 101.4481042041174, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 4, 'bandwidth': 'Th=12', 'Th_months': 12.0, 'J': 220.9629650036261, 'critical_99': 135.97259400978817, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 5, 'bandwidth': 'silverman', 'Th_months': 84.5, 'J': 117.12459339569462, 'critical_99': 100.08980166314326, 'p': 0.0005, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 5, 'bandwidth': 'Th=36', 'Th_months': 36.0, 'J': 155.09186511636014, 'critical_99': 116.79944877062637, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 5, 'bandwidth': 'Th=24', 'Th_months': 24.0, 'J': 181.04351689631204, 'critical_99': 149.2914300206371, 'p': 0.0001, 'reject_1pct': True}
+{'data': 'Treasury 1981-2026', 'd': 5, 'bandwidth': 'Th=12', 'Th_months': 12.0, 'J': 247.21933484321016, 'critical_99': 206.18524825824517, 'p': 0.0001, 'reject_1pct': True}
+[03:39:06] full-sample bandwidth done

@@ -1,0 +1,18 @@
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+break 7000 same
+break 7001 same
+break 7002 same
+break 7003 same
+break 7004 same
+break 7005 same
+break 7006 same
+break 7007 same
+break 7008 same
+break 7009 same
+null3 7000 same
+null3 7001 same
+null3 7002 same
+null3 7003 same
+null3 7004 same
+15/15 identical; 90 s

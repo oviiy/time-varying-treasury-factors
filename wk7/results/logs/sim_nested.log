@@ -1,0 +1,15 @@
+[03:44:42] break
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 1.00; scan finds a break 1.00; scan breaks while full sample does not 0.00; full rejects but scan finds none 0.00
+d=3: mean #breaks 3.24; P(any break) 1.00; P(false break before truth-12) 0.06; P(first break after truth within 36m) 0.66; median lag 18m
+d=4: full-sample rejects 0.94; scan finds a break 0.97; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.98; P(any break) 0.97; P(false break before truth-12) 0.03; P(first break after truth within 36m) 0.12; median lag 26m
+[05:07:43] null4
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 0.97; scan finds a break 1.00; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.00
+d=3: mean #breaks 5.69; P(any break) 1.00
+d=4: full-sample rejects 0.01; scan finds a break 0.05; scan breaks while full sample does not 0.04; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.05; P(any break) 0.05
+[06:45:15] nested sims done

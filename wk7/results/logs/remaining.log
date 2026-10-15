@@ -1,0 +1,50 @@
+[14:52:11] --setup break --resid same4
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 1.00; scan finds a break 1.00; scan breaks while full sample does not 0.00; full rejects but scan finds none 0.00
+d=3: mean #breaks 3.40; P(any break) 1.00; P(false break before truth-12) 0.03; P(first break after truth within 36m) 0.84; median lag 10m
+d=4: full-sample rejects 0.00; scan finds a break 0.14; scan breaks while full sample does not 0.14; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.14; P(any break) 0.14; P(false break before truth-12) 0.09; P(first break after truth within 36m) 0.04; median lag 16m
+[14:59:13] --setup null3 --bw-mode fixed_th --bw-value 36
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 0.00; scan finds a break 0.09; scan breaks while full sample does not 0.09; full rejects but scan finds none 0.00
+d=3: mean #breaks 0.09; P(any break) 0.09
+d=4: full-sample rejects 0.01; scan finds a break 0.09; scan breaks while full sample does not 0.08; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.10; P(any break) 0.09
+[15:02:46] --setup null4 --bw-mode fixed_th --bw-value 36
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 0.97; scan finds a break 1.00; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.00
+d=3: mean #breaks 4.39; P(any break) 1.00
+d=4: full-sample rejects 0.01; scan finds a break 0.03; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.01
+d=4: mean #breaks 0.03; P(any break) 0.03
+[15:09:51] --setup break --bw-mode fixed_th --bw-value 36
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 1.00; scan finds a break 1.00; scan breaks while full sample does not 0.00; full rejects but scan finds none 0.00
+d=3: mean #breaks 2.75; P(any break) 1.00; P(false break before truth-12) 0.07; P(first break after truth within 36m) 0.65; median lag 15m
+d=4: full-sample rejects 0.94; scan finds a break 0.90; scan breaks while full sample does not 0.01; full rejects but scan finds none 0.05
+d=4: mean #breaks 0.91; P(any break) 0.90; P(false break before truth-12) 0.03; P(first break after truth within 36m) 0.02; median lag 24m
+[15:22:33] --setup null3 --bw-mode fixed_h --bw-value 0.149
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 0.00; scan finds a break 0.04; scan breaks while full sample does not 0.04; full rejects but scan finds none 0.00
+d=3: mean #breaks 0.05; P(any break) 0.04
+d=4: full-sample rejects 0.01; scan finds a break 0.08; scan breaks while full sample does not 0.07; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.08; P(any break) 0.08
+[15:28:46] --setup null4 --bw-mode fixed_h --bw-value 0.149
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 0.97; scan finds a break 1.00; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.00
+d=3: mean #breaks 6.09; P(any break) 1.00
+d=4: full-sample rejects 0.01; scan finds a break 0.05; scan breaks while full sample does not 0.04; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.05; P(any break) 0.05
+[15:35:43] --setup break --bw-mode fixed_h --bw-value 0.149
+d=3 NS lambda(s) per month: [0.0636]
+d=4 NSS lambda(s) per month: [0.0636 0.0359]
+d=3: full-sample rejects 1.00; scan finds a break 1.00; scan breaks while full sample does not 0.00; full rejects but scan finds none 0.00
+d=3: mean #breaks 3.45; P(any break) 1.00; P(false break before truth-12) 0.10; P(first break after truth within 36m) 0.65; median lag 17m
+d=4: full-sample rejects 0.94; scan finds a break 0.97; scan breaks while full sample does not 0.03; full rejects but scan finds none 0.00
+d=4: mean #breaks 0.98; P(any break) 0.97; P(false break before truth-12) 0.02; P(first break after truth within 36m) 0.08; median lag 26m
+[15:48:56] remaining sims done
