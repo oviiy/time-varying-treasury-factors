@@ -1,0 +1,25 @@
+{
+ "method": {
+  "name": "scan",
+  "d": 3,
+  "alpha": 0.01,
+  "bw_mode": "silverman",
+  "bw_value": null,
+  "min_window": 60,
+  "restart": 60,
+  "run_k": 1,
+  "legacy_seed": false,
+  "screen": 999,
+  "confirm": 9999,
+  "early_stop": true,
+  "v": "w9-phase0-2"
+ },
+ "dgp": {
+  "generator": "w9",
+  "setup": "break",
+  "T": 480,
+  "tau": 320,
+  "dataset": "jkv"
+ },
+ "v": "w9-phase0-2"
+}

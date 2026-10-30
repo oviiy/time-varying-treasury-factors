@@ -1,0 +1,18 @@
+{
+ "method": {
+  "name": "full",
+  "d": 4,
+  "B": 200,
+  "v": "w9-phase0-2"
+ },
+ "dgp": {
+  "generator": "w9",
+  "setup": "null4",
+  "T": 480,
+  "tau": 240,
+  "dataset": "jkv",
+  "strength": 2.0,
+  "resid_from": 4
+ },
+ "v": "w9-phase0-2"
+}

@@ -1,0 +1,20 @@
+{
+ "method": {
+  "name": "rolling",
+  "d": 3,
+  "alpha": 0.01,
+  "w": 120,
+  "step": 6,
+  "B": 999,
+  "v": "m1"
+ },
+ "dgp": {
+  "generator": "w9",
+  "setup": "break",
+  "T": 480,
+  "tau": 320,
+  "dataset": "jkv",
+  "strength": 0.5
+ },
+ "v": "w9-phase0-2"
+}

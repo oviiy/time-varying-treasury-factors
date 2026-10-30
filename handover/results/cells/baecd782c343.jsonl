@@ -1,0 +1,100 @@
+{"seed": 100000, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [252, 312, 385], "edge": false}
+{"seed": 100001, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [268, 395], "edge": false}
+{"seed": 100002, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [299, 362, 473], "edge": false}
+{"seed": 100003, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [244, 400], "edge": false}
+{"seed": 100004, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [271, 342], "edge": false}
+{"seed": 100005, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [259], "edge": false}
+{"seed": 100006, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [233, 317, 384], "edge": false}
+{"seed": 100007, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [259, 353], "edge": false}
+{"seed": 100008, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [150, 309, 413], "edge": false}
+{"seed": 100009, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [261], "edge": false}
+{"seed": 100010, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [250, 321, 476], "edge": false}
+{"seed": 100011, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [256, 431], "edge": false}
+{"seed": 100012, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [263, 474], "edge": false}
+{"seed": 100013, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [277], "edge": false}
+{"seed": 100014, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [264, 400], "edge": false}
+{"seed": 100015, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [250, 380], "edge": false}
+{"seed": 100016, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [258, 429], "edge": true}
+{"seed": 100017, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [254, 461], "edge": false}
+{"seed": 100018, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [267, 411], "edge": false}
+{"seed": 100019, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [257, 404], "edge": false}
+{"seed": 100020, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [272, 397], "edge": false}
+{"seed": 100021, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [269, 425], "edge": false}
+{"seed": 100022, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [292, 424], "edge": false}
+{"seed": 100023, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [265, 372], "edge": false}
+{"seed": 100024, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [270, 396], "edge": false}
+{"seed": 100025, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [245, 372, 436], "edge": false}
+{"seed": 100026, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [249, 374], "edge": false}
+{"seed": 100027, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [243, 344, 437], "edge": false}
+{"seed": 100028, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [143, 251, 354, 429], "edge": false}
+{"seed": 100029, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [243, 423], "edge": false}
+{"seed": 100030, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [269, 445], "edge": false}
+{"seed": 100031, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [311, 441], "edge": false}
+{"seed": 100032, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [254, 388], "edge": false}
+{"seed": 100033, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [283, 432], "edge": false}
+{"seed": 100034, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [96, 278, 405], "edge": false}
+{"seed": 100035, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [278], "edge": false}
+{"seed": 100036, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [255, 356], "edge": false}
+{"seed": 100037, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [256, 323, 466], "edge": true}
+{"seed": 100038, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [247, 433], "edge": false}
+{"seed": 100039, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [273, 418], "edge": false}
+{"seed": 100040, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [259, 395], "edge": false}
+{"seed": 100041, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [258, 379, 463], "edge": false}
+{"seed": 100042, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [308, 407], "edge": false}
+{"seed": 100043, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [281, 473], "edge": false}
+{"seed": 100044, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [260, 372], "edge": true}
+{"seed": 100045, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [251, 316, 407], "edge": false}
+{"seed": 100046, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [248, 338], "edge": false}
+{"seed": 100047, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [268, 365, 449], "edge": false}
+{"seed": 100048, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [252], "edge": false}
+{"seed": 100049, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [302, 415], "edge": false}
+{"seed": 100050, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [309, 454], "edge": false}
+{"seed": 100051, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [281, 409, 475], "edge": false}
+{"seed": 100052, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [257, 335], "edge": false}
+{"seed": 100053, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [291, 407], "edge": false}
+{"seed": 100054, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [242, 326, 434], "edge": false}
+{"seed": 100055, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [259, 392], "edge": false}
+{"seed": 100056, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [276, 396], "edge": false}
+{"seed": 100057, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [278, 416], "edge": false}
+{"seed": 100058, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [284, 373], "edge": false}
+{"seed": 100059, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [313, 436], "edge": false}
+{"seed": 100060, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [273, 380, 452], "edge": false}
+{"seed": 100061, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [273, 461], "edge": false}
+{"seed": 100062, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [258, 445], "edge": false}
+{"seed": 100063, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [276], "edge": false}
+{"seed": 100064, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [259, 367, 449], "edge": false}
+{"seed": 100065, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [243, 412], "edge": true}
+{"seed": 100066, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [242, 340], "edge": false}
+{"seed": 100067, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [245, 459], "edge": false}
+{"seed": 100068, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [264, 379], "edge": false}
+{"seed": 100069, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [249, 425], "edge": false}
+{"seed": 100070, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [255, 332, 469], "edge": false}
+{"seed": 100071, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [272, 365], "edge": false}
+{"seed": 100072, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [285, 374, 467], "edge": false}
+{"seed": 100073, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [279], "edge": false}
+{"seed": 100074, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [100, 286, 376], "edge": false}
+{"seed": 100075, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [241, 371], "edge": false}
+{"seed": 100076, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [242, 414], "edge": false}
+{"seed": 100077, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [258, 462], "edge": false}
+{"seed": 100078, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [286, 356, 425], "edge": false}
+{"seed": 100079, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [270, 431], "edge": false}
+{"seed": 100080, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [253, 320, 463], "edge": false}
+{"seed": 100081, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [270, 438], "edge": false}
+{"seed": 100082, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [269], "edge": false}
+{"seed": 100083, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [244, 343], "edge": false}
+{"seed": 100084, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [282, 420], "edge": false}
+{"seed": 100085, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [273, 466], "edge": false}
+{"seed": 100086, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [243, 478], "edge": false}
+{"seed": 100087, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [302, 415], "edge": false}
+{"seed": 100088, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [265, 354], "edge": false}
+{"seed": 100089, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [247, 354], "edge": false}
+{"seed": 100090, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [288, 406], "edge": false}
+{"seed": 100091, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [248, 415], "edge": true}
+{"seed": 100092, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [256, 346, 429], "edge": false}
+{"seed": 100093, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [252], "edge": false}
+{"seed": 100094, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [77, 249, 336], "edge": true}
+{"seed": 100095, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [270, 401], "edge": false}
+{"seed": 100096, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [300, 403, 467], "edge": false}
+{"seed": 100097, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [249, 369], "edge": false}
+{"seed": 100098, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [318], "edge": false}
+{"seed": 100099, "d": 3, "p": null, "exact": false, "alpha": 0.01, "breaks": [260, 410], "edge": false}

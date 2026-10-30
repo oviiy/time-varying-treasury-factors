@@ -1,0 +1,23 @@
+{
+ "method": {
+  "name": "scan2",
+  "d": 3,
+  "alpha": 0.01,
+  "bw_mode": "scale",
+  "min_window": 60,
+  "restart": 60,
+  "step": 6,
+  "B": 999,
+  "gate": null,
+  "v": "m1",
+  "bw_value": 0.5
+ },
+ "dgp": {
+  "generator": "w9",
+  "setup": "null3",
+  "T": 480,
+  "tau": 240,
+  "dataset": "jkv"
+ },
+ "v": "w9-phase0-2"
+}

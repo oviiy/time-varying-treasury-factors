@@ -1,0 +1,21 @@
+{
+ "method": {
+  "name": "gatedsplit",
+  "d": 3,
+  "alpha": 0.05,
+  "B": 200,
+  "step": 6,
+  "trim": 0.1,
+  "kind": "sym",
+  "v": "m2"
+ },
+ "dgp": {
+  "generator": "w9",
+  "setup": "break",
+  "T": 480,
+  "tau": 240,
+  "dataset": "jkv",
+  "resid_rho": 0.7
+ },
+ "v": "w9-phase0-2"
+}

@@ -1,0 +1,28 @@
+{
+ "method": {
+  "name": "scangrid",
+  "d": 3,
+  "B": 999,
+  "windows": [
+   36,
+   60,
+   120
+  ],
+  "alphas": [
+   0.01,
+   0.005,
+   0.002
+  ],
+  "step": 6,
+  "bw": "full",
+  "v": 1
+ },
+ "dgp": {
+  "generator": "w9",
+  "setup": "null3",
+  "T": 480,
+  "tau": 240,
+  "dataset": "jkv"
+ },
+ "v": "w9-phase0-2"
+}
