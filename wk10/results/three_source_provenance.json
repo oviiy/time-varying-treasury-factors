@@ -1,0 +1,33 @@
+{
+  "sources": {
+    "wk9\\handover\\data\\UnsmFB_70-09.csv": "4b0d279c671e4fb70d7b527000451533e2787445975d156994fb0e4f04b86dbe",
+    "wk9\\handover\\data\\treasury_cmt_h15_monthly_1962_2026.csv": "cf0eab668945ea7f441027d29f03b33cbbcc2c654e09215bb63634937c85cbff",
+    "data\\derived\\treasury_par_yields_monthly_1990_2026.csv": "b09412a177e74f9f4edd81de6016832f44eed4c8238f2edffa1d23e5e035777d"
+  },
+  "grid": [
+    3,
+    6,
+    12,
+    24,
+    36,
+    60,
+    84,
+    120
+  ],
+  "periods": {
+    "1990_2009": [
+      "1990-01",
+      "2009-12"
+    ],
+    "1990_1999": [
+      "1990-01",
+      "1999-12"
+    ],
+    "2000_2009": [
+      "2000-01",
+      "2009-12"
+    ]
+  },
+  "units": "yield levels in annual percentage points; PCA fits standardized maturity columns; NS/NSS fits raw yield levels",
+  "interpretation": "descriptive in-sample residual autocorrelations, not empirical test p-values"
+}

@@ -1,5 +1,7 @@
 # Week 10 — residual dependence and the full-sample test
 
+**Main document:** [WEEK10_RESEARCH_PLAN_AND_EVIDENCE.md](WEEK10_RESEARCH_PLAN_AND_EVIDENCE.md). This one file consolidates the 12 November meeting's research priorities, new cross-dataset results, causal analysis, source and literature review, and the next simulation gates. The earlier separate reading list and question note have been incorporated there.
+
 The 12 November meeting shifted the priority to the validity of the **full-sample** Su–Wang test. The exploratory break-date scans are on hold. This folder starts with a reproducible residual diagnostic and a targeted literature review; it does not announce a corrected test or a historical break.
 
 ## Meeting decisions and open questions
@@ -12,7 +14,7 @@ The source is the supplied 12 November meeting transcript. These are research di
 | 09:33–10:22 | Su–Wang A.7(i) invokes a martingale-difference condition; the actual bootstrap generates independent months. The supervisor asked to think about the error process explicitly. | Separate the theoretical restriction, bootstrap design and observed fitted residuals. |
 | 15:25–16:31 | Serially persistent residuals may signal a misspecified factor model, not merely an inconvenient bootstrap. | Compare factor ranks and fitting families before modifying inference. |
 | 17:47–18:56 | Extending diagnostics to the Treasury panel and four factors was proposed; the supervisor expected persistence might remain. | Compare JKV and CMT on their full samples and on aligned months/maturities. |
-| 20:04–20:41 | Both will think further; a literature review of residual serial dependence in yield-curve factor models was proposed. | See [literature_review.md](literature_review.md). |
+| 20:04–20:41 | Both will think further; a literature review of residual serial dependence in yield-curve factor models was proposed. | See the consolidated [research document](WEEK10_RESEARCH_PLAN_AND_EVIDENCE.md). |
 
 ## First diagnostic completed
 
@@ -38,4 +40,4 @@ The main measure is the **median lag-one autocorrelation of fitted residuals acr
 3. **Choose a principled method.** Evaluate a bootstrap that preserves temporal and cross-maturity dependence, or a test whose theory permits it, against both mechanisms. The Week 9 global- and local-residual AR(1) bootstrap variants are diagnostic failures, not adopted fixes.
 4. **Return to the real data only after the null is calibrated.** Revisit full-sample rejection first. Dating scans remain secondary.
 
-The working questions for the supervisor are in [research_questions.md](research_questions.md). The earlier Week 9 findings remain in `wk9/handover`; nothing there was overwritten.
+The working questions, new cross-source analysis and literature review are in the consolidated [research document](WEEK10_RESEARCH_PLAN_AND_EVIDENCE.md). The earlier Week 9 findings remain in `wk9/handover`; nothing there was overwritten.

@@ -20,7 +20,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
-W9 = ROOT / "wk9" / "handover"
+W9 = next((p for p in (ROOT / "wk9" / "handover", ROOT / "handover")
+           if (p / "data" / "UnsmFB_70-09.csv").exists()
+           and (p / "code" / "sim_regime_break.py").exists()), None)
+if W9 is None:
+    raise FileNotFoundError("Week 9 handover inputs not found in wk9/handover or handover")
 sys.path.insert(0, str(W9 / "code"))
 
 from sim_regime_break import fit_nss  # noqa: E402: same NS/NSS fitting helper as Week 9
