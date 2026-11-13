@@ -15,7 +15,7 @@ import pandas as pd
 from diagnose_residuals import (ROOT, HERE, MATURITIES, JKV_FILE, CMT_FILE,
                                 acf, global_pca, fit_nss, kernel_matrices, local_fit)
 
-TNC_FILE = ROOT / "data" / "derived" / "treasury_par_yields_monthly_1990_2026.csv"
+TNC_FILE = HERE / "data" / "treasury_par_yields_monthly_1990_2026.csv"
 MATS = np.array(MATURITIES)
 PERIODS = {"1990_2009": ("1990-01", "2009-12"),
            "1990_1999": ("1990-01", "1999-12"),

@@ -14,8 +14,8 @@ import pandas as pd
 from compare_panels import diagnostics
 from diagnose_residuals import ROOT, HERE, MATURITIES, CMT_FILE, acf
 
-GSW_FILE = ROOT / "references" / "JKV2014-data" / "GSW_FRED_80-2608.csv"
-TNC_FILE = ROOT / "data" / "derived" / "treasury_par_yields_monthly_1990_2026.csv"
+GSW_FILE = HERE / "data" / "GSW_FRED_80-2608.csv"
+TNC_FILE = HERE / "data" / "treasury_par_yields_monthly_1990_2026.csv"
 PERIODS = {"2006_2026": ("2006-09", "2026-08"),
            "2006_2016": ("2006-09", "2016-08"),
            "2016_2026": ("2016-09", "2026-08")}

@@ -9,7 +9,6 @@ import csv
 import hashlib
 import json
 import os
-import sys
 from pathlib import Path
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -20,19 +19,12 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
-W9 = next((p for p in (ROOT / "wk9" / "handover", ROOT / "handover")
-           if (p / "data" / "UnsmFB_70-09.csv").exists()
-           and (p / "code" / "sim_regime_break.py").exists()), None)
-if W9 is None:
-    raise FileNotFoundError("Week 9 handover inputs not found in wk9/handover or handover")
-sys.path.insert(0, str(W9 / "code"))
-
-from sim_regime_break import fit_nss  # noqa: E402: same NS/NSS fitting helper as Week 9
+from factor_models import fit_nss  # noqa: E402
 from su_wang_monthly import fit as local_fit, kernel_matrices  # noqa: E402
 
 MATURITIES = (3, 6, 12, 24, 36, 60, 84, 120)
-JKV_FILE = W9 / "data" / "UnsmFB_70-09.csv"
-CMT_FILE = W9 / "data" / "treasury_cmt_h15_monthly_1962_2026.csv"
+JKV_FILE = HERE / "data" / "UnsmFB_70-09.csv"
+CMT_FILE = HERE / "data" / "treasury_cmt_h15_monthly_1962_2026.csv"
 
 
 def source_hash(path: Path) -> str:

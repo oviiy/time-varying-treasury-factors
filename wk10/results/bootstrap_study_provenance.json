@@ -1,0 +1,97 @@
+{
+  "input_hashes": {
+    "GSW_FRED_80-2608.csv": "3e42cdf7732079e039892316e622a257a759a657643c1790280e79e1125d58d7",
+    "treasury_cmt_h15_monthly_1962_2026.csv": "cf0eab668945ea7f441027d29f03b33cbbcc2c654e09215bb63634937c85cbff",
+    "treasury_par_yields_monthly_1990_2026.csv": "b09412a177e74f9f4edd81de6016832f44eed4c8238f2edffa1d23e5e035777d",
+    "UnsmFB_70-09.csv": "4b0d279c671e4fb70d7b527000451533e2787445975d156994fb0e4f04b86dbe"
+  },
+  "paper_hash": "2b5a47c486f7dc78e1a9c7276c31bfb66ab5edb201c160c6b400840d09102440",
+  "reps": 200,
+  "B": 199,
+  "alpha": 0.05,
+  "T": 240,
+  "jobs": 12,
+  "scenarios": [
+    [
+      "null_iid",
+      0.0,
+      false
+    ],
+    [
+      "null_ar03",
+      0.3,
+      false
+    ],
+    [
+      "null_ar06",
+      0.6,
+      false
+    ],
+    [
+      "alt_iid",
+      0.0,
+      true
+    ],
+    [
+      "alt_ar03",
+      0.3,
+      true
+    ],
+    [
+      "alt_ar06",
+      0.6,
+      true
+    ],
+    [
+      "alt_loading_iid",
+      0.0,
+      true
+    ],
+    [
+      "alt_loading_ar03",
+      0.3,
+      true
+    ],
+    [
+      "alt_loading_ar06",
+      0.6,
+      true
+    ],
+    [
+      "null_ar03_cross",
+      0.3,
+      false
+    ],
+    [
+      "alt_ar03_cross",
+      0.3,
+      true
+    ],
+    [
+      "null_ar_hetero",
+      0.45,
+      false
+    ],
+    [
+      "alt_ar_hetero",
+      0.45,
+      true
+    ]
+  ],
+  "methods": [
+    "paper_iid",
+    "ar1_global",
+    "ar1_local",
+    "ar1_pooled",
+    "ar1_oracle",
+    "ar1_oracle_rho",
+    "prewhiten_pooled",
+    "prewhiten_oracle"
+  ],
+  "DGP": "Week 9 nested NS/NSS 3-to-4 generator plus fixed-rank loading shift; factor AR1 calibrated on source; error SD calibrated on rank-3 residuals; error AR1 common or heterogeneous 0.2..0.7; optional cross-maturity Toeplitz correlation 0.3^distance; innovations scaled to fixed marginal SD",
+  "decision": "add-one p < .05; early stop only after nonrejection is certain at .05",
+  "ar1_oracle_rho": "known true error rho but innovation covariance estimated from fixed-PCA residuals",
+  "ar1_oracle": "known true error rho and diagonal error variance, available only in simulation; not an upper bound on power",
+  "prewhiten": "common scalar AR1 filter y_t-rho*y_(t-1), then original independent-month SW bootstrap; pooled rho is estimated from fixed-PCA residuals; requires homogeneous AR1 error under the null",
+  "caution": "exploratory finite-grid Monte Carlo; no proof of bootstrap validity"
+}
