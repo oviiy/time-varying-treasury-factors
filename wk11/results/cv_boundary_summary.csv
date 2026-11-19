@@ -1,0 +1,17 @@
+dataset,scenario,selected_c,panels
+JKV17,factor_arrival_ar03,3.0,2
+JKV17,factor_arrival_ar03,5.0,98
+JKV17,loading_shift_ar03,3.0,9
+JKV17,loading_shift_ar03,5.0,91
+JKV17,null_ar03,5.0,100
+JKV17,null_iid,5.0,100
+Treasury8,factor_arrival_ar03,3.0,4
+Treasury8,factor_arrival_ar03,5.0,96
+Treasury8,loading_shift_ar03,2.0,10
+Treasury8,loading_shift_ar03,3.0,32
+Treasury8,loading_shift_ar03,5.0,58
+Treasury8,null_ar03,2.0,1
+Treasury8,null_ar03,3.0,2
+Treasury8,null_ar03,5.0,97
+Treasury8,null_iid,3.0,1
+Treasury8,null_iid,5.0,99

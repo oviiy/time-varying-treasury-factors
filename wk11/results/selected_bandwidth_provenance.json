@@ -1,0 +1,21 @@
+{
+  "T": 240,
+  "B": 199,
+  "reps": 100,
+  "alpha": 0.05,
+  "scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "scenarios": [
+    "null3_iid",
+    "null3_ar03",
+    "alt3to4_ar03",
+    "null4_ar03"
+  ],
+  "CV": "six-month validation block plus six-month guard gap; >=90% coverage; minimize reconstruction MSE",
+  "selection": "same CV applied to observed panel and every bootstrap draw",
+  "bootstrap": "per-maturity fitted AR(1) with shrunk same-month innovation covariance",
+  "limitations": "four DGPs, two panel calibrations, finite B/R, no proof for real-data errors"
+}

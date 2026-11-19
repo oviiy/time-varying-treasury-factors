@@ -66,6 +66,12 @@ def pct(df, dataset, scenario, scale):
     return f"{row.iloc[0].reject_rate * 100:.1f}"
 
 
+def selected_pct(df, dataset, scenario):
+    row = df[(df.dataset == dataset) & (df.scenario == scenario)]
+    assert len(row) == 1 and int(row.iloc[0].reps) == 100
+    return f"{row.iloc[0].reject_rate * 100:.0f}%"
+
+
 def card(slide, x, y, w, h, heading, body):
     box(slide, x, y, w, h, fill=WHITE, line=MIST)
     text(slide, x + .17, y + .14, w - .34, .32, heading, size=14, color=TEAL, bold=True)
@@ -76,6 +82,7 @@ def main():
     original = HERE / "inputs" / "Week9_source.pptx"
     iid = pd.read_csv(HERE / "results" / "bandwidth_test_summary.csv")
     ar = pd.read_csv(HERE / "results" / "bandwidth_ar_test_summary.csv")
+    selected = pd.read_csv(HERE / "results" / "selected_bandwidth_summary.csv")
     prs = Presentation(original)
     assert len(prs.slides) == 24
 
@@ -108,7 +115,7 @@ def main():
         box(s, x, 3.21, 3.83, 2.17, fill="203465")
         text(s, x + .18, 3.46, 3.5, .38, title, size=16, bold=True, color="8ED1C7")
         text(s, x + .18, 3.98, 3.46, 1.1, body, size=17, color=WHITE)
-    text(s, .67, 6.74, 11, .35, "Week 9 results remain; slides 26–29 show the new evidence.", size=13, color="D9E1F0")
+    text(s, .67, 6.74, 11, .35, "Week 9 results remain; slides 26–30 show the new evidence.", size=13, color="D9E1F0")
     text(s, 12.08, 7.02, .58, .23, "25", size=14, color="D9E1F0", align="r")
 
     # 26: observational fit diagnostic.
@@ -175,6 +182,28 @@ def main():
     card(s, 8.06, 1.86, 4.6, 1.66, "What we can keep", "Use blocked CV and rank checks to diagnose the fit before testing.")
     card(s, 8.06, 3.73, 4.6, 2.03, "What is still open", "Calibrate the entire data-chosen-h + bootstrap procedure under persistent errors before reading empirical p-values or break dates.")
     takeaway(s, "No validated real-data rejection yet; bandwidth choice and serial-error inference must work together.")
+
+    s = new_slide(prs)
+    header(s, "V · WEEK 11 / COMPLETE PIPELINE", "Re-selecting h in every bootstrap draw is not the final fix",
+           "Blocked CV + per-maturity AR bootstrap; 100 panels per cell, B=199, T=240, 5% test.", "30")
+    rows = [
+        ("JKV · 17 tenors", selected_pct(selected, "JKV17", "null3_iid"),
+         selected_pct(selected, "JKV17", "null3_ar03"),
+         selected_pct(selected, "JKV17", "null4_ar03"),
+         selected_pct(selected, "JKV17", "alt3to4_ar03")),
+        ("Treasury · 8 tenors", selected_pct(selected, "Treasury8", "null3_iid"),
+         selected_pct(selected, "Treasury8", "null3_ar03"),
+         selected_pct(selected, "Treasury8", "null4_ar03"),
+         selected_pct(selected, "Treasury8", "alt3to4_ar03")),
+    ]
+    tbl(s, .67, 1.88, 12, 1.76,
+        ["Panel", "r=3 iid\nsize", "r=3 AR(.3)\nsize", "r=4 AR(.3)\nsize", "3→4 AR(.3)\npower"],
+        rows, widths=[3.45, 2.1, 2.18, 2.18, 2.09], sizes=[12, 11, 11, 11, 11])
+    card(s, .67, 4.02, 5.82, 1.66, "What the CV actually did",
+         "Every observed simulation chose the widest candidate c=2. It rarely varied inside bootstrap draws.")
+    card(s, 6.77, 4.02, 5.9, 1.66, "What the meeting implies",
+         "Consider model specification and error dynamics together; keep the full-sample test ahead of dating.")
+    takeaway(s, "Size is not visibly inflated here, but 12–13% power is low and CV sits at its boundary.")
 
     out = HERE / "slides" / "Week11_Bandwidth_Update.pptx"
     out.parent.mkdir(parents=True, exist_ok=True)
