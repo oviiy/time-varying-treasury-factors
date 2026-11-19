@@ -1,6 +1,6 @@
 """Local-PCA bandwidth diagnostics, with factor count fixed at 3 or 4.
 
-Run from the repository root: python wk10/bandwidth_diagnostics.py
+Run from the repository root: python wk11/bandwidth_diagnostics.py
 Blocked CV excludes each six-month validation block and a six-month buffer
 from the local covariance fit. The held-out month's factor score is still
 projected from its own cross section; this tests loading reconstruction,
@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +19,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from diagnose_residuals import HERE, MATURITIES, acf, global_pca, load_panels
+HERE = Path(__file__).resolve().parent
+SOURCE_DATA = HERE.parent / "wk10" / "data"
+sys.path.insert(0, str(HERE.parent / "wk10"))
+
+from diagnose_residuals import MATURITIES, acf, global_pca, load_panels
 from su_wang_monthly import fit, kernel_matrices
 
 SCALES = (0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0)
@@ -27,9 +33,9 @@ GAP = 6
 
 def panels() -> dict[str, np.ndarray]:
     out = {key: y for key, (_, y, _) in load_panels().items()}
-    g = pd.read_csv(HERE / "data" / "GSW_FRED_80-2608.csv")
+    g = pd.read_csv(SOURCE_DATA / "GSW_FRED_80-2608.csv")
     g["month"] = pd.to_datetime(g.pop("date").astype(str), format="%Y%m%d").dt.to_period("M")
-    p = pd.read_csv(HERE / "data" / "treasury_par_yields_monthly_1990_2026.csv", parse_dates=["date"])
+    p = pd.read_csv(SOURCE_DATA / "treasury_par_yields_monthly_1990_2026.csv", parse_dates=["date"])
     p["month"] = p.pop("date").dt.to_period("M")
     monthly = pd.period_range("2006-09", "2026-08", freq="M")
     for name, frame, cols in (
@@ -125,7 +131,7 @@ def run() -> None:
     pd.DataFrame(selected).to_csv(out / "bandwidth_cv_selection.csv", index=False, float_format="%.6f")
     (out / "bandwidth_provenance.json").write_text(json.dumps({
         "data_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                        for p in (HERE / "data").glob("*.csv")},
+                        for p in SOURCE_DATA.glob("*.csv")},
         "scales": SCALES, "validation_block_months": BLOCK, "gap_months": GAP,
         "standardization": "full-window, per maturity, ddof=1, as in the SW test",
         "selection": "minimum blocked-CV cross-sectional reconstruction MSE among c>=0.5 with >=90% eligible months",

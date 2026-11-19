@@ -1,6 +1,6 @@
 """Known-truth check of factor rank, bandwidth, and serial error effects.
 
-Run: python wk10/bandwidth_truth_check.py --reps 60 --jobs 8
+Run: python wk11/bandwidth_truth_check.py --reps 60 --jobs 8
 The null loadings never change. Rank 3/4 and IID/AR(0.3) errors are crossed
 so persistence cannot automatically be attributed to bandwidth or rank.
 """
@@ -9,7 +9,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -20,8 +22,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "wk10"))
+
 from bootstrap_study import read_models
-from diagnose_residuals import HERE, acf, global_pca
+from diagnose_residuals import acf, global_pca
 from factor_models import simulate_factors, simulate_panel
 from su_wang_monthly import fit, kernel_matrices
 

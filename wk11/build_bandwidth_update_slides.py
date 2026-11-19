@@ -1,4 +1,4 @@
-"""Append a concise Week 10 addendum to a copy of the original Week 9 deck.
+"""Append a concise Week 11 addendum to a copy of the original Week 9 deck.
 
 Run after both bandwidth Monte Carlo scripts. The Week 9 source is never modified.
 """
@@ -15,7 +15,7 @@ from pptx.util import Inches, Pt
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0, str(ROOT / "wk9" / "handover" / "code"))
+sys.path.insert(0, str(HERE / "inputs"))
 from deck_style import CREAM, GREY, INK, MIST, NAVY, TEAL, WHITE, box, header, new_slide, text  # noqa: E402
 
 
@@ -73,7 +73,7 @@ def card(slide, x, y, w, h, heading, body):
 
 
 def main():
-    original = ROOT / "wk9" / "handover" / "treasury_break_benchmark.pptx"
+    original = HERE / "inputs" / "Week9_source.pptx"
     iid = pd.read_csv(HERE / "results" / "bandwidth_test_summary.csv")
     ar = pd.read_csv(HERE / "results" / "bandwidth_ar_test_summary.csv")
     prs = Presentation(original)
@@ -84,18 +84,18 @@ def main():
     s = prs.slides[9]
     replace_one(s, "Bandwidth is fine; autocorrelated errors are not", "Bandwidth needs re-checking; AR errors remain")
     replace_one(s, "Narrower h: more power, size closer to nominal (11% at 10% for c = 0.5). The rule is valid; keep it.",
-                "Under i.i.d. errors, narrower h raised power. Week 10 checks whether that conclusion survives persistent noise.")
+                "Under i.i.d. errors, narrower h raised power. Week 11 checks whether that conclusion survives persistent noise.")
     replace_one(s, "The main finding: with realistic errors the test always rejects, so real-data rejections are not yet evidence.",
-                "Week 10 update: tuning bandwidth alone does not fix false rejections under persistent errors.")
+                "Week 11 update: tuning bandwidth alone does not fix false rejections under persistent errors.")
     s = prs.slides[14]
     replace_one(s, "rule of thumb (c = 1)", "Week 9: rule of thumb")
     replace_one(s, "valid; narrower gains are small", "i.i.d. benchmark only; see update")
     replace_one(s, "One open decision blocks the rest: how the bootstrap should handle autocorrelated errors.",
-                "Week 10 addendum: re-check bandwidth before inference; then validate the bootstrap under persistent errors.")
+                "Week 11 addendum: re-check bandwidth before inference; then validate the bootstrap under persistent errors.")
 
     # 25: section / simple causal map.
     s = new_slide(prs, bg=NAVY)
-    text(s, .67, .4, 12, .3, "WEEK 10 · BANDWIDTH UPDATE", size=14, bold=True, color="8ED1C7")
+    text(s, .67, .4, 12, .3, "WEEK 11 · BANDWIDTH UPDATE", size=14, bold=True, color="8ED1C7")
     text(s, .67, 1.05, 12, 1.13, "Can bandwidth explain the persistent residuals?", size=31, bold=True,
          color=WHITE, font="Georgia")
     text(s, .67, 2.19, 12, .55, "Advisor's question: with 3 or 4 factors fixed, tune local bandwidth before interpreting the test.",
@@ -113,7 +113,7 @@ def main():
 
     # 26: observational fit diagnostic.
     s = new_slide(prs)
-    header(s, "V · WEEK 10 / REAL DATA", "Narrower h reduces residual persistence — but may overfit",
+    header(s, "V · WEEK 11 / REAL DATA", "Narrower h reduces residual persistence — but may overfit",
            "h = c × Su–Wang rule; rank held at 3 or 4. Six-month blocked reconstruction chooses h by held-out fit.", "26")
     rows = [
         ("JKV · 17 tenors · r=3", ".452", ".355", ".5", ".355"),
@@ -132,7 +132,7 @@ def main():
 
     # 27: controlled mechanisms.
     s = new_slide(prs)
-    header(s, "V · WEEK 10 / KNOWN TRUTH", "Three explanations can produce persistent residuals",
+    header(s, "V · WEEK 11 / KNOWN TRUTH", "Three explanations can produce persistent residuals",
            "No structural change in any row. Mean median residual lag-1 correlation across 60 panels, T = 240.", "27")
     tbl(s, .67, 1.94, 12, 2.45,
         ["Known truth / fitted rank", "JKV c=.25", "JKV c=1", "Treasury c=.25", "Treasury c=1"],
@@ -148,7 +148,7 @@ def main():
 
     # 28: fixed-bandwidth size in the original bootstrap.
     s = new_slide(prs)
-    header(s, "V · WEEK 10 / SIZE TEST", "Does tuning h fix the original bootstrap? No.",
+    header(s, "V · WEEK 11 / SIZE TEST", "Does tuning h fix the original bootstrap? No.",
            "Full-sample 5% test; 200 panels per cell, B=199. Null: fixed loadings, error AR(.3).", "28")
     rows = []
     for ds, label in [("JKV17", "JKV · r=3"), ("Treasury8", "Treasury · r=3"),
@@ -163,7 +163,7 @@ def main():
 
     # 29: candidate AR bootstrap, matched null/alternative, then decision.
     s = new_slide(prs)
-    header(s, "V · WEEK 10 / DECISION", "AR bootstrap helps size; the power cost remains",
+    header(s, "V · WEEK 11 / DECISION", "AR bootstrap helps size; the power cost remains",
            "Per-maturity AR(1) bootstrap crossed with h; same 200-panel AR(.3) DGP and 5% test.", "29")
     rows = []
     for ds, label in [("JKV17", "JKV"), ("Treasury8", "Treasury")]:
@@ -176,7 +176,7 @@ def main():
     card(s, 8.06, 3.73, 4.6, 2.03, "What is still open", "Calibrate the entire data-chosen-h + bootstrap procedure under persistent errors before reading empirical p-values or break dates.")
     takeaway(s, "No validated real-data rejection yet; bandwidth choice and serial-error inference must work together.")
 
-    out = HERE / "slides" / "Week10_Bandwidth_Update.pptx"
+    out = HERE / "slides" / "Week11_Bandwidth_Update.pptx"
     out.parent.mkdir(parents=True, exist_ok=True)
     prs.save(out)
     print(out)
