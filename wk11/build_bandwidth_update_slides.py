@@ -102,15 +102,15 @@ def main():
 
     # 25: section / simple causal map.
     s = new_slide(prs, bg=NAVY)
-    text(s, .67, .4, 12, .3, "WEEK 11 · BANDWIDTH UPDATE", size=14, bold=True, color="8ED1C7")
-    text(s, .67, 1.05, 12, 1.13, "Can bandwidth explain the persistent residuals?", size=31, bold=True,
+    text(s, .67, .4, 12, .3, "WEEK 11 · FOLLOW-UP TO LAST MEETING", size=14, bold=True, color="8ED1C7")
+    text(s, .67, 1.05, 12, 1.13, "Can we trust the full-sample rejection?", size=31, bold=True,
          color=WHITE, font="Georgia")
-    text(s, .67, 2.19, 12, .55, "Advisor's question: with 3 or 4 factors fixed, tune local bandwidth before interpreting the test.",
+    text(s, .67, 2.19, 12, .55, "Last meeting: pause break dating; examine predictable residuals. New advice: fix rank and tune bandwidth.",
          size=17, color="D9E1F0")
     for x, title, body in [
-        (.67, "1 · FIT", "Does a narrower local window reduce residual persistence without overfitting?"),
-        (4.75, "2 · TRUTH", "Can known AR errors or a missing factor create the same symptom?"),
-        (8.83, "3 · TEST", "After choosing h, is the full-sample rejection rate still near 5%?"),
+        (.67, "1 · FROM THE MEETING", "First establish size and power; check whether the model or its error process is misspecified."),
+        (4.75, "2 · WHAT WE DID", "Compare data and ranks; tune h; test known no-change and 3-to-4-change simulations."),
+        (8.83, "3 · WHAT WE FOUND", "Bandwidth helps fit. AR bootstrap reduces false rejection but weak-change power stays low."),
     ]:
         box(s, x, 3.21, 3.83, 2.17, fill="203465")
         text(s, x + .18, 3.46, 3.5, .38, title, size=16, bold=True, color="8ED1C7")
@@ -179,9 +179,9 @@ def main():
                          pct(ar, ds, "alt3to4_ar03", c) + "%"))
     tbl(s, .67, 1.86, 7.1, 3.9, ["Panel", "c", "size", "3→4 power"], rows,
         widths=[2.3, 1.2, 1.7, 1.9], sizes=[12.5, 12, 12, 12])
-    card(s, 8.06, 1.86, 4.6, 1.66, "What we can keep", "Use blocked CV and rank checks to diagnose the fit before testing.")
-    card(s, 8.06, 3.73, 4.6, 2.03, "What is still open", "Calibrate the entire data-chosen-h + bootstrap procedure under persistent errors before reading empirical p-values or break dates.")
-    takeaway(s, "No validated real-data rejection yet; bandwidth choice and serial-error inference must work together.")
+    card(s, 8.06, 1.86, 4.6, 1.66, "What we can keep", "The meeting's size/power logic: compare a known no-change case with the same error process plus a change.")
+    card(s, 8.06, 3.73, 4.6, 2.03, "What is still open", "Re-selecting h inside every bootstrap still leaves weak-change power low. See the final check next.")
+    takeaway(s, "AR bootstrap is promising for size, but is not yet a reliable final test of weak changes.")
 
     s = new_slide(prs)
     header(s, "V · WEEK 11 / COMPLETE PIPELINE", "Re-selecting h in every bootstrap draw is not the final fix",
@@ -201,8 +201,8 @@ def main():
         rows, widths=[3.45, 2.1, 2.18, 2.18, 2.09], sizes=[12, 11, 11, 11, 11])
     card(s, .67, 4.02, 5.82, 1.66, "What the CV actually did",
          "Every observed simulation chose the widest candidate c=2. It rarely varied inside bootstrap draws.")
-    card(s, 6.77, 4.02, 5.9, 1.66, "What the meeting implies",
-         "Consider model specification and error dynamics together; keep the full-sample test ahead of dating.")
+    card(s, 6.77, 4.02, 5.9, 1.66, "Research decision",
+         "Decide whether the paper models persistent measurement errors or changes the dynamic factor specification; validate the test before dating.")
     takeaway(s, "Size is not visibly inflated here, but 12–13% power is low and CV sits at its boundary.")
 
     out = HERE / "slides" / "Week11_Bandwidth_Update.pptx"
