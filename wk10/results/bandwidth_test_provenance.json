@@ -1,0 +1,59 @@
+{
+  "reps": 200,
+  "B": 199,
+  "T": 240,
+  "alpha": 0.05,
+  "scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "scenarios": [
+    [
+      "null3_iid",
+      3,
+      0.0,
+      false
+    ],
+    [
+      "null3_ar03",
+      3,
+      0.3,
+      false
+    ],
+    [
+      "null3_ar06",
+      3,
+      0.6,
+      false
+    ],
+    [
+      "alt3to4_iid",
+      3,
+      0.0,
+      true
+    ],
+    [
+      "alt3to4_ar03",
+      3,
+      0.3,
+      true
+    ],
+    [
+      "null4_iid",
+      4,
+      0.0,
+      false
+    ],
+    [
+      "null4_ar03",
+      4,
+      0.3,
+      false
+    ]
+  ],
+  "jobs": 12,
+  "decision": "add-one upper-tail p < .05; early stop only after non-rejection is certain",
+  "bootstrap": "independent monthly Gaussian errors with shrinkage of same-month maturity covariance, as in wk10/su_wang_monthly.py",
+  "warning": "fixed h by scenario; data-dependent h selection is not repeated inside bootstrap; do not use these as selected-h empirical p-values"
+}

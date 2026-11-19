@@ -1,0 +1,20 @@
+{
+  "reps": 200,
+  "B": 199,
+  "T": 240,
+  "alpha": 0.05,
+  "scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "scenarios": [
+    "null3_iid",
+    "null3_ar03",
+    "alt3to4_ar03",
+    "null4_ar03"
+  ],
+  "jobs": 12,
+  "method": "full-sample fixed-PCA residual per-maturity AR1 plus shrunk same-month innovation covariance; all factors refitted each bootstrap draw",
+  "warning": "Known-truth finite-grid candidate; estimated AR may absorb actual change and reduce power"
+}

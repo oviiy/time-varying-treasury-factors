@@ -1,0 +1,21 @@
+{
+  "reps": 60,
+  "jobs": 8,
+  "T": 240,
+  "scales": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "factor_ranks": [
+    3,
+    4
+  ],
+  "error_rho": [
+    0.0,
+    0.3
+  ],
+  "DGP": "fixed NS/NSS loadings and factor AR paths calibrated on JKV17 or historical Treasury8; independent maturity errors, marginal error variance held fixed when rho changes",
+  "purpose": "known truth diagnosis of residual autocorrelation, not a size/power experiment"
+}
