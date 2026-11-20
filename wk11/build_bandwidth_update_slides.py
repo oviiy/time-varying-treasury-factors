@@ -165,7 +165,7 @@ def main():
          "1990–2009, 240 monthly observations; standardize each maturity, then fit fixed-loading PCA.",
          size=12.5, color=TEAL, bold=True)
     tbl(s, .67, 3.11, 12, 1.4, ["Number of factors", "JKV zero-coupon", "Treasury par"],
-        [("3 factors", ".717", ".694"), ("4 factors", ".554", ".513")],
+        [("3 factors", "0.717", "0.694"), ("4 factors", "0.554", "0.513")],
         widths=[4, 4, 4], sizes=[13, 13, 13])
     text(s, .67, 4.83, 11.9, .56,
          "Literature: Diebold–Li motivates factor descriptions of yields; Dempster–Tang studies correlated measurement errors. Su–Wang's A.7(i) uses a martingale-difference idiosyncratic error; its bootstrap does not recreate monthly AR errors.",
@@ -189,14 +189,14 @@ def main():
     tbl(s, .67, 3.36, 12, 2.58,
         ["Data / model", "MSE ratio", "Innovation ρ₁", "Interpretation"],
         [
-            ("JKV · AR(0)", "1.000", ".645", "baseline"),
-            ("JKV · AR(1)", ".366", ".004", "large gain"),
-            ("JKV · AR(2)", ".369", ".047", "no clear gain"),
-            ("JKV · AR(3)", ".347", ".045", "small MSE gain"),
-            ("Treasury · AR(0)", "1.000", ".650", "baseline"),
-            ("Treasury · AR(1)", ".386", ".050", "large gain"),
-            ("Treasury · AR(2)", ".386", ".092", "no clear gain"),
-            ("Treasury · AR(3)", ".389", ".063", "no clear gain"),
+            ("JKV · AR(0)", "1.000", "0.645", "reference: predict zero"),
+            ("JKV · AR(1)", "0.366", "0.004", "63% lower forecast MSE"),
+            ("JKV · AR(2)", "0.369", "0.047", "similar to AR(1)"),
+            ("JKV · AR(3)", "0.347", "0.045", "slightly lower MSE"),
+            ("Treasury · AR(0)", "1.000", "0.650", "reference: predict zero"),
+            ("Treasury · AR(1)", "0.386", "0.050", "61% lower forecast MSE"),
+            ("Treasury · AR(2)", "0.386", "0.092", "same MSE as AR(1)"),
+            ("Treasury · AR(3)", "0.389", "0.063", "no MSE improvement"),
         ], widths=[3.4, 2.0, 2.3, 4.3], sizes=[12, 12, 12, 12])
     text(s, .67, 6.02, 11.9, .26,
          "Pooled AR(1) and ridge VAR(1) also tested; no consistent gain. Factor scores use the current yield curve: this is a residual diagnostic.",
@@ -239,8 +239,8 @@ def main():
           "No loading change, error AR(1) with coefficient 0.3, original bootstrap; closer to 5% means better test size.")
     tbl(s, .67, 3.55, 12, 1.42,
         ["Bandwidth", "JKV residual ρ₁", "CMT residual ρ₁", "JKV size", "Treasury size"],
-        [("c = 1", ".452", ".619", "92.0%", "60.0%"),
-         ("c = 0.5", ".355", ".517", "98.5%", "89.5%")],
+        [("c = 1", "0.452", "0.619", "92.0%", "60.0%"),
+         ("c = 0.5", "0.355", "0.517", "98.5%", "89.5%")],
         widths=[2.8, 2.3, 2.3, 2.3, 2.3], sizes=[12, 12, 12, 12, 12])
     text(s, .67, 5.24, 11.9, .77,
          "The two columns measure different things. h controls the local comparison, while the null model's fixed-loading fit and the bootstrap still need a valid serial-error treatment. Blocked CV tended to select wide h, including at its grid boundary in simulations.",
