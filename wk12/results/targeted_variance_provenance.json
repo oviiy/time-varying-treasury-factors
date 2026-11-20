@@ -1,0 +1,17 @@
+{
+  "purpose": "Known-direction diagnostic benchmark, not a deployable test",
+  "T": 240,
+  "error_rho": 0.3,
+  "strength": 0.5,
+  "trim_each_end": 60,
+  "reps_per_phase_dataset": 400,
+  "cutoff": "independent calibration-null 95th percentile",
+  "evaluation": "independent null and alternative seeds",
+  "direction": "true fourth loading projected off true first-three loading span; true noise SD whitening",
+  "statistic": "max absolute log before/after second-moment ratio; or known-midpoint version",
+  "signal_sd_over_noise_sd": {
+    "JKV17": 1.2318471714542112,
+    "Treasury8": 1.0162390641888959
+  },
+  "limitations": "true loading direction, true noise scale, known DGP calibration; no real-data p-value"
+}

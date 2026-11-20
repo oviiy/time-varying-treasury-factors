@@ -1,0 +1,13 @@
+{
+  "data_and_folds": "same 1990-2009 panels and 96/144/192 + 48 folds as joint_forecast_fit",
+  "model": "ridge VAR(1) on standardized complete yield vector",
+  "penalties": [
+    0.0,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "selection": "last 24 training months; one-step observed-lag validation",
+  "limitation": "forecast benchmark, not structural inference or a fixed-loading factor model"
+}

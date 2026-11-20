@@ -1,0 +1,13 @@
+dataset,phase,test,reps,cutoff,rejection_rate,mc_se,oracle_signal_sd_over_noise_sd
+JKV17,evaluation_null,scan_abs_log_var_ratio,400,0.542589,0.077500,0.013369,1.231847
+JKV17,evaluation_null,known_midpoint_abs_log_var_ratio,400,0.364529,0.070000,0.012757,1.231847
+JKV17,factor_arrival,scan_abs_log_var_ratio,400,0.542589,0.975000,0.007806,1.231847
+JKV17,factor_arrival,known_midpoint_abs_log_var_ratio,400,0.364529,0.985000,0.006078,1.231847
+JKV17,loading_shift,scan_abs_log_var_ratio,400,0.542589,0.955000,0.010365,1.231847
+JKV17,loading_shift,known_midpoint_abs_log_var_ratio,400,0.364529,0.970000,0.008529,1.231847
+Treasury8,evaluation_null,scan_abs_log_var_ratio,400,0.561734,0.075000,0.013170,1.016239
+Treasury8,evaluation_null,known_midpoint_abs_log_var_ratio,400,0.366553,0.050000,0.010897,1.016239
+Treasury8,factor_arrival,scan_abs_log_var_ratio,400,0.561734,0.847500,0.017975,1.016239
+Treasury8,factor_arrival,known_midpoint_abs_log_var_ratio,400,0.366553,0.925000,0.013170,1.016239
+Treasury8,loading_shift,scan_abs_log_var_ratio,400,0.561734,0.852500,0.017730,1.016239
+Treasury8,loading_shift,known_midpoint_abs_log_var_ratio,400,0.366553,0.887500,0.015799,1.016239

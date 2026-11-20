@@ -1,0 +1,15 @@
+{
+  "reps": 500,
+  "B": 199,
+  "start_rep": 1000,
+  "strength": 0.5,
+  "scenarios": [
+    "null_ar06",
+    "factor_ar06",
+    "loading_ar06"
+  ],
+  "nominal_alpha": 0.05,
+  "T": 240,
+  "test": "rank-three PCA factor-residual crosscov scan",
+  "bootstrap": "adaptive tenor AR1 versus residual subspace VAR2"
+}

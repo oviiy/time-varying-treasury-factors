@@ -1,0 +1,10 @@
+{
+  "status": "stopped early; screening only",
+  "reason": "JKV17 null AR(0.6) size was 2.2% after 500 reps, while half-strength factor-arrival power was 8.3% after 444 reps",
+  "B": 199,
+  "T": 240,
+  "nominal_alpha": 0.05,
+  "start_rep": 3000,
+  "bootstrap": "adaptive_ar2: select residual-subspace VAR(2) when tenor AR dispersion >0.10 or median tenor AR >0.45; otherwise per-tenor AR(1)",
+  "warning": "partial rows in panels.jsonl are not a complete experiment or confirmatory result"
+}

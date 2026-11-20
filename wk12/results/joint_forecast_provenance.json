@@ -1,0 +1,8 @@
+{
+  "data": "JKV17, matched JKV8, Treasury par8; 1990-2009 240 months",
+  "folds": "train first 96/144/192 months; test next 48 months",
+  "factor_model": "training-only PCA rank 3 or 4; training-only full VAR(1) factor score forecast",
+  "measurement_model": "per-maturity OLS AR(0-3) on training PCA residuals",
+  "forecast": "one month ahead using only previous observed curve for scores and residual lags",
+  "limitations": "two-stage rather than joint state-space MLE; descriptive one-step prediction, not calibrated loading-change inference"
+}

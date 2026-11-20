@@ -1,0 +1,23 @@
+{
+  "purpose": "Estimated-direction J discrimination diagnostic, not a feasible p-value",
+  "T": 240,
+  "strength": 0.5,
+  "candidate_cuts": [
+    60,
+    72,
+    84,
+    96,
+    108,
+    120,
+    132,
+    144,
+    156,
+    168,
+    180
+  ],
+  "reps_per_phase_dataset_rho": 200,
+  "factor_fit": "full-sample rank-3 PCA on centered yields",
+  "normalization": "each maturity residual divided by its full-panel SD",
+  "cutoff": "separate known-DGP calibration-null 95th percentile",
+  "limitations": "known-DGP cutoff; only simulated NS/NSS loading families; bootstrap implementation remains to be validated"
+}

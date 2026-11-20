@@ -1,0 +1,9 @@
+{
+  "rank": 4,
+  "T": 240,
+  "B": 199,
+  "reps": 500,
+  "nominal_alpha": 0.05,
+  "method": "same cross-covariance scan and subspace_var2 as rank3, fit and refit at rank4",
+  "purpose": "size under true fixed four-factor null, not power"
+}

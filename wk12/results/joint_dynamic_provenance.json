@@ -1,0 +1,7 @@
+{
+  "data": "same panels and 48-month test folds as joint_forecast_fit",
+  "selection": "last 24 months of prior training only; rank 3/4, factor VAR order 1/2/3, per-tenor measurement AR order 0/1/2/3",
+  "PCA": "re-fit using only data before each validation or test block",
+  "forecast": "one-step, using last actually observed curve, never future curve",
+  "limitations": "two-stage diagnostic; no jointly estimated state-space measurement equation; no structural p-value"
+}

@@ -1,0 +1,7 @@
+dataset,scenario,reps,rejection_rate,mc_se
+JKV17,iid,300,0.063333,0.014062
+JKV17,ar03,300,0.103333,0.017574
+JKV17,hetero,300,0.090000,0.016523
+Treasury8,iid,300,0.053333,0.012973
+Treasury8,ar03,300,0.076667,0.015361
+Treasury8,hetero,300,0.083333,0.015957

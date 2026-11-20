@@ -1,0 +1,26 @@
+{
+  "reps_per_dataset_scenario": 300,
+  "B": 199,
+  "T": 240,
+  "rank": 3,
+  "start_rep": 2000,
+  "cut_grid": [
+    60,
+    72,
+    84,
+    96,
+    108,
+    120,
+    132,
+    144,
+    156,
+    168,
+    180
+  ],
+  "strength": 1.0,
+  "nominal_alpha": 0.05,
+  "scenario_subset": "alternatives only; corresponding null results are independent of signal strength",
+  "bootstrap_model": "adaptive_ar",
+  "method": "global PCA rank 3; max factor-residual cross-covariance singular value; restricted-null serial parametric bootstrap; refit PCA and score each draw",
+  "warning": "exploratory small Monte Carlo; untested real-data validity; rank-four null and smoother shifts not included"
+}

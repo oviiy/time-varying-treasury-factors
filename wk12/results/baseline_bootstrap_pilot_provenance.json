@@ -1,0 +1,11 @@
+{
+  "status": "stopped early; screening only",
+  "reason": "First 100 JKV17 no-break reps showed 13% size at AR(0.3), 19% at AR(0.6), and 14% with heterogeneous AR",
+  "T": 240,
+  "prefix": 60,
+  "B": 99,
+  "nominal_alpha": 0.05,
+  "strength": 0.5,
+  "method": "fit rank-three PCA and per-tenor AR(1) only on first 60 months; scan full sample; bootstrap with entire refit",
+  "warning": "partial rows in panels.jsonl are not a complete experiment or confirmatory result"
+}

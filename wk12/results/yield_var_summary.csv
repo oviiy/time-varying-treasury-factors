@@ -1,0 +1,4 @@
+dataset,folds,median_mse,median_innovation_rho1
+JKV17,3,0.0717114,0.3466049
+JKV8,3,0.0639346,0.2461801
+Treasury8,3,0.0633178,0.2851579

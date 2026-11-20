@@ -1,0 +1,25 @@
+{
+  "reps": 100,
+  "start_rep": 0,
+  "B": 99,
+  "nominal_alpha": 0.05,
+  "T": 240,
+  "rank": 3,
+  "cut_grid": [
+    60,
+    72,
+    84,
+    96,
+    108,
+    120,
+    132,
+    144,
+    156,
+    168,
+    180
+  ],
+  "length": 12,
+  "centering": "global",
+  "multiplier_covariance": "circular moving-average Gaussian, triangular lag kernel",
+  "caution": "Exploratory conditional score bootstrap; PCA estimation uncertainty and real-data validity unproven"
+}
