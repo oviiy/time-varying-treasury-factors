@@ -84,14 +84,14 @@ def card(slide, x, y, w, h, heading, body):
 
 def equation(slide, name: str, latex: str, x: float, y: float, w: float, h: float,
              color: str = NAVY, fontsize: int = 25) -> None:
-    """Render math as a transparent image, matching the equation art on slide 23."""
+    """Use the Week 9 equations' Computer Modern math font and natural proportions."""
     target = HERE / "figures" / f"equation_{name}.png"
     target.parent.mkdir(exist_ok=True)
-    fig = plt.figure(figsize=(12, .8), dpi=240)
+    plt.rcParams["mathtext.fontset"] = "cm"
+    fig = plt.figure(figsize=(.01, .01))
     fig.patch.set_alpha(0)
-    fig.text(.01, .5, f"${latex}$", ha="left", va="center", fontsize=fontsize,
-             color=f"#{color}", fontfamily="STIXGeneral")
-    fig.savefig(target, transparent=True, bbox_inches="tight", pad_inches=.01)
+    fig.text(0, 0, f"${latex}$", fontsize=fontsize, color=f"#{color}")
+    fig.savefig(target, dpi=300, transparent=True, bbox_inches="tight", pad_inches=.02)
     plt.close(fig)
     with Image.open(target) as im:
         cropped = im.crop(im.getchannel("A").getbbox())
