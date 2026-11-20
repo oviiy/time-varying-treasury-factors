@@ -4,6 +4,8 @@ This folder contains the work prompted by the advisor's 18 November bandwidth su
 
 `results/` holds the full bandwidth grids, panel-level Monte Carlo outcomes, provenance, and figures. [`slides/Week11_Bandwidth_Update.pptx`](slides/Week11_Bandwidth_Update.pptx) is a copy of the Week 9 deck with six new Week 11 slides and two outdated bandwidth statements qualified. The Week 9 source deck and its style helper are frozen in `inputs/`; the original Week 9 files are not modified.
 
+The new slides follow one reporting sequence: **25** defines the fixed factor fit and the test; **26** joins the Treasury literature to matched-data residuals; **27** compares held-out AR(0/1/2/3) residual prediction; **28** compares bootstrap size and power; **29** answers the advisor's bandwidth question; **30** reports the full selected-bandwidth check. Slide 27 is a residual prediction diagnostic, not a jointly estimated factor-plus-AR model.
+
 The analysis reads the frozen yield data, reference paper, and shared Su–Wang implementation from `wk10/`; it does not duplicate those datasets as new observations. From the repository root:
 
 ```powershell
