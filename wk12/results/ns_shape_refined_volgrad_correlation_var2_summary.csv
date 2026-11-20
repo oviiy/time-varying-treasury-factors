@@ -1,0 +1,5 @@
+dataset,scenario,reps,rejection_rate,mean_draws,mc_se
+JKV17,null_volgrad_ar03,100,0.04,16.54,0.019595917942265423
+JKV17,null_volgrad_ar06,100,0.05,15.57,0.021794494717703367
+Treasury8,null_volgrad_ar03,100,0.06,21.21,0.023748684174075833
+Treasury8,null_volgrad_ar06,100,0.08,19.81,0.027129319932501072

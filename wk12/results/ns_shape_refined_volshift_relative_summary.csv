@@ -1,0 +1,5 @@
+dataset,scenario,reps,rejection_rate,mean_draws,mc_se
+JKV17,null_vol_ar03,100,0.06,19.48,0.023748684174075833
+JKV17,null_vol_ar06,100,0.07,21.23,0.02551470164434615
+Treasury8,null_vol_ar03,100,0.05,20.88,0.021794494717703367
+Treasury8,null_vol_ar06,100,0.05,18.29,0.021794494717703367

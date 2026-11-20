@@ -1,0 +1,5 @@
+dataset,scenario,reps,rejection_rate,mean_draws,mc_se
+JKV17,null_corrshift_ar03,100,1.0,99.0,0.0
+JKV17,null_corrshift_ar06,100,1.0,99.0,0.0
+Treasury8,null_corrshift_ar03,100,0.5,69.53,0.05
+Treasury8,null_corrshift_ar06,100,0.42,59.01,0.04935585071701227
