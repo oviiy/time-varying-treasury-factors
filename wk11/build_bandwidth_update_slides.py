@@ -7,7 +7,11 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import pandas as pd
+from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
@@ -78,6 +82,32 @@ def card(slide, x, y, w, h, heading, body):
     text(slide, x + .17, y + .58, w - .34, h - .67, body, size=13, color=INK)
 
 
+def equation(slide, name: str, latex: str, x: float, y: float, w: float, h: float,
+             color: str = NAVY, fontsize: int = 25) -> None:
+    """Render math as a transparent image, matching the equation art on slide 23."""
+    target = HERE / "figures" / f"equation_{name}.png"
+    target.parent.mkdir(exist_ok=True)
+    fig = plt.figure(figsize=(12, .8), dpi=240)
+    fig.patch.set_alpha(0)
+    fig.text(.01, .5, f"${latex}$", ha="left", va="center", fontsize=fontsize,
+             color=f"#{color}", fontfamily="STIXGeneral")
+    fig.savefig(target, transparent=True, bbox_inches="tight", pad_inches=.01)
+    plt.close(fig)
+    with Image.open(target) as im:
+        cropped = im.crop(im.getchannel("A").getbbox())
+        cropped.save(target)
+        ratio = cropped.width / cropped.height
+    fitted_w = min(w, h * ratio)
+    fitted_h = fitted_w / ratio
+    slide.shapes.add_picture(str(target), Inches(x), Inches(y + (h - fitted_h) / 2),
+                             width=Inches(fitted_w), height=Inches(fitted_h))
+
+
+def label(slide, x: float, y: float, w: float, heading: str, body: str) -> None:
+    text(slide, x, y, w, .25, heading, size=12.5, color=TEAL, bold=True)
+    text(slide, x, y + .32, w, .55, body, size=12.5, color=INK)
+
+
 def main():
     original = HERE / "inputs" / "Week9_source.pptx"
     iid = pd.read_csv(HERE / "results" / "bandwidth_test_summary.csv")
@@ -100,98 +130,126 @@ def main():
     replace_one(s, "One open decision blocks the rest: how the bootstrap should handle autocorrelated errors.",
                 "Week 11 addendum: re-check bandwidth before inference; then validate the bootstrap under persistent errors.")
 
-    # 25: define the estimand and distinguish fixed fit, residual, and local test.
+    # 25: establish the model, every symbol, and the actual null before results.
     s = new_slide(prs, bg=NAVY)
     text(s, .67, .4, 12, .3, "WEEK 11 · FROM LAST MEETING", size=14, bold=True, color="8ED1C7")
-    text(s, .67, .96, 12, .75, "What are we fitting — and what are we testing?", size=30,
+    text(s, .67, .92, 12, .75, "Start with the model and the question", size=30,
          bold=True, color=WHITE, font="Georgia")
-    text(s, .67, 1.92, 12, .58, "yₜ(m) = λ(m)′Fₜ + uₜ(m)     |     Fixed loadings under H₀; 3 or 4 factors",
-         size=23, color=WHITE)
+    equation(s, "model", r"x_{it}=\lambda_i^{\top}f_t+e_{it}", .72, 1.85, 5.8, .54,
+             color=WHITE, fontsize=31)
+    text(s, 6.48, 1.89, 5.8, .5, "i = maturity;  t = month", size=17, color="D9E1F0")
+    text(s, .72, 2.55, 11.8, .46,
+         "x = standardized yield;  f = common factors;  λ = maturity loading;  e = fitted residual.",
+         size=17, color=WHITE)
     for x, title, body in [
-        (.67, "FIXED FACTOR FIT", "Global PCA estimates fixed loadings. Choosing 3 or 4 factors changes what the model can explain."),
-        (4.75, "WHAT IS LEFT OVER?", "A persistent fitted residual may reflect an omitted factor, changing loadings, or truly persistent error."),
-        (8.83, "THE FULL-SAMPLE TEST", "Su–Wang compares fixed and local fits. Bandwidth h controls the local fit; bootstrap supplies the rejection threshold."),
+        (.67, "FIXED MODEL · H₀", "Each maturity has one loading over the sample. We fit either 3 or 4 factors by PCA."),
+        (4.75, "CHANGING LOADINGS · H₁", "Su–Wang compares the fixed fit with a local fit whose loadings may vary over time."),
+        (8.83, "WHAT THE TEST REPORTS", "The full-sample test says reject or do not reject. It does not estimate a break date."),
     ]:
-        box(s, x, 3.04, 3.83, 2.52, fill="203465")
-        text(s, x + .18, 3.3, 3.45, .38, title, size=15, bold=True, color="8ED1C7")
-        text(s, x + .18, 3.82, 3.45, 1.46, body, size=15.5, color=WHITE)
-    text(s, .67, 6.48, 11.5, .38, "Meeting decision: validate the full-sample test before interpreting real-data rejections or break dates.",
+        box(s, x, 3.35, 3.83, 2.15, fill="203465")
+        text(s, x + .18, 3.59, 3.45, .38, title, size=14.5, bold=True, color="8ED1C7")
+        text(s, x + .18, 4.12, 3.45, 1.15, body, size=15, color=WHITE)
+    text(s, .67, 6.3, 11.5, .48, "Our 3→4 factor simulation is one chosen alternative; it is not Su–Wang's fixed-factor loading-change design.",
          size=15, color="D9E1F0")
     text(s, 12.08, 7.02, .58, .23, "25", size=14, color="D9E1F0", align="r")
 
-    # 26: literature and empirical observations together.
+    # 26: define serial correlation before showing the empirical measurements.
     s = new_slide(prs)
-    header(s, "V · LITERATURE + TREASURY DATA", "Persistent pricing errors are a known yield-curve issue",
-           "Three papers frame the question; our matched-data check shows the symptom in both JKV and Treasury.", "26")
-    card(s, .67, 1.83, 3.83, 1.67, "Diebold–Li · 2006", "Three-factor Nelson–Siegel fits leave persistent pricing errors.")
-    card(s, 4.75, 1.83, 3.83, 1.67, "Dempster–Tang · 2011", "Measurement errors can be correlated across maturity and time, changing model estimates.")
-    card(s, 8.83, 1.83, 3.83, 1.67, "Su–Wang · 2017", "Their test needs a martingale-difference error; its bootstrap does not preserve AR over months.")
-    text(s, .67, 3.69, 11.9, .33, "Same 1990–2009 months and eight maturities: median lag-1 correlation of fixed-PCA residuals",
-         size=13, color=TEAL, bold=True)
-    tbl(s, .67, 4.1, 12, 1.35, ["Fixed fit", "JKV zero-coupon", "Treasury par"],
+    header(s, "V · WHY AR ENTERS", "The fitted residual remains persistent in both data sets",
+           "First define the diagnostic: does a maturity's residual this month resemble last month's?", "26")
+    equation(s, "residual_rho", r"\rho_1(\widehat e_i)=\operatorname{Corr}(\widehat e_{it},\widehat e_{i,t-1})",
+             .72, 1.88, 7.4, .48, fontsize=25)
+    text(s, 8.2, 1.85, 4.42, .68, "Report the median across 8 matched maturities; larger positive values mean more persistence.",
+         size=13, color=INK)
+    text(s, .67, 2.7, 11.9, .32,
+         "1990–2009, 240 monthly observations; standardize each maturity, then fit fixed-loading PCA.",
+         size=12.5, color=TEAL, bold=True)
+    tbl(s, .67, 3.11, 12, 1.4, ["Number of factors", "JKV zero-coupon", "Treasury par"],
         [("3 factors", ".717", ".694"), ("4 factors", ".554", ".513")],
-        widths=[4.0, 4.0, 4.0], sizes=[13, 13, 13])
-    text(s, .67, 5.62, 12, .42,
-         "Sources: Diebold–Li, J. Econometrics 130 (2006); Dempster–Tang, J. Banking & Finance 35 (2011); Su–Wang, J. Econometrics 198 (2017).",
-         size=10.5, color=GREY)
-    takeaway(s, "The symptom is real across data; it does not identify whether the model or true error process causes it.")
+        widths=[4, 4, 4], sizes=[13, 13, 13])
+    text(s, .67, 4.83, 11.9, .56,
+         "Literature: Diebold–Li motivates factor descriptions of yields; Dempster–Tang studies correlated measurement errors. Su–Wang's A.7(i) uses a martingale-difference idiosyncratic error; its bootstrap does not recreate monthly AR errors.",
+         size=12.6, color=INK)
+    text(s, .67, 5.59, 11.9, .36,
+         "Sources: Diebold–Li (2006); Dempster–Tang (2011); Su–Wang (2017, Assumption A.7 and §4.6).",
+         size=11, color=GREY)
+    takeaway(s, "A fourth factor reduces persistence, but the remaining correlation does not reveal its cause.")
 
-    # 27: distinguish predictive AR fitting from structural test validity.
+    # 27: give the prediction equation and both score definitions before the table.
     s = new_slide(prs)
-    header(s, "V · RESIDUAL FIT", "AR(1) predicts the fitted residual; higher orders do not clearly help",
-           "Three rolling 48-month holdouts, fixed 3-factor PCA; lower MSE ratio and innovation ρ₁ nearer zero are better.", "27")
-    tbl(s, .67, 1.86, 12, 3.43,
-        ["Panel / residual model", "MSE / AR(0)", "Innovation ρ₁", "What changes"],
+    header(s, "V · RESIDUAL FIT", "AR(1) predicts residuals; higher orders add little",
+           "Fixed 3-factor PCA; refit on past months, then evaluate three rolling 48-month holdouts.", "27")
+    equation(s, "ar_model", r"\widehat e_{it}=\phi_i\widehat e_{i,t-1}+\nu_{it}",
+             .72, 1.83, 5.8, .5, fontsize=26)
+    text(s, 6.7, 1.83, 5.85, .55, "AR(1) shown; AR(2) and AR(3) add lags. ν is the prediction error.",
+         size=13, color=INK)
+    label(s, .72, 2.37, 5.78, "MSE / AR(0)",
+          "Within each holdout: mean ν² / mean residual²; table reports median over 3 folds. Lower is better.")
+    label(s, 6.7, 2.37, 5.78, "Innovation ρ₁", "Lag-1 correlation of ν; median across maturities and folds, nearer 0 is better.")
+    tbl(s, .67, 3.36, 12, 2.58,
+        ["Data / model", "MSE ratio", "Innovation ρ₁", "Interpretation"],
         [
             ("JKV · AR(0)", "1.000", ".645", "baseline"),
-            ("JKV · AR(1)", ".366", ".004", "strong predictive gain"),
+            ("JKV · AR(1)", ".366", ".004", "large gain"),
             ("JKV · AR(2)", ".369", ".047", "no clear gain"),
-            ("JKV · AR(3)", ".347", ".045", "MSE lower; innovation less white"),
+            ("JKV · AR(3)", ".347", ".045", "small MSE gain"),
             ("Treasury · AR(0)", "1.000", ".650", "baseline"),
-            ("Treasury · AR(1)", ".386", ".050", "strong predictive gain"),
+            ("Treasury · AR(1)", ".386", ".050", "large gain"),
             ("Treasury · AR(2)", ".386", ".092", "no clear gain"),
             ("Treasury · AR(3)", ".389", ".063", "no clear gain"),
-        ], widths=[3.3, 2.05, 2.05, 4.6], sizes=[11.5, 11.5, 11.5, 11.5])
-    text(s, .67, 5.51, 11.9, .59,
-         "Pooled AR(1) and ridge VAR(1) were also tried; neither wins consistently. This predicts a fitted residual, using the current yield curve to estimate its factor score — not a joint factor + AR model.",
-         size=12.5, color=GREY)
-    takeaway(s, "Predictable residuals justify model review; AR forecast fit alone cannot validate a loading test.")
+        ], widths=[3.4, 2.0, 2.3, 4.3], sizes=[12, 12, 12, 12])
+    text(s, .67, 6.02, 11.9, .26,
+         "Pooled AR(1) and ridge VAR(1) also tested; no consistent gain. Factor scores use the current yield curve: this is a residual diagnostic.",
+         size=11.3, color=GREY)
+    takeaway(s, "AR(1) describes residual persistence; predictive fit alone does not validate the loading test.")
 
-    # 28: matched size/power across bootstrap methods.
+    # 28: explain size and power, then compare methods under identical truth.
     s = new_slide(prs)
-    header(s, "V · BOOTSTRAP EXPERIMENT", "What happens if the error really is AR(0.3)?",
-           "Known truth, T=240, 200 panels per cell; each pair is no-change size / half-strength 3→4 power (%).", "28")
-    tbl(s, .67, 1.89, 12, 3.12,
-        ["Bootstrap method", "JKV · 17 tenors", "Treasury · 8 tenors"],
+    header(s, "V · BOOTSTRAP EXPERIMENT", "Can an AR bootstrap restore a reliable test?",
+           "Known-truth simulation: 240 months, 200 panels per case, 5% rejection threshold; error AR(1) coefficient = 0.3.", "28")
+    label(s, .72, 1.86, 5.78, "SIZE · false positive rate", "Reject when fixed 3-factor loadings are truly unchanged; target ≈ 5%.")
+    label(s, 6.7, 1.86, 5.78, "POWER · detection rate", "Reject when a half-strength fourth factor starts at month 120; higher is better at controlled size.")
+    text(s, .72, 2.82, 11.8, .25, "Each cell below is size / power (%). The generating change is known; the test is over the full sample.",
+         size=12.5, color=TEAL, bold=True)
+    tbl(s, .67, 3.16, 12, 2.46,
+        ["Bootstrap", "JKV · 17 maturities", "Treasury · 8 maturities"],
         [
-            ("Original iid months", "95.0 / 100.0", "62.5 / 89.0"),
-            ("Global per-tenor AR(1)", "3.0 / 17.0", "4.5 / 13.0"),
-            ("Local per-tenor AR(1)", "11.0 / 43.5", "9.0 / 28.5"),
+            ("Original · independent months", "95.0 / 100.0", "62.5 / 89.0"),
+            ("Global AR(1) · fixed-fit residual", "3.0 / 17.0", "4.5 / 13.0"),
+            ("Local AR(1) · local-fit residual", "11.0 / 43.5", "9.0 / 28.5"),
             ("Pooled AR(1)", "3.0 / 17.0", "4.5 / 14.5"),
             ("Common-AR prewhitening", "2.5 / 23.0", "4.0 / 17.0"),
-        ], widths=[5.0, 3.5, 3.5], sizes=[12.5, 12.5, 12.5])
-    text(s, .67, 5.2, 11.9, .78,
-         "Read size first: a method that rejects with no change cannot claim useful power. Global AR controls these nulls but detects fewer weak changes; local AR detects more and over-rejects.",
-         size=13, color=GREY)
-    takeaway(s, "AR(1) can improve calibration in a specified DGP; no tested version solves size and weak power together.")
+        ], widths=[5.6, 3.2, 3.2], sizes=[12, 12, 12])
+    text(s, .67, 5.78, 11.9, .44,
+         "Global and local each estimate one slope per maturity over all months; they differ in which fitted residual is used. Pooled shares one slope across maturities.",
+         size=11.8, color=GREY)
+    takeaway(s, "Original bootstrap severely over-rejects; AR versions trade size control against weak-change power.")
 
-    # 29: the advisor's bandwidth hypothesis, with fit and test on separate axes.
+    # 29: separate a residual diagnostic from test calibration.
     s = new_slide(prs)
     header(s, "V · ADVISOR'S BANDWIDTH QUESTION", "Narrower h improves fit but does not repair rejection",
-           "h = c × paper rule; a local-fit diagnostic and a full-sample size check answer different questions.", "29")
-    card(s, .67, 1.89, 5.82, 1.76, "Observed local residuals · 3 factors",
-         "JKV: ρ₁ .452 → .355; CMT: .619 → .517 when c moves from 1 to .5.")
-    card(s, 6.77, 1.89, 5.9, 1.76, "Known no-change AR(.3) · original bootstrap",
-         "The same narrower h raises false rejection: JKV 92% → 98.5%; Treasury 60% → 89.5%.")
-    card(s, .67, 3.92, 5.82, 1.73, "Why the distinction matters",
-         "h tunes the local comparison, not the fixed-loading PCA baseline. A white-looking local residual can hide true AR error.")
-    card(s, 6.77, 3.92, 5.9, 1.73, "What the selection check found",
-         "Blocked CV often picks a wide h; on simulated panels it reached the widest candidate even under weak change.")
-    takeaway(s, "The advisor's check was necessary. Bandwidth choice alone is not an AR-error solution.")
+           "Advisor's hypothesis: if factors are fixed at 3 or 4, tune the local-fit bandwidth before testing.", "29")
+    equation(s, "bandwidth", r"h=c\,h_{\mathrm{paper}}", .72, 1.86, 4.2, .43, fontsize=27)
+    text(s, 4.72, 1.87, 7.7, .48,
+         "h is the kernel half-window; c = 0.5 uses half the paper bandwidth, so the local loading fit uses nearer months.",
+         size=13, color=INK)
+    label(s, .72, 2.62, 5.78, "REAL DATA · residual persistence",
+          "Median lag-1 correlation after local 3-factor fitting; lower means less persistence in that fit.")
+    label(s, 6.7, 2.62, 5.78, "SIMULATION · false rejection",
+          "No loading change, error AR(1) with coefficient 0.3, original bootstrap; closer to 5% means better test size.")
+    tbl(s, .67, 3.55, 12, 1.42,
+        ["Bandwidth", "JKV residual ρ₁", "CMT residual ρ₁", "JKV size", "Treasury size"],
+        [("c = 1", ".452", ".619", "92.0%", "60.0%"),
+         ("c = 0.5", ".355", ".517", "98.5%", "89.5%")],
+        widths=[2.8, 2.3, 2.3, 2.3, 2.3], sizes=[12, 12, 12, 12, 12])
+    text(s, .67, 5.24, 11.9, .77,
+         "The two columns measure different things. h controls the local comparison, while the null model's fixed-loading fit and the bootstrap still need a valid serial-error treatment. Blocked CV tended to select wide h, including at its grid boundary in simulations.",
+         size=12.5, color=GREY)
+    takeaway(s, "A smaller local residual ρ₁ does not imply a correctly calibrated rejection threshold.")
 
     s = new_slide(prs)
     header(s, "V · WEEK 11 / COMPLETE PIPELINE", "Re-selecting h in every bootstrap draw is not the final fix",
-           "Blocked CV + per-maturity AR bootstrap; 100 panels per cell, B=199, T=240, 5% test.", "30")
+           "Blocked CV chooses h on the data; we repeat that selection inside each AR-bootstrap draw.", "30")
     rows = [
         ("JKV · 17 tenors", selected_pct(selected, "JKV17", "null3_iid"),
          selected_pct(selected, "JKV17", "null3_ar03"),
@@ -202,14 +260,20 @@ def main():
          selected_pct(selected, "Treasury8", "null4_ar03"),
          selected_pct(selected, "Treasury8", "alt3to4_ar03")),
     ]
-    tbl(s, .67, 1.88, 12, 1.76,
-        ["Panel", "r=3 iid\nsize", "r=3 AR(.3)\nsize", "r=4 AR(.3)\nsize", "3→4 AR(.3)\npower"],
-        rows, widths=[3.45, 2.1, 2.18, 2.18, 2.09], sizes=[12, 11, 11, 11, 11])
-    card(s, .67, 4.02, 5.82, 1.66, "What the CV actually did",
-         "Every observed simulation chose the widest candidate c=2. It rarely varied inside bootstrap draws.")
-    card(s, 6.77, 4.02, 5.9, 1.66, "Research decision",
-         "Decide whether the paper models persistent measurement errors or changes the dynamic factor specification; validate the test before dating.")
-    takeaway(s, "Size is not visibly inflated here, but 12–13% power is low and CV sits at its boundary.")
+    label(s, .72, 1.87, 5.78, "BLOCKED CV · how h is chosen",
+          "Hold out each 6-month block plus a 6-month buffer; minimize local reconstruction error over c = 0.5, 1, 2.")
+    label(s, 6.7, 1.87, 5.78, "TABLE · what is measured",
+          "Rejection frequency in 100 known-truth panels; size under no change, power under 3→4 at midpoint.")
+    tbl(s, .67, 2.88, 12, 1.52,
+        ["Data", "3 factors\niid size", "3 factors\nAR size", "4 factors\nAR size", "3→4\nAR power"],
+        rows, widths=[3.25, 2.18, 2.18, 2.18, 2.21], sizes=[12, 12, 12, 12, 12])
+    text(s, .67, 4.68, 11.9, .77,
+         "T = 240, 5% test, 199 draws per panel; AR coefficient = 0.3. Every observed panel selected c = 2, the widest tested value. The low false-positive rates here come with only 12–13% detection of the weak fourth factor.",
+         size=13, color=INK)
+    text(s, .67, 5.7, 11.9, .34,
+         "Next: compare fixed-loading models with serially correlated measurement error, then validate size and power before interpreting dates.",
+         size=12.5, color=GREY)
+    takeaway(s, "The current CV + AR procedure is promising for size in this DGP, but its power is weak and h hits the boundary.")
 
     out = HERE / "slides" / "Week11_Bandwidth_Update.pptx"
     out.parent.mkdir(parents=True, exist_ok=True)
