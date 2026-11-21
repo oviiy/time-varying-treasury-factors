@@ -2,7 +2,7 @@
 
 This folder is an independent research workstream, not a revision of the Week 11 slides. For a short, advisor-facing explanation start with [ADVISOR_BRIEF_ZH.md](ADVISOR_BRIEF_ZH.md); [RESEARCH_LOG_ZH.md](RESEARCH_LOG_ZH.md) contains the design, completed results, and limitations. The target is to separate three questions:
 
-The current advisor presentation is the [12-slide English research update](slides/Week12_Research_Update_EN_Final.pptx), with project context, equations, figures, literature, and the Week 12 conditional candidate. See [slides/README.md](slides/README.md) for its sources and scope.
+The current advisor presentation is the [15-slide English research update](slides/Week12_Research_Update_EN_Final.pptx), with project context, the advisor's bandwidth question, AR diagnostics and inference experiments, equations, figures, literature, and the Week 12 conditional candidate. See [slides/README.md](slides/README.md) for its sources and scope.
 
 1. Is a fixed **three-factor** representation adequate?
 2. Conditional on a fixed factor count, do the **loadings** change?
