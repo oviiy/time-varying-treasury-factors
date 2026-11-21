@@ -1,7 +1,7 @@
-# Week 12 short advisor deck
+# Week 12 research update (English)
 
-[Week12_Serial_Dependence_Update.pptx](Week12_Serial_Dependence_Update.pptx) has eight slides. It summarizes the Week 9 independent-error benchmark, the serial-correlation failure, Week 11 bandwidth and AR diagnostics, Week 12 conditional size/power improvement, the volatility-change limitation, and four directly relevant papers. It is separate from the earlier long handover deck.
+[Week12_Research_Update_EN_Final.pptx](Week12_Research_Update_EN_Final.pptx) is a 12-slide, self-contained advisor deck. It follows the Week 9/11 cream, navy, teal, and Georgia style and includes the original typeset equations, yield-curve and empirical-test figures, and new editable result charts.
 
-Numbers are traceable to [the Chinese research log](../RESEARCH_LOG_ZH.md) and [the generated scorecard](../results/advisor_key_results.csv). Primary literature links are in slide 7 speaker notes. The new post-baseline Nelson–Siegel shape test is **not** the Su–Wang statistic; the deck does not present its power as a direct numerical comparison with Su–Wang.
+The narrative covers the project question and data, Su–Wang's full-sample test, the Week 9 size/power benchmark, the serial-correlation failure, bandwidth and AR(1)–AR(3) checks, earlier AR bootstrap attempts, the Week 12 targeted candidate, its size/power results and noise-change stress tests, and the related literature. Speaker notes give data and paper sources rather than a talk script.
 
-The editable deck source is `build_wk12_deck.mjs`. It uses the bundled `@oai/artifact-tool` runtime. Set `PRESENTATIONS_SKILL_DIR`, `RUNTIME_PYTHON`, and `RUNTIME_NODE_MODULES` to the installed presentation skill and bundled workspace dependencies before running it.
+Exact simulation outputs and code are in [`../results/`](../results/) and [`../ns_shape_refined.py`](../ns_shape_refined.py). The deck source is [`build_wk12_research_update_en.mjs`](build_wk12_research_update_en.mjs); `assets/` contains original figures and formula images used by that source. The candidate on slides 9–11 is narrower than Su–Wang's general fixed-loading test; its power values are not directly comparable with the published Su–Wang table.
