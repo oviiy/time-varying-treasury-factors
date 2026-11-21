@@ -2,6 +2,8 @@
 
 This folder is an independent research workstream, not a revision of the Week 11 slides. For a short, advisor-facing explanation start with [ADVISOR_BRIEF_ZH.md](ADVISOR_BRIEF_ZH.md); [RESEARCH_LOG_ZH.md](RESEARCH_LOG_ZH.md) contains the design, completed results, and limitations. The target is to separate three questions:
 
+An eight-slide summary is in [slides/Week12_Serial_Dependence_Update.pptx](slides/Week12_Serial_Dependence_Update.pptx).
+
 1. Is a fixed **three-factor** representation adequate?
 2. Conditional on a fixed factor count, do the **loadings** change?
 3. How much serial and cross-maturity dependence may the **measurement error** have under the null?
