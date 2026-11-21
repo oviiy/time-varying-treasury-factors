@@ -22,26 +22,38 @@ function base(kicker,title,sub,n,take,sources=''){
  txt(s,kicker.toUpperCase(),52,19,950,30,16,C.teal,true);
  box(s,52,54,1176,2,C.navy);
  txt(s,title,52,68,1170,57,33,C.navy,true,'Georgia');
- txt(s,sub,52,124,1170,46,18,C.grey);
- box(s,52,629,1176,50,C.navy);txt(s,take,70,637,1138,34,19,C.white);
- txt(s,String(n).padStart(2,'0'),1184,682,43,20,13,C.grey,false,'Arial','right');
+ txt(s,sub,52,124,1170,46,20,C.grey);
+ box(s,52,629,1176,50,C.navy);txt(s,take,70,637,1138,34,20,C.white);
+ txt(s,String(P.slides.items.length).padStart(2,'0'),1184,682,43,20,13,C.grey,false,'Arial','right');
  s.speakerNotes.text=sources;return s;
 }
 function heading(s,t,x,y,w){txt(s,t.toUpperCase(),x,y,w,28,18,C.teal,true);box(s,x,y+30,w,2,C.teal)}
 function metric(s,x,y,w,label,value,note,color=C.teal){box(s,x,y,w,125,C.white);txt(s,label,x+14,y+10,w-28,23,15,C.grey,true);txt(s,value,x+14,y+35,w-28,56,37,color,true,'Georgia');txt(s,note,x+14,y+93,w-28,23,14,C.grey)}
-function row(s,y,cells,widths,x=52,h=44,shade=false,fs=17){let xx=x;cells.forEach((v,i)=>{box(s,xx,y,widths[i],h,shade?C.mist:C.white,C.paper);txt(s,String(v),xx+8,y+4,widths[i]-16,h-8,fs,i===0?C.navy:C.ink,i===0);xx+=widths[i]})}
-function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labels.length-1))/labels.length;labels.forEach((lab,i)=>{const bh=h*vals[i]/max;box(s,x+i*(bw+gap),y+h-bh,bw,bh,colors[i]);txt(s,`${vals[i]}%`,x+i*(bw+gap),y+h-bh-29,bw,24,16,C.navy,true,'Arial','center');txt(s,lab,x+i*(bw+gap)-5,y+h+7,bw+10,40,14,C.grey,false,'Arial','center')})}
+function row(s,y,cells,widths,x=52,h=44,shade=false,fs=18){let xx=x;cells.forEach((v,i)=>{box(s,xx,y,widths[i],h,shade?C.mist:C.white,C.paper);txt(s,String(v),xx+8,y+4,widths[i]-16,h-8,Math.max(fs,17),i===0?C.navy:C.ink,i===0);xx+=widths[i]})}
+function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labels.length-1))/labels.length;labels.forEach((lab,i)=>{const bh=h*vals[i]/max;box(s,x+i*(bw+gap),y+h-bh,bw,bh,colors[i]);txt(s,`${vals[i]}%`,x+i*(bw+gap),y+h-bh-29,bw,24,17,C.navy,true,'Arial','center');txt(s,lab,x+i*(bw+gap)-5,y+h+7,bw+10,40,16,C.grey,false,'Arial','center')})}
 
 // 1 — cover
 {
  const s=P.slides.add();s.background.fill=C.navy;box(s,58,58,97,5,C.teal);
- txt(s,'WEEK 12 · RESEARCH UPDATE',58,87,1100,36,19,'#9FD7D0',true);
+ txt(s,'TREASURY FACTOR STABILITY · RESEARCH UPDATE',58,87,1100,36,19,'#9FD7D0',true);
  txt(s,'When do fixed factor loadings\nstop describing Treasury yields?',58,169,1140,164,48,C.white,true,'Georgia');
- txt(s,'From the original size–power benchmark to serially robust inference',60,378,1065,75,25,C.white);
+ txt(s,'Bandwidth, residual persistence, and valid size–power inference',60,378,1065,75,25,C.white);
  box(s,60,504,1146,1,'#526188');
- txt(s,'JKV zero-coupon yields  ·  Treasury CMT yields  ·  Su–Wang test  ·  Week 12 candidate',60,529,1100,44,19,'#D9E4EE');
+ txt(s,'JKV zero-coupon yields  ·  Treasury CMT yields  ·  Su–Wang-style test  ·  AR diagnostics',60,529,1100,44,19,'#D9E4EE');
  txt(s,'21 November 2026',60,650,1100,23,14,'#B8C6D5');
  s.speakerNotes.text='Project summary. Sources and exact simulation records are in wk9, wk11 and wk12 of this repository.';
+}
+// Executive result — orient the reader before the methods
+{
+ const s=base('Highlights','What the evidence now says','The full-sample test comes first; break dates are downstream of a valid rejection.',0,'Main unresolved question: can we distinguish changing loadings from changing residual covariance?');
+ const cards=[
+  [52,184,'01  The AR problem','With no loading change, adding error AR(0.3) moves false rejection from 3.5% to 95% for JKV (T=240).'],
+  [646,184,'02  Bandwidth is diagnostic','Smaller h reduces fitted residual AR, but JKV false rejection rises from 92% to 98.5% in the AR size experiment.'],
+  [52,393,'03  AR modeling tradeoff','AR(1)–AR(3) fit checks and AR bootstraps reduce false rejection; weak-factor detection then falls sharply.'],
+  [646,393,'04  Conditional progress','A targeted fourth-shape test reaches size 4.0–5.6% and weak-factor power 58–90% under stable AR errors.']
+ ];
+ for(const [x,y,h,b] of cards){box(s,x,y,560,175,C.white);box(s,x,y,7,175,C.teal);txt(s,h,x+23,y+15,520,34,21,C.navy,true);txt(s,b,x+23,y+56,515,105,19,C.ink)}
+ s.speakerNotes.text='Results all from existing repository files. JKV T240 iid and AR0.3 cells: wk10/results/bootstrap_study_summary.csv. Bandwidth null AR0.3: wk11/results/bandwidth_test_summary.csv. Targeted test: wk12/results/ns_shape_refined_summary_start1000.csv. These results come from different designs; cards are a roadmap, not a pooled comparison.';
 }
 // 2 — context
 {
@@ -57,30 +69,44 @@ function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labe
 }
 // 3 — model
 {
- const s=base('I · Original framework','Su–Wang tests fixed versus varying loadings','The statistic compares global PCA with kernel-local PCA over the full sample.',3,'The test answers “reject fixed loadings?”; our later dating exercise is a separate step.','Su and Wang (2017), https://ink.library.smu.edu.sg/context/soe_research/article/2778/viewcontent/Time_VaryingFactorModels_JoE2017_Su_Wang.pdf');
- txt(s,'yᵢₜ = wᵢᵀ βₜ + εᵢₜ',74,211,480,52,31,C.navy,false,'Georgia');img(s,'h0_eq.png',74,299,355,41);img(s,'h1_eq.png',74,366,355,41);
+ const s=base('I · Reference framework','Su–Wang asks whether loadings stay fixed','The full-sample statistic compares global PCA with kernel-local PCA.',3,'A full-sample rejection answers “did something change?”, not “when did it change?”.','Su and Wang (2017), https://ink.library.smu.edu.sg/context/soe_research/article/2778/viewcontent/Time_VaryingFactorModels_JoE2017_Su_Wang.pdf');
+ txt(s,'yᵢₜ = wᵢᵀ βₜ + εᵢₜ',74,215,430,47,28,C.navy,false,'Georgia');img(s,'h0_eq.png',74,305,315,37);img(s,'h1_eq.png',74,372,315,37);
  heading(s,'How the comparison works',648,190,560);
  row(s,239,['Global PCA','one loading matrix Λ for all t'],[170,390],648,52,true,17);
  row(s,291,['Local PCA','Λ varies smoothly around each t'],[170,390],648,52,false,17);
  row(s,343,['Bootstrap','critical value under fixed Λ'],[170,390],648,52,true,17);
- txt(s,'The original bootstrap retains contemporaneous cross-maturity covariance but draws shocks independently over months.',648,423,560,115,19,C.ink);
- txt(s,'Rank d is fixed for each test (d = 3, 4, 5).',648,555,560,30,18,C.teal,true);
+ txt(s,'The paper’s Gaussian bootstrap allows same-month cross-maturity covariance, but its simulated shocks are independent across months.',648,423,560,115,20,C.ink);
+ txt(s,'Our applications test d = 3, 4, 5 separately.',648,555,560,30,19,C.teal,true);
+}
+// Explicit comparison with the published Monte Carlo design and author code
+{
+ const s=base('I · Replication boundary','Is our size experiment identical to the paper?','No. The question is the same; the yield-calibrated DGP and Python implementation are different.',0,'Report “Su–Wang-style Python test under AR errors,” not a replication of the authors’ size table.');
+ heading(s,'Published Monte Carlo',52,184,557);
+ box(s,52,225,557,239,C.white);
+ txt(s,'• Two factors; N and T mainly 100 or 200\n• Factors have AR(0.6) and AR(0.3) dynamics\n• Null errors are independent across months\n• Power changes loadings at fixed factor rank',70,239,518,210,20,C.ink);
+ heading(s,'Our yield-curve experiment',650,184,558);
+ box(s,650,225,558,239,C.white);
+ txt(s,'• Three or four yield-calibrated factors; N = 8 or 17\n• Error AR(0.3/0.6) is the new stress test\n• Same factor count and loadings under size null\n• Marginal error variance held constant',668,239,521,210,20,C.ink);
+ box(s,52,485,1156,112,C.pale);
+ txt(s,'Code audit',68,494,240,30,21,C.navy,true);
+ txt(s,'Our equation-based Python J is not numerically matched to the supplied MATLAB SM variants. Boundary handling, covariance/standardization, and the active h formula differ. A same-input MATLAB–Python check remains open.',68,526,1120,60,19,C.ink);
+ s.speakerNotes.text='Primary paper Su & Wang (2017) §§4.6–5 and A.7; local references/su_wang_2017.txt. Supplied MATLAB references/matlab code-revised/main_mod_test_bootstrap.m and test_common_component.m. Static audit wk3/SU_WANG_CODE_AND_DATA_PRELIMINARY_AUDIT.md; current source wk10/su_wang_monthly.py. Paper h=(2.35/sqrt12)T^-1/5 N^-1/10; supplied MATLAB bootstrap main active h omits N factor. No numeric same-input reproduction completed.';
 }
 // 4 — original evidence
 {
- const s=base('I · Motivation','Original rejections need calibration','Exploratory JKV and Treasury results motivated a known-truth simulation before interpretation.',4,'A rejection in real data is informative only if its false-rejection rate is credible.');
+ const s=base('I · Motivation','Real-data rejections need calibration','Exploratory JKV and Treasury results motivated known-truth simulation before interpretation.',4,'A rejection in real data is informative only if its false-rejection rate is credible.');
  img(s,'real_test.png',52,185,570,340);heading(s,'Exploratory full-sample result',652,188,556);
  row(s,232,['Panel','d = 3','d = 4','d = 5'],[230,108,108,110],652,43,true,16);
  row(s,275,['JKV zero-coupon','Reject','No','No'],[230,108,108,110],652,52,false,17);
  row(s,327,['Treasury CMT','Reject','Reject','Reject'],[230,108,108,110],652,52,true,17);
- txt(s,'The pattern may reflect loading instability, too few factors, or persistent model error. The Week 9 and Week 12 simulations separate these concerns.',654,409,550,133,19,C.ink);
+ txt(s,'The pattern could reflect loading instability, too few factors, or persistent model error. The simulations test these mechanisms separately; they do not yet identify the cause of a real-data rejection.',654,409,550,149,20,C.ink);
  s.speakerNotes.text='Original empirical results from Week 9/11 deck. These are exploratory because the serial-null calibration is unresolved.';
 }
 // 5 — benchmark
 {
- const s=base('II · Known-truth benchmark','Week 9: size and power looked strong under i.i.d. errors','JKV-calibrated NS3 baseline; false rejections under no change, detection after adding a fourth factor.',5,'Good conditional calibration under independent monthly errors does not establish calibration for real yields.');
- img(s,'dgp_eq.png',58,201,555,58);img(s,'dgp_error_eq.png',58,288,470,52);
- txt(s,'ρ = 0 in Week 9; later stress tests change only error persistence.',58,347,710,29,17,C.grey);
+ const s=base('II · Independent-error benchmark','The initial size and power looked good','JKV-calibrated NS3 baseline; size uses no change, power adds a fourth factor.',5,'Good calibration under independent monthly errors does not establish calibration for real yields.');
+ img(s,'dgp_eq.png',58,206,495,51);img(s,'dgp_error_eq.png',58,292,425,47);
+ txt(s,'ρ = 0 here; the later stress test changes error persistence.',58,347,710,29,19,C.grey);
  metric(s,792,186,185,'No break','3.8%','size at nominal 5%');
  metric(s,995,186,215,'Strong fourth','≈100%','power; three dates');
  heading(s,'What was simulated',52,390,1156);
@@ -91,16 +117,28 @@ function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labe
 }
 // 6 — AR issue
 {
- const s=base('II · Diagnostic','Persistence turns the original null into a false signal','Residuals remain correlated across months after the three-factor fit.',6,'At ρ = 0.3 with no break, the original 5% test rejected almost every simulated panel.');
- img(s,'autocorr_eq.png',52,195,410,44);
+ const s=base('II · Diagnostic','Persistent residuals meet a fragile null','Matched yields have serial residuals; we then generate fixed-loading panels with controlled error AR.',6,'With no loading change, AR(0.3) errors cause severe false rejection in our Python test.');
+ img(s,'autocorr_eq.png',52,202,355,38);
  heading(s,'Matched 1990–2009 residual AR(1)',52,280,555);
  row(s,323,['Panel','d = 3','d = 4'],[271,142,142],52,43,true,17);
  row(s,366,['JKV 8 tenors','0.717','0.554'],[271,142,142],52,45,false,18);
  row(s,411,['Treasury 8 tenors','0.694','0.513'],[271,142,142],52,45,true,18);
- heading(s,'False rejection under no break',648,281,558);
- bars(s,676,360,500,130,['ρ = 0','ρ = .3','ρ = .5','ρ = .7'],[3,100,100,100],[C.teal,C.red,C.red,C.red]);
- txt(s,'A run of positive errors resembles sustained change. An i.i.d.-month bootstrap treats that run as too rare.',52,528,1150,68,21,C.ink);
- s.speakerNotes.text='Matched residual AR from wk11/results/real_ar_diagnostic or slide26. False rejection values from original Week9 AR stress, 200 panels; rho 0 size 3%, rho 0.3/0.5/0.7 all 100%. Distinguish matched d3 values from full JKV480 values.';
+ heading(s,'Size (%) under fixed loadings; T = 240',648,281,558);
+ bars(s,660,355,530,135,['J .0','C .0','J .3','C .3','J .6','C .6'],[3.5,3.5,95,62.5,100,100],[C.teal,C.navy,C.teal,C.navy,C.teal,C.navy]);
+ txt(s,'J = JKV 17; C = Treasury 8. Same factor rank and loading structure across error settings; no break is planted.',54,529,1144,67,20,C.ink);
+ s.speakerNotes.text='Matched residual AR from wk11 source slide26, 1990–2009. Size bars from wk10/results/bootstrap_study_summary.csv: JKV17 3.5/95/100 and Treasury8 3.5/62.5/100 at rho 0/.3/.6, R200, B199, T240, nominal5%. Separate calibration panels; only the DGP error persistence changes across scenario definitions. Factor paths remain sampled from the same calibrated law, not identical realized paths across separately seeded cells.';
+}
+// Controlled explanation of the large size distortion
+{
+ const s=base('II · Causal check','Why does false rejection rise so much?','We inspected the stored panel-level statistic, not only the rejection percentages.',0,'This identifies a major driver in our implementation; it is not proof about the authors’ MATLAB code.');
+ row(s,186,['JKV17 fixed-loading null','Error ρ = 0','Error ρ = 0.3','Error ρ = 0.6'],[380,258,258,260],52,47,true,18);
+ row(s,233,['Median observed J','1.03','7.43','19.63'],[380,258,258,260],52,66,false,21);
+ row(s,299,['False rejection at 5%','3.5%','95.0%','100%'],[380,258,258,260],52,66,true,21);
+ heading(s,'What is held fixed?',52,394,555);
+ txt(s,'Three true factors, fixed loadings, the factor law, and each maturity’s marginal error variance. The DGP changes the error’s persistence, not its overall scale.',53,438,552,121,20,C.ink);
+ heading(s,'What checks point to AR?',648,394,560);
+ txt(s,'The iid-error control is near 5%; the observed J shifts sharply as ρ rises. A bootstrap using the simulation’s true AR parameters removes over-rejection, though it becomes conservative.',649,438,549,121,20,C.ink);
+ s.speakerNotes.text='Fresh tabulation from wk10/results/bootstrap_panel_results.jsonl and bootstrap_study_summary.csv: R200, B199, JKV17, T240, nominal5%. Median J=1.025421,7.425669,19.628319 at rho0,.3,.6. Oracle-AR bootstrap size=2.5%,1.0%,0.5%, which is conservative and diagnostic only. Error rescaling sqrt(1-rho^2) is in wk10/factor_models.py. Separate scenario seeds mean a distributional controlled comparison, not paired realized panels. Other contributors including small N, factor persistence and Python/MATLAB differences are not excluded.';
 }
 // 7 — advisor's new hypothesis
 {
@@ -125,20 +163,21 @@ function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labe
  row(s,331,['3 factors, AR(0.3) error / fit 3','1.0','0.223','0.231'],[420,220,258,258],52,55,true,17);
  row(s,386,['4 factors, i.i.d. error / fit 3','1.0','0.070','0.322'],[420,220,258,258],52,55,false,17);
  row(s,441,['3 factors, AR(0.3) error / fit 3','0.25','0.050','0.075'],[420,220,258,258],52,55,true,17);
- txt(s,'Interpretation: missing a factor can create persistence, but correctly specified factors with AR errors do too. A very narrow h absorbs part of the persistent error into flexible local loadings.',54,515,1147,89,18,C.ink);
+ row(s,496,['4 factors, AR(0.3) error / fit 4','1.0','0.200','0.207'],[420,220,258,258],52,55,false,17);
+ txt(s,'Missing a factor can create persistence, but a correctly fitted three- or four-factor model with AR errors does too. A very narrow h can hide that genuine persistence.',54,555,1147,55,18,C.ink);
  s.speakerNotes.text='wk11/results/bandwidth_truth_summary.csv; 60 simulated T=240 panels per cell. Values are averages over panels of maturity-median residual AR(1). The error AR0.3 and iid scenarios have the same marginal error variance. The c=.25 window is diagnostic and has small effective N.';
 }
 // 9 — bandwidth times inference
 {
- const s=base('III · Inference check','A narrower h did not rescue the original bootstrap','Same no-break AR(0.3) DGP; nominal 5%; 200 panels per cell and up to 199 bootstrap draws.',9,'Choosing h and calibrating the null are separate tasks; the full selection pipeline must be resampled.');
- row(s,187,['Panel','c','Original size','AR-bootstrap size','AR-bootstrap power'],[242,130,256,265,263],52,45,true,16);
+ const s=base('III · Inference check','A narrower h did not rescue the iid-month bootstrap','Same no-break AR(0.3) DGP; nominal 5%; 200 panels per cell and up to 199 bootstrap draws.',9,'Choosing h and calibrating the null are separate tasks; the full selection pipeline must be resampled.');
+ row(s,187,['Panel','c','IID-bootstrap size','AR-bootstrap size','AR-bootstrap power'],[242,130,256,265,263],52,45,true,18);
  row(s,232,['JKV 17','0.5','98.5%','3.0%','20.5%'],[242,130,256,265,263],52,48,false,18);
  row(s,280,['JKV 17','1.0','92.0%','1.0%','19.5%'],[242,130,256,265,263],52,48,true,18);
  row(s,328,['JKV 17','2.0','62.5%','2.0%','20.0%'],[242,130,256,265,263],52,48,false,18);
  row(s,376,['Treasury 8','0.5','89.5%','3.0%','21.0%'],[242,130,256,265,263],52,48,true,18);
  row(s,424,['Treasury 8','1.0','60.0%','1.0%','15.5%'],[242,130,256,265,263],52,48,false,18);
  row(s,472,['Treasury 8','2.0','28.5%','2.0%','11.0%'],[242,130,256,265,263],52,48,true,18);
- txt(s,'“Power” here is detection of a half-strength fourth factor at T/2. The original bootstrap’s high detection is not useful because its no-break false rejection is huge.',54,541,1138,62,18,C.ink);
+ txt(s,'“Power” here detects a half-strength fourth factor at T/2. The iid-month bootstrap’s high detection is not useful because it also rejects many no-break panels.',54,541,1138,62,20,C.ink);
  s.speakerNotes.text='wk11/results/bandwidth_test_summary.csv and bandwidth_ar_test_summary.csv. R200 each. Same panels across fixed bandwidths within each study. The AR bootstrap is per-tenor AR1 fitted from fixed-rank residuals, with factor/statistic refitting in each draw. Selected-bandwidth bootstrap also repeated blocked CV in each draw, but tended to choose the widest grid and remained low-power; wk11/results/selected_bandwidth_summary.csv.';
 }
 // 10 — fit AR models before claiming inference repair
@@ -160,7 +199,7 @@ function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labe
  const s=base('III · Bootstrap attempts','Generic AR bootstraps traded size for power','For a half-strength fourth factor at T/2 and AR(0.3), both false rejections and detection changed.',11,'Serial calibration is necessary; generic AR repairs did not retain useful weak-factor power.');
  heading(s,'Global = fixed-fit residual AR; local = local-fit residual AR',52,190,1158);
  row(s,233,['Method','JKV size','JKV power','Treasury size','Treasury power'],[380,194,194,194,194],52,44,true,16);
- row(s,277,['Original i.i.d. bootstrap','95%','100%','62.5%','89%'],[380,194,194,194,194],52,55,false,19);
+ row(s,277,['IID-month bootstrap','95%','100%','62.5%','89%'],[380,194,194,194,194],52,55,false,19);
  row(s,332,['AR(1), global','3%','17%','4.5%','13%'],[380,194,194,194,194],52,55,true,19);
  row(s,387,['AR(1), local','11%','43.5%','9%','28.5%'],[380,194,194,194,194],52,55,false,19);
  heading(s,'Why the tradeoff?',52,474,1158);
@@ -169,7 +208,7 @@ function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labe
 }
 // 12 — new approach
 {
- const s=base('IV · Week 12 candidate','Prespecify the stable baseline, then test one new shape','After bandwidth and generic AR repairs fell short, we tested a more specific fourth-curvature alternative.',12,'This is a new, narrower statistic; it does not claim to fix Su–Wang’s general test.');
+ const s=base('IV · Targeted candidate','Prespecify the stable baseline, then test one new shape','After bandwidth and generic AR repairs fell short, we tested a more specific fourth-curvature alternative.',12,'This is a new, narrower statistic; it does not claim to fix Su–Wang’s general test.');
  const steps=[['1','Stable baseline','Use the first 120 months to fit NS3 loadings and AR(1) residual dynamics.'],['2','Specific alternative','Construct an NS fourth-curvature direction orthogonal to the first three.'],['3','Date scan','Compare projected residual variance before/after candidate dates 120–180.'],['4','Honest bootstrap','Simulate under the fitted null and refit the entire search in every draw.']];
  steps.forEach((a,i)=>{const y=187+i*101;box(s,52,y,1158,87,i%2?C.mist:C.white);box(s,66,y+18,49,49,C.teal);txt(s,a[0],66,y+20,49,42,25,C.white,true,'Georgia','center');txt(s,a[1],136,y+8,325,31,20,C.navy,true);txt(s,a[2],460,y+12,715,63,18,C.ink)});
  txt(s,'S = max₍τ,λ₄₎ log [ Var(q₄ᵀeₜ | t > τ) / Var(q₄ᵀeₜ | t ≤ τ) ]',58,584,1135,35,21,C.navy,false,'Georgia');
@@ -204,11 +243,11 @@ function bars(s,x,y,w,h,labels,vals,colors,max=100){const gap=12,bw=(w-gap*(labe
  row(s,185,['Reference','Specific lesson','Implication here'],[300,430,426],52,42,true,16);
  row(s,227,['Diebold–Li (2006)','Three yield-curve factors; persistent pricing errors','AR is plausible even after a good 3-factor fit'],[300,430,426],52,58,false,16);
  row(s,285,['Dempster–Tang (2011)','Yield measurement error may be serial and cross-correlated','Model error structure, not only factor rank'],[300,430,426],52,58,true,16);
- row(s,343,['Su–Wang (2017)','Fixed vs time-varying loadings; MDS error assumption','Original benchmark needs new null calibration'],[300,430,426],52,58,false,16);
+ row(s,343,['Su–Wang (2017)','Fixed vs time-varying loadings; MDS error assumption','Reference framework needs new null calibration'],[300,430,426],52,58,false,16);
  row(s,401,['Mikkelsen (2017)','GLS route for a different loading test under serial error','Related option, not an off-the-shelf small-N fix'],[300,430,426],52,58,true,16);
  row(s,459,['Peng–Su–Yan (2025)','Dependent-error factor test; block bootstrap caveat','Replicate size/power at N = 8 and 17'],[300,430,426],52,58,false,16);
  txt(s,'Project decision',54,529,340,31,20,C.teal,true);
- txt(s,'Keep the Week 9 i.i.d. result as a benchmark. Report the Week 12 targeted result as conditional progress. Before applying either to real yields, test whether the residual covariance itself changes.',54,560,1135,58,18,C.ink);
+ txt(s,'Keep the iid-error result as a benchmark. Treat the targeted test as conditional progress. Before applying either to real yields, check whether residual covariance itself changes.',54,560,1135,58,20,C.ink);
  s.speakerNotes.text='Meeting transcript 12 Nov 2026, 20:04–20:41 specifically requests Treasury yield-factor literature. Sources: Diebold & Li (2006) https://elearning.unito.it/sme/pluginfile.php/473145/course/section/81686/DieboldLi_JoE06.pdf ; Dempster & Tang (2011) https://doi.org/10.1016/j.jbankfin.2010.08.012 ; Su & Wang (2017) https://ink.library.smu.edu.sg/context/soe_research/article/2778/viewcontent/Time_VaryingFactorModels_JoE2017_Su_Wang.pdf ; Mikkelsen (2017) https://pure.au.dk/ws/portalfiles/portal/114184566/rp17_22.pdf ; Peng, Su & Yan (2025) https://arxiv.org/pdf/2406.00941 . Literature interpretation also in wk11/WEEK11_BANDWIDTH_AND_INFERENCE.md §8.';
 }
 
@@ -224,5 +263,5 @@ for(const old of [out,path.join(root,'wk12','slides','Week12_Research_Update_EN.
  catch(e){if(e.code!=='ENOENT') throw e;}
 }
 const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
-const result=await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:out,pythonExecutable:process.env.RUNTIME_PYTHON,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit'],explicitTotalSlideCount:15,fontPolicy:{basis:'design',families:['Georgia','Arial']},verifyArtifactToolImport:true,receiptPath:path.join(build,`validation-en-${Date.now()}.json`)});
+const result=await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:out,pythonExecutable:process.env.RUNTIME_PYTHON,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit'],explicitTotalSlideCount:18,fontPolicy:{basis:'design',families:['Georgia','Arial']},verifyArtifactToolImport:true,receiptPath:path.join(build,`validation-en-${Date.now()}.json`)});
 console.log(JSON.stringify({out,result},null,2));
