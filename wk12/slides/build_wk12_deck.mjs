@@ -42,9 +42,9 @@ function base(title, number, notes = "") {
   const s = base("收益率曲线检验：残差自相关之后", 1,
     "Local sources: wk12/ADVISOR_BRIEF_ZH.md; wk12/RESEARCH_LOG_ZH.md. The candidate is not the Su–Wang statistic.");
   text(s, "Week 12 · JKV 17 个期限与 Treasury 8 个期限", 68, 145, 1100, 55, 26, C.grey);
-  text(s, "我们找到了一个有条件的 size / power 改善", 68, 278, 1120, 92, 39, C.teal, true);
-  text(s, "关键前提：前期稳定，误差的波动和跨期限相关也稳定。", 68, 389, 1090, 100, 30, C.navy);
-  text(s, "真实数据的拒绝目前仍不能直接解释为载荷断点。", 68, 543, 1090, 67, 27, C.red, true);
+  text(s, "重新设计检验后，size / power 明显改善", 68, 278, 1120, 92, 39, C.teal, true);
+  text(s, "前期和误差结构稳定的模拟中，结果较好。", 68, 389, 1090, 100, 30, C.navy);
+  text(s, "真实数据的解释还需核查误差波动的影响。", 68, 543, 1090, 67, 27, C.red, true);
 }
 
 // 2. Scientific question
@@ -139,13 +139,13 @@ function base(title, number, notes = "") {
 
 // 8. Takeaway
 {
-  const s = base("结论：先明确误差假设，再解释拒绝", 8,
+  const s = base("本周结论与下一步", 8,
     "Local sources: wk12/ADVISOR_BRIEF_ZH.md; wk12/RESEARCH_LOG_ZH.md §7. Exact observational equivalence when the error may include an unrestricted new common component. This is an identification limit, not a numerical failure of a particular bootstrap.");
-  text(s, "我们可以说", 72, 162, 310, 55, 29, C.teal, true);
-  text(s, "在预先稳定的基准期和稳定误差条件下，size / power 明显改善。", 72, 222, 1110, 76, 28);
-  text(s, "我们还不能说", 72, 340, 380, 55, 29, C.red, true);
-  text(s, "真实数据的拒绝已经识别出新增因子或载荷断点。", 72, 399, 1110, 76, 28);
-  text(s, "请导师决定：能否合理限制误差波动和跨期限相关的变化？", 72, 551, 1110, 75, 27, C.navy, true);
+  text(s, "已完成", 72, 162, 310, 55, 29, C.teal, true);
+  text(s, "在 AR(0.3/0.6) 模拟中，新检验的 size 接近 5%，弱信号也能检出。", 72, 222, 1110, 76, 27);
+  text(s, "需要补强", 72, 340, 380, 55, 29, C.red, true);
+  text(s, "误差波动变化也会触发拒绝，真实数据解释需再核查。", 72, 399, 1110, 76, 27);
+  text(s, "下一步：固定检验设定，完成误差变化下的验证，再报告真实数据。", 72, 551, 1110, 75, 25, C.navy, true);
 }
 
 await fs.mkdir(buildDir, { recursive: true });
@@ -158,7 +158,7 @@ for (const [i, slide] of deck.slides.items.entries()) {
 const { finalizePresentation } = await import(pathToFileURL(path.join(skillDir, "container_tools/artifact_tool_utils.mjs")).href);
 const candidatePath = path.join(buildDir, "candidate.pptx");
 await (await PresentationFile.exportPptx(deck)).save(candidatePath);
-const receipt = path.join(buildDir, "validation-v2.json");
+const receipt = path.join(buildDir, "validation-v3.json");
 const result = await finalizePresentation({
   workspaceDir: root,
   candidatePath,
