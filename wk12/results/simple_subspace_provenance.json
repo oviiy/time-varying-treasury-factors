@@ -1,0 +1,12 @@
+{
+  "status": "exploratory pilot",
+  "baseline_months": 120,
+  "rank": 3,
+  "T": 240,
+  "B": 99,
+  "reps": 100,
+  "start_rep": 0,
+  "statistic": "Frobenius distance between pre/post PCA rank-three projectors",
+  "bootstrap": "pre-baseline residual tenor AR(1), full statistic recomputed",
+  "warning": "baseline must be stable; a covariance change can rotate PCA without changing loadings"
+}

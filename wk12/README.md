@@ -1,6 +1,6 @@
 # Week 12 — What can the yield curves actually identify?
 
-This folder is an independent research workstream, not a revision of the Week 11 slides. Read [RESEARCH_LOG_ZH.md](RESEARCH_LOG_ZH.md) first for the motivation, experimental design, all completed results, and limitations. The target is to separate three questions:
+This folder is an independent research workstream, not a revision of the Week 11 slides. For a short, advisor-facing explanation start with [ADVISOR_BRIEF_ZH.md](ADVISOR_BRIEF_ZH.md); [RESEARCH_LOG_ZH.md](RESEARCH_LOG_ZH.md) contains the design, completed results, and limitations. The target is to separate three questions:
 
 1. Is a fixed **three-factor** representation adequate?
 2. Conditional on a fixed factor count, do the **loadings** change?
@@ -28,10 +28,13 @@ The completed scripts compare dynamic-factor prediction with residual AR(0)–AR
 
 | Start here | Purpose |
 |---|---|
+| `ADVISOR_BRIEF_ZH.md` | One clear presentation narrative: question, failure, simple repair, identification limit, advisor decision |
+| `key_results.py`, `results/advisor_key_results.csv` | Short, reproducible scorecard of size, power, and failure stress tests |
 | `RESEARCH_LOG_ZH.md` | Question, causal interpretation, methods, results, failed attempts, and next decisions |
 | `joint_forecast_fit.py`, `joint_dynamic_grid.py`, `real_ar_diagnostic.py`, `real_covariance_diagnostic.py` | Out-of-sample dynamic fit and descriptive real-data residual persistence/covariance |
 | `crosscov_ar_bootstrap.py`, `rank4_null_audit.py`, `ar06_stress.py` | Whole-pipeline size/power experiments and stronger persistence audit |
 | `ns_shape_bootstrap.py`, `ns_shape_refined.py` | Nelson–Siegel fourth-shape experiments; refined variance and correlation versions assume an unchanged early baseline and test narrower questions |
+| `simple_subspace_pilot.py` | Intuitive pre/post PCA direction check; retained as a failed pilot because of high null rejection and volatility sensitivity |
 | `targeted_variance_benchmark.py`, `subspace_variance_pilot.py` | Diagnostic known-direction and alternative-statistic benchmarks; not real-data tests |
 | `baseline_bootstrap_pilot.py`, `score_multiplier_bootstrap.py` | Retained failed pilots, with stopping reasons in the research log |
 | `results/size_power_comparison.png`, `results/ns_shape_size_power.png`, `results/joint_forecast_comparison.png` | Compact visual summaries; refer to CSV for exact rates and uncertainty |
