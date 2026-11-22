@@ -17,8 +17,12 @@ GRID = pd.read_csv(ROOT / "wk11/results/bandwidth_real_grid.csv")
 NAVY, TEAL, MUTED, PAPER = "#172554", "#0F766E", "#5E6878", "#F6F3EC"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
+    "font.family": "Arial",
     "font.size": 17,
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Arial",
+    "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold",
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.edgecolor": MUTED,
@@ -43,7 +47,7 @@ for ax, panel, title in zip(
     ax.set_xlim(0.17, 3.06)
     ax.set_ylim(0.1, 0.79)
     ax.grid(alpha=0.2)
-    ax.set_xlabel("c = h / h original")
+    ax.set_xlabel(r"$c=h/h_0$")
 axes[0].set_ylabel("Median residual lag-1 correlation")
 axes[0].legend(frameon=False, loc="upper left", fontsize=14)
 fig.subplots_adjust(left=0.095, right=0.985, bottom=0.23, top=0.84, wspace=0.12)
@@ -71,10 +75,19 @@ fig.subplots_adjust(left=0.09, right=0.99, bottom=0.23, top=0.84)
 fig.savefig(ASSETS / "bandwidth_kernel_short.png", dpi=180)
 plt.close(fig)
 
-fig, ax = plt.subplots(figsize=(8.0, 0.8))
-ax.axis("off")
-ax.text(0, 0.52, r"$h_{\mathrm{original}}=\frac{2.35}{\sqrt{12}}T^{-1/5}N^{-1/10}$",
-        color=NAVY, fontsize=24, va="center")
-fig.savefig(ASSETS / "bandwidth_original_eq.png", dpi=180, transparent=True,
-            bbox_inches="tight", pad_inches=0.02)
-plt.close(fig)
+def equation(text: str, name: str, width: float) -> None:
+    """Render all three slide equations in one sans-serif math style."""
+    fig, ax = plt.subplots(figsize=(width, 0.7))
+    ax.axis("off")
+    ax.text(0, 0.5, text, color=NAVY, fontsize=24, va="center")
+    fig.savefig(ASSETS / name, dpi=180, transparent=True,
+                bbox_inches="tight", pad_inches=0.015)
+    plt.close(fig)
+
+
+equation(r"$h_{0}=\frac{2.35}{\sqrt{12}}T^{-1/5}N^{-1/10}$",
+         "bandwidth_original_eq_short.png", 7.5)
+equation(r"$u_{it}=\rho u_{i,t-1}+\sqrt{1-\rho^2}\,\nu_{it}$",
+         "dgp_error_eq_short.png", 7.5)
+equation(r"$\hat e_{it}=\phi_i\hat e_{i,t-1}+\nu_{it}$",
+         "ar_eq_short.png", 6.0)
