@@ -1,0 +1,3 @@
+dataset,scenario,reps,rejection_rate,mean_draws,mc_se
+JKV17,factor_iid,500,0.944,192.986,0.010282412168358165
+Treasury8,factor_iid,500,0.81,178.442,0.01754422982065613

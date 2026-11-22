@@ -152,7 +152,7 @@ def one(model: dict, dataset: str, scenario: str, rep: int, boot: int,
              "null4_iid", "null4_ar03", "null4_ar06", "null4_hetero",
              "null_vol_ar03", "null_vol_ar06",
              "null_volgrad_ar03", "null_volgrad_ar06",
-             "null_corrshift_ar03", "null_corrshift_ar06")
+             "null_corrshift_ar03", "null_corrshift_ar06", "factor_iid")
     seed = (140_000_000 + 10_000_000*(strength != .5) + 5_000_000*(error_cross > 0) +
             1_000_000*(dataset == "Treasury8") + 100_000*cases.index(scenario) + rep)
     y = (generate_corrshift(model, rho, seed, change_at)
@@ -211,6 +211,7 @@ def main() -> None:
     parser.add_argument("--cov-shrink", type=float, choices=(.99, 1.), default=.99)
     parser.add_argument("--only-loading", action="store_true")
     parser.add_argument("--factor-only", action="store_true")
+    parser.add_argument("--iid-power-only", action="store_true")
     parser.add_argument("--fixed4-audit", action="store_true")
     parser.add_argument("--volshift-audit", action="store_true")
     parser.add_argument("--volgrad-audit", action="store_true")
@@ -250,6 +251,8 @@ def main() -> None:
         stem += "_unshrunk"
     if args.factor_only:
         stem += "_factor"
+    if args.iid_power_only:
+        stem += "_iid_power"
     path = out / f"{stem}_panels.jsonl"
     existing = {}
     if path.exists():
@@ -260,16 +263,17 @@ def main() -> None:
     with path.open("a", encoding="utf-8") as fh:
         for dataset, (model, maturities) in read_models().items():
             bases, shapes = geometry(maturities)
-            scenarios = (("null_corrshift_ar03", "null_corrshift_ar06") if args.corrshift_audit else
+            scenarios = (("factor_iid",) if args.iid_power_only else
+                         ("null_corrshift_ar03", "null_corrshift_ar06") if args.corrshift_audit else
                          ("null_volgrad_ar03", "null_volgrad_ar06") if args.volgrad_audit else
                          ("null_vol_ar03", "null_vol_ar06") if args.volshift_audit else
                          ("null4_iid", "null4_ar03", "null4_ar06", "null4_hetero") if args.fixed4_audit else
                          ("loading_ar03", "loading_ar06", "loading_hetero") if args.only_loading else
                          ("null_iid", "null_ar03", "null_ar06", "null_hetero",
-                          "factor_ar03", "factor_ar06", "factor_hetero") if args.factor_only else
+                          "factor_ar03", "factor_ar06", "factor_hetero", "factor_iid") if args.factor_only else
                          ("null_iid", "null_ar03", "null_ar06", "null_hetero",
                           "factor_ar03", "factor_ar06", "factor_hetero",
-                          "loading_ar03", "loading_ar06", "loading_hetero"))
+                          "loading_ar03", "loading_ar06", "loading_hetero", "factor_iid"))
             if args.strength != .5:
                 scenarios = tuple(s for s in scenarios if s.startswith(("factor_", "loading_")))
             for scenario in scenarios:
@@ -294,7 +298,7 @@ def main() -> None:
     (out / f"{stem}_provenance{suffix}.json").write_text(json.dumps({
         "rank": 3, "T": T, "B": args.boot, "reps": args.reps,
         "start_rep": args.start_rep, "base_months": BASE,
-        "scenario_subset": "cross-tenor error correlation shift only" if args.corrshift_audit else "gradient error volatility shift only" if args.volgrad_audit else "uniform error volatility shift only" if args.volshift_audit else "fixed-four null only" if args.fixed4_audit else "loading shift only" if args.only_loading else "nulls and factor arrivals" if args.factor_only else "all",
+        "scenario_subset": "IID fourth-factor power only" if args.iid_power_only else "cross-tenor error correlation shift only" if args.corrshift_audit else "gradient error volatility shift only" if args.volgrad_audit else "uniform error volatility shift only" if args.volshift_audit else "fixed-four null only" if args.fixed4_audit else "loading shift only" if args.only_loading else "nulls and factor arrivals" if args.factor_only else "all",
         "change_at": args.change_at,
         "error_cross": args.error_cross,
         "relative": args.relative,
