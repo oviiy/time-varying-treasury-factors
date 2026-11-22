@@ -9,7 +9,7 @@ const build=path.join(root,'wk12','.slide-build');
 const output=path.join(root,'wk12','slides','Treasury_AR_Five_Minute_Update.pptx');
 const assets=path.join(root,'wk12','slides','assets');
 const pics={};
-for(const n of ['dgp_error_eq_short.png','ar_eq_short.png','yield_curves.png','bandwidth_grid_short.png','bandwidth_kernel_mini.png','bandwidth_original_eq_short.png']) pics[n]=new Uint8Array(await fs.readFile(path.join(assets,n)));
+for(const n of ['dgp_error_eq_short.png','ar_eq_short.png','yield_curves.png','bandwidth_grid_short.png','bandwidth_kernel_mini.png','bandwidth_original_eq_short.png','targeted_fourth_shape.png']) pics[n]=new Uint8Array(await fs.readFile(path.join(assets,n)));
 const C={paper:'#F6F3EC',navy:'#172554',teal:'#0F766E',ink:'#152033',muted:'#5E6878',white:'#FFFFFF',mist:'#E7ECF3',pale:'#D8EAE7',red:'#AA4D43'};
 const P=Presentation.create({slideSize:{width:1280,height:720}});
 function rect(s,x,y,w,h,fill,stroke='none'){return s.shapes.add({geometry:'rect',position:{left:x,top:y,width:w,height:h},fill,line:{style:'solid',fill:stroke,width:stroke==='none'?0:1}})}
@@ -30,6 +30,7 @@ function slide(kicker,title,sub,num,take,notes){
 }
 function section(s,v,x,y,w){txt(s,v.toUpperCase(),x,y,w,28,18,C.teal,true);rect(s,x,y+29,w,2,C.teal)}
 function cell(s,v,x,y,w,h,shade=false,fs=19,bold=false){rect(s,x,y,w,h,shade?C.mist:C.white,C.paper);txt(s,v,x+11,y+5,w-22,h-10,Math.max(fs,18),bold?C.navy:C.ink,bold)}
+function sig(s){txt(s,'5% level · reject if bootstrap p < 0.05',826,19,393,27,17,C.muted,false,'Arial','right')}
 // 1 — data, model, and the meaning of residual autoregression
 {
  const s=slide('1 · Research setting','Two yield panels; one stability question','Can a fixed three- or four-factor model describe the curve over time?',1,'A persistent residual can look like changing loadings; test calibration must come first.',
@@ -63,44 +64,50 @@ function cell(s,v,x,y,w,h,shade=false,fs=19,bold=false){rect(s,x,y,w,h,shade?C.m
 {
  const s=slide('3 · Size check','Changing h alone did not calibrate size','Known truth: fixed loadings, correct three- or four-factor rank, no structural change.',3,'Across c=0.5, 1, and 2, AR-null false rejection stays far above the nominal 5%.',
  'wk11/results/bandwidth_test_summary.csv; JKV N17, Treasury N8; T240, R200 panels per cell, up to B199 draws, nominal5%. Tested c=.5,1,2 on the same simulated panels across fixed bandwidths. Null3/null4 match the rank used in the test. AR0.3 DGP changes error persistence while holding its marginal variance fixed. JKV iid rank3 size 3.5/3.5/2.5 for c=.5/1/2. AR-null size: JKV rank3 98.5/92/62.5, rank4 97.5/91/73; Treasury rank3 89.5/60/28.5, rank4 55.5/49/29.5. Power under 3-to-4 arrival was also evaluated across c; it is apparent detection because size is highly inflated. Current test is an equation-based Su–Wang-style Python implementation, not exact author MATLAB replication; see wk12/SIZE_SIMULATION_AUDIT.md.');
+ sig(s);
  image(s,'dgp_error_eq_short.png',54,184,426,47);
  txt(s,'ρ = 0.3; scaling keeps the error’s marginal variance unchanged.',508,183,684,50,20,C.ink);
- section(s,'AR(0.3): size and apparent power (%); 200 panels per cell',52,264,1156);
- const widths=[460,232,232,232],xs=[52,512,744,976];
- ['Scenario','c = 0.5','c = 1 (original)','c = 2'].forEach((v,i)=>cell(s,v,xs[i],307,widths[i],40,true,17,i===0));
- [['JKV · 3-factor null: size','98.5','92.0','62.5'],['JKV · 4-factor null: size','97.5','91.0','73.0'],['JKV · 3→4 factor: detection*','100.0','99.5','93.0'],['Treasury · 3-factor null: size','89.5','60.0','28.5'],['Treasury · 4-factor null: size','55.5','49.0','29.5'],['Treasury · 3→4 factor: detection*','98.5','88.5','65.0']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,xs[i],347+j*39,widths[i],39,j%2===1,i?19:17,i===0)));
- txt(s,'* The 3→4 alternative differs from Su–Wang’s fixed-rank loading change. High size also makes these detection rates unreliable.',54,583,1148,39,18,C.ink);
+ section(s,'At AR(0.3): size / apparent 3→4 power (%)',52,264,1156);
+ const widths=[400,252,252,252],xs=[52,452,704,956];
+ ['Panel','c = 0.5','c = 1 (original)','c = 2'].forEach((v,i)=>cell(s,v,xs[i],307,widths[i],43,true,18,i===0));
+ [['JKV 17','98.5 / 100','92.0 / 99.5','62.5 / 93.0'],['Treasury 8','89.5 / 98.5','60.0 / 88.5','28.5 / 65.0']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,xs[i],350+j*68,widths[i],68,j%2===1,i?21:20,i===0)));
+ rect(s,52,500,1156,72,C.pale);
+ txt(s,'Read 98.5 / 100 as: 98.5% false alarms with no change; 100% detection with a planted fourth factor. High size makes that detection hard to trust.',68,506,1122,58,18,C.navy);
+ txt(s,'Four-factor nulls also over-reject. The 3→4 power scenario is different from Su–Wang’s fixed-rank loading change.',54,580,1148,40,18,C.ink);
 }
 // 4 — what the AR bootstrap does to size and power
 {
  const s=slide('4 · AR bootstrap','AR bootstrap: what happens to size and power?','Same full-sample statistic; the bootstrap now preserves error persistence.',4,'AR bootstrap lowers false alarms; loading-shift power still needs a paper-aligned test.',
  'Fit check: wk12/results/joint_forecast_summary.csv, AR(1)–AR(3) per-maturity residual forecasts in three 48-month holdout folds. Ratios previously displayed (e.g. JKV rank3 AR1=0.976 relative to AR0=1) are forecast MSE ratios, not size/power; AR2/3 gave no stable additional gain and are omitted from this short size/power report. Bootstrap test: wk10/results/bootstrap_study_summary.csv, true error rho0.3, T240, R200, B199, nominal5%, half-strength fourth factor at T/2. Global AR1 fitted on fixed-rank residuals; local AR1 on local-fit residuals. The tests and fit check are distinct experiments.');
+ sig(s);
  image(s,'ar_eq_short.png',54,184,312,45);
  txt(s,'Bootstrap creates no-change reference data. AR(1) preserves one-month error persistence; AR(2)–AR(3) gave no consistent extra fit, so we use AR(1) here.',388,177,817,74,19,C.ink);
- section(s,'True error AR(0.3): size / our 3→4 detection (%)',52,260,1156);
- const w=[356,200,200,200,200],x=[52,408,608,808,1008];
- ['Bootstrap','JKV size','JKV power','Treasury size','Treasury power'].forEach((v,i)=>cell(s,v,x[i],303,w[i],49,true,18,i===0));
- [['Independent months','95','100','62.5','89'],['AR(1) on fixed-fit residuals','3','17','4.5','13'],['AR(1) on local-fit residuals','11','43.5','9','28.5']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,x[i],352+j*65,w[i],65,j%2===1,i?22:19,i===0)));
+ section(s,'True error AR(0.3): size / our 3→4 power (%)',52,260,1156);
+ const w=[480,338,338],x=[52,532,870];
+ ['Bootstrap','JKV 17 size / power','Treasury 8 size / power'].forEach((v,i)=>cell(s,v,x[i],303,w[i],49,true,18,i===0));
+ [['Independent months','95 / 100','62.5 / 89'],['AR(1) on fixed-fit residuals','3 / 17','4.5 / 13'],['AR(1) on local-fit residuals','11 / 43.5','9 / 28.5']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,x[i],352+j*65,w[i],65,j%2===1,i?22:19,i===0)));
  rect(s,52,558,1156,51,C.pale);
  txt(s,'Size = false alarms. “Power” here detects our added fourth factor, not Su–Wang’s fixed-rank loading change.',69,564,1123,40,19,C.navy,true);
 }
-// 5 — state the original paper's question and the unresolved experiment
+// 5 — conditional fourth-curvature candidate, compared honestly with the original question
 {
- const s=slide('5 · Research boundary','Return to the Su–Wang question','At a fixed factor count d = 3 or 4, do the factor loadings change over time?',5,'The AR size problem is documented; power against loading changes remains open.',
- 'Su–Wang (2017) H0 fixed loading matrix at fixed factor rank versus time-varying loadings at the same rank; its full-sample J compares fixed and kernel-local PCA and uses a null bootstrap. Current repo: wk11/results/bandwidth_test_summary.csv and wk10/results/bootstrap_study_summary.csv check known-truth size under AR errors and AR-bootstrap repairs, but the power alternatives in those tables add a fourth factor rather than changing loadings at fixed rank. wk12/ns_shape_refined.py is a separate, narrower 120-month stable-baseline fourth-curvature test; its favorable size/power does not validate the Su–Wang J or answer the same hypothesis. To align power with the paper, hold d fixed, plant a loading change, and evaluate size/power of the original J with the complete AR-aware bootstrap and h-selection pipeline. This slide is a scope statement, not a new empirical result.');
- rect(s,52,187,550,235,C.mist);
- txt(s,'Su–Wang: one question at fixed d',70,201,520,35,23,C.navy,true);
- txt(s,'H0  One loading matrix for all months',70,251,520,38,21,C.ink);
- txt(s,'H1  Loadings vary over time',70,300,520,38,21,C.ink);
- txt(s,'Full-sample statistic + bootstrap cutoff',70,361,520,35,19,C.teal,true);
- rect(s,623,187,585,235,C.pale);
- txt(s,'What our current results establish',641,201,550,35,23,C.navy,true);
- txt(s,'• Changing h changes residual persistence.',641,253,545,37,20,C.ink);
- txt(s,'• AR bootstrap reduces false alarms.',641,299,545,37,20,C.ink);
- txt(s,'• Current power tables use a 3→4 factor arrival.',641,345,545,54,20,C.ink);
- section(s,'Next paper-aligned experiment',52,451,1156);
- txt(s,'Keep d fixed. Plant a loading change. Under persistent errors, evaluate the same full-sample statistic and AR bootstrap across h.',54,488,1148,73,21,C.ink);
- txt(s,'The 120-month fourth-shape test answers a different question; it is not counted as a repair of Su–Wang.',54,560,1148,46,19,C.muted);
+ const s=slide('5 · Candidate method','Target a new fourth curvature after month 120','Fit a stable three-factor baseline first; test whether a new maturity shape emerges later.',5,'Promising conditional size / power; ask whether the stable baseline and noise assumptions hold.',
+ 'Method: wk12/ns_shape_refined.py. Estimate the first three Nelson–Siegel maturity shapes and AR noise from a prespecified stable first 120 months. Orthogonalize a candidate fourth Nelson–Siegel–Svensson curvature direction to the first three. Over later candidate cut dates (120,132,...,180), compare projected post-versus-pre directional variance, with an AR bootstrap under no new factor and full refitting. This is not the Su–Wang full-sample J statistic or the same hypothesis: Su–Wang keeps factor rank fixed and tests changing loadings; here we ask whether a fourth maturity shape appears. Figure wk12/slides/assets/targeted_fourth_shape.png is illustrative normalized JKV-calibrated NS/NSS loadings; the actual candidate direction is orthogonalized. Simulation: wk12/results/ns_shape_refined_summary_start1000.csv, T240, R500, B199, nominal5%, half-strength fourth factor, AR rho .3 or .6. Targeted JKV rho.3 size4.0 power90.4; Treasury rho.3 size5.4 power72.6; rho.6 JKV 4.8/73.4, Treasury 5.6/58.4. Full-sample J + global AR-bootstrap comparison: wk10/results/bootstrap_study_summary.csv, separate Monte Carlo run, T240, R200, B199, rho.3 JKV size3 power17, Treasury 4.5/13; rho.6 JKV 1/8.5, Treasury 1.5/6.5. These are indicative comparisons, not a paired head-to-head because statistics, assumptions, code paths, and random draws differ. Crucial limitation: wk12/results/ns_shape_refined_volshift_summary.csv shows a pure 1.5x noise-volatility shift without factor change produces 93–99% rejection. The candidate assumes stable first120 baseline and stable noise covariance/volatility. Ask advisor whether those assumptions are defensible on real Treasury yields and whether this narrower fourth-factor question belongs as an extension rather than a replacement for the Su–Wang analysis.');
+ sig(s);
+ rect(s,52,184,450,66,C.mist);
+ txt(s,'Months 1–120: estimate 3 shapes + AR noise',65,193,423,48,18,C.navy,true);
+ rect(s,510,184,698,66,C.pale);
+ txt(s,'Later months: scan candidate dates; AR bootstrap p-value',524,193,670,48,18,C.navy,true);
+ section(s,'What “fourth curvature” means',52,267,548);
+ image(s,'targeted_fourth_shape.png',52,304,548,234);
+ txt(s,'Project residuals onto this candidate shape; compare variation before and after a candidate date. The shape is across maturities, not the time kernel h.',54,540,545,43,16,C.ink);
+ section(s,'Size / power (%)',620,267,588);
+ const x=[620,874,1042],w=[254,168,166];
+ ['Method · error AR','JKV 17','Treasury 8'].forEach((v,i)=>cell(s,v,x[i],306,w[i],43,true,17,i===0));
+ [['J + AR boot · 0.3','3 / 17','4.5 / 13'],['Fourth shape · 0.3','4.0 / 90.4','5.4 / 72.6'],['J + AR boot · 0.6','1 / 8.5','1.5 / 6.5'],['Fourth shape · 0.6','4.8 / 73.4','5.6 / 58.4']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,x[i],349+j*47,w[i],47,j%2===1,i?18:17,i===0)));
+ txt(s,'Different statistics and assumptions; separate simulation runs.',621,541,583,39,16,C.muted);
+ rect(s,52,584,1156,34,C.pale);
+ txt(s,'Advisor question: a noise-volatility shift alone causes 93–99% false rejections. Is a stable early baseline and stable noise plausible?',63,589,1134,25,17,C.navy,true);
 }
 
 await fs.mkdir(build,{recursive:true});
