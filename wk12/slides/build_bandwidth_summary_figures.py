@@ -33,24 +33,24 @@ plt.rcParams.update({
     "axes.facecolor": PAPER,
 })
 
-fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.2), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(17.0, 4.0), sharey=True)
 for ax, panel, title in zip(
     axes, ["JKV_full_17", "CMT_full_8"], ["JKV · 17 maturities", "Treasury CMT · 8 maturities"]
 ):
     for rank, color in [(3, NAVY), (4, TEAL)]:
         rows = GRID[(GRID.panel == panel) & (GRID["rank"] == rank) & (GRID.scale > 0)]
-        ax.plot(rows.scale, rows.median_rho1, "o-", lw=2.7, ms=6.5, color=color, label=f"{rank} factors")
-    ax.axvline(1, color="#C65B3A", lw=1.5, ls="--")
-    ax.set_title(title, color=NAVY, weight="bold", fontsize=19, pad=12)
+        ax.plot(rows.scale, rows.median_rho1, "o-", lw=3.4, ms=8, color=color, label=f"{rank} factors")
+    ax.axvline(1, color="#C65B3A", lw=2, ls="--")
+    ax.set_title(title, color=NAVY, weight="bold", fontsize=22, pad=12)
     ax.set_xticks([0.25, 0.5, 0.75, 1, 1.5, 2, 3])
-    ax.set_xticklabels([".25", ".5", ".75", "1", "1.5", "2", "3"], fontsize=14)
+    ax.set_xticklabels([".25", ".5", ".75", "1", "1.5", "2", "3"], fontsize=18)
     ax.set_xlim(0.17, 3.06)
     ax.set_ylim(0.1, 0.79)
     ax.grid(alpha=0.2)
     ax.set_xlabel(r"$c=h/h_0$")
 axes[0].set_ylabel("Median residual lag-1 correlation")
-axes[0].legend(frameon=False, loc="upper left", fontsize=14)
-fig.subplots_adjust(left=0.095, right=0.985, bottom=0.23, top=0.84, wspace=0.12)
+axes[0].legend(frameon=False, loc="upper left", fontsize=18)
+fig.subplots_adjust(left=0.072, right=0.99, bottom=0.23, top=0.82, wspace=0.11)
 fig.savefig(ASSETS / "bandwidth_grid_short.png", dpi=180)
 plt.close(fig)
 
@@ -73,6 +73,17 @@ ax.set_yticks([])
 ax.legend(frameon=False, loc="upper right", fontsize=17)
 fig.subplots_adjust(left=0.09, right=0.99, bottom=0.23, top=0.84)
 fig.savefig(ASSETS / "bandwidth_kernel_short.png", dpi=180)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(5.0, 1.5))
+for half_window, color in [(71.4, NAVY), (35.7, TEAL)]:
+    weight = 0.75 / half_window * np.maximum(1 - (lags / half_window) ** 2, 0)
+    ax.plot(lags, weight, color=color, lw=4)
+ax.set_xlim(-85, 85)
+ax.set_ylim(0, 0.024)
+ax.axis("off")
+fig.subplots_adjust(left=0, right=1, bottom=0.01, top=0.99)
+fig.savefig(ASSETS / "bandwidth_kernel_mini.png", dpi=180, transparent=True, pad_inches=0)
 plt.close(fig)
 
 def equation(text: str, name: str, width: float) -> None:

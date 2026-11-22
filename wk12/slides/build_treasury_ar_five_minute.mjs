@@ -9,7 +9,7 @@ const build=path.join(root,'wk12','.slide-build');
 const output=path.join(root,'wk12','slides','Treasury_AR_Five_Minute_Update.pptx');
 const assets=path.join(root,'wk12','slides','assets');
 const pics={};
-for(const n of ['dgp_error_eq_short.png','ar_eq_short.png','yield_curves.png','bandwidth_grid_short.png','bandwidth_kernel_short.png','bandwidth_original_eq_short.png']) pics[n]=new Uint8Array(await fs.readFile(path.join(assets,n)));
+for(const n of ['dgp_error_eq_short.png','ar_eq_short.png','yield_curves.png','bandwidth_grid_short.png','bandwidth_kernel_mini.png','bandwidth_original_eq_short.png','targeted_fourth_shape.png']) pics[n]=new Uint8Array(await fs.readFile(path.join(assets,n)));
 const C={paper:'#F6F3EC',navy:'#172554',teal:'#0F766E',ink:'#152033',muted:'#5E6878',white:'#FFFFFF',mist:'#E7ECF3',pale:'#D8EAE7',red:'#AA4D43'};
 const P=Presentation.create({slideSize:{width:1280,height:720}});
 function rect(s,x,y,w,h,fill,stroke='none'){return s.shapes.add({geometry:'rect',position:{left:x,top:y,width:w,height:h},fill,line:{style:'solid',fill:stroke,width:stroke==='none'?0:1}})}
@@ -33,13 +33,13 @@ function cell(s,v,x,y,w,h,shade=false,fs=19,bold=false){rect(s,x,y,w,h,shade?C.m
 // 1 — data, model, and the meaning of residual autoregression
 {
  const s=slide('1 · Research setting','Two yield panels; one stability question','Can a fixed three- or four-factor model describe the curve over time?',1,'A persistent residual can look like changing loadings; test calibration must come first.',
- 'JKV: Jungbacker, Koopman and van der Wel (2014) CRSP unsmoothed Fama–Bliss zero yields, 17 maturities, 1970–2009, references/JKV2014-data/README.md. Treasury: Federal Reserve H.15 constant-maturity par yields, 8 common maturities, 1981–2026, wk10/data/treasury_cmt_h15_monthly_1962_2026.csv and wk10/diagnose_residuals.py. They have distinct yield definitions and are analyzed separately. Figure is an illustration from the existing long advisor deck, not a pooled dataset.');
+ 'JKV: Jungbacker, Koopman and van der Wel (2014) CRSP unsmoothed Fama–Bliss zero yields, 17 maturities, 1970–2009, references/JKV2014-data/README.md. Treasury bandwidth diagnostics use Federal Reserve H.15 CMT par yields, eight complete maturities from 1981–2026, wk10/data/treasury_cmt_h15_monthly_1962_2026.csv. Treasury8 size/power simulations instead calibrate to official Treasury monthly par yields over 1990–2009; see wk10/bootstrap_study.py read_models and wk10/data/treasury_par_yields_monthly_1990_2026.csv. The two Treasury sources are related but not identical datasets. Figure is descriptive illustration from the long deck.');
  image(s,'yield_curves.png',52,195,633,321);
  section(s,'What the labels mean',715,189,493);
  txt(s,'JKV 17',716,239,162,34,21,C.navy,true);
  txt(s,'CRSP / Fama–Bliss zero-coupon yields; 17 maturities, 1970–2009.',716,273,477,58,18,C.ink);
  txt(s,'Treasury 8',716,343,178,34,21,C.navy,true);
- txt(s,'Federal Reserve H.15 constant-maturity par yields; 8 common maturities, 1981–2026.',716,377,477,70,18,C.ink);
+ txt(s,'Eight par-yield maturities. Bandwidth fit: H.15 CMT, 1981–2026. Simulations: official Treasury, 1990–2009.',716,377,477,76,18,C.ink);
  rect(s,716,466,491,125,C.pale);
  txt(s,'Model: yield = shared factors + residual',732,477,461,31,19,C.navy,true);
  txt(s,'AR = autoregressive: this month’s residual partly follows earlier months. AR(3) uses the previous three months.',732,512,459,68,18,C.ink);
@@ -47,14 +47,17 @@ function cell(s,v,x,y,w,h,shade=false,fs=19,bold=false){rect(s,x,y,w,h,shade?C.m
 }
 // 2 — full fitted-residual grid and the paper's kernel rule
 {
- const s=slide('2 · Advisor question','How much bandwidth did we explore?','Fixed factor counts: three or four. The real-data fit grid covers seven values of c = h / h0.',2,'Narrower h lowers fitted residual AR; blocked CV does not always select it.',
+ const s=slide('2 · Advisor question','How much bandwidth did we explore?','Seven values of c = h / h0; three- and four-factor fits on JKV and Treasury CMT.',2,'Narrower h lowers fitted residual AR; the holdout check does not always select it.',
  'Advisor message 18 Nov 2026. Source wk11/results/bandwidth_real_grid.csv: c=.25,.5,.75,1,1.5,2,3 across 12 panels and both ranks. Plot displays JKV full17 1970–2009 and H.15 CMT full8 1981–2026. JKV h_original=.148657 (T480,N17), half-window ±71.36 months; CMT h_original=.156563 (T540,N8), ±84.54 months. Su–Wang (2017) Section 5 uses Epanechnikov and Silverman h=(2.35/sqrt12)T^-1/5 N^-1/10 in simulations; Assumption A.3 requires h→0 as N,T grow, plus further rate conditions. Boundary weights are adjusted in implementation; the kernel plot shows the interior. Six-month blocked CV source wk11/results/bandwidth_cv_selection.csv: JKV d3/d4 picks c=.5/3; CMT d3/d4 picks c=1/1.5. CV is a reconstruction diagnostic, not a test p-value.');
- image(s,'bandwidth_original_eq_short.png',54,184,470,53);
- txt(s,'Su–Wang: compact kernel, h → 0 as N and T grow; simulations use Epanechnikov + Silverman’s rule. Here h = c × h0 (original).',534,178,667,74,18,C.ink);
- section(s,'Fitted residual AR across c = 0.25, 0.5, 0.75, 1, 1.5, 2, 3',52,251,1156);
- image(s,'bandwidth_grid_short.png',52,288,817,265);
- image(s,'bandwidth_kernel_short.png',876,300,332,243);
- txt(s,'At c=1: JKV h0=0.149 (±71 months), CMT h0=0.157 (±85). Six-month blocked cross-validation selects c=0.5/3 (JKV d=3/4) and 1/1.5 (CMT d=3/4).',54,554,1149,58,18,C.ink);
+ image(s,'bandwidth_original_eq_short.png',54,179,456,49);
+ txt(s,'Su–Wang: compact kernel, h → 0; simulations use this Silverman rule.',54,222,755,29,19,C.navy,true);
+ txt(s,'JKV h0 = 0.149 (±71 months)     Treasury h0 = 0.157 (±85 months)',54,247,756,31,19,C.ink);
+ image(s,'bandwidth_kernel_mini.png',862,177,197,86);
+ txt(s,'Original window',1065,186,147,28,18,C.navy,true);
+ txt(s,'Half window',1065,223,147,28,18,C.teal,true);
+ section(s,'Median residual lag-1 correlation across all seven bandwidths',52,282,1156);
+ image(s,'bandwidth_grid_short.png',52,316,1156,270);
+ txt(s,'Six-month holdout check: JKV picks c = 0.5 (3 factors) or 3 (4 factors); Treasury picks 1 or 1.5.',54,585,1149,35,19,C.ink);
 }
 // 3 — complete tested size grid under serial errors
 {
@@ -68,33 +71,38 @@ function cell(s,v,x,y,w,h,shade=false,fs=19,bold=false){rect(s,x,y,w,h,shade?C.m
  [['JKV · 3-factor null: size','98.5','92.0','62.5'],['JKV · 4-factor null: size','97.5','91.0','73.0'],['JKV · 3→4 factor: detection*','100.0','99.5','93.0'],['Treasury · 3-factor null: size','89.5','60.0','28.5'],['Treasury · 4-factor null: size','55.5','49.0','29.5'],['Treasury · 3→4 factor: detection*','98.5','88.5','65.0']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,xs[i],347+j*39,widths[i],39,j%2===1,i?19:17,i===0)));
  txt(s,'* Detection is not reliable power while size is inflated. Under IID noise, JKV three-factor size is 2.5–3.5% across this grid.',54,586,1148,34,18,C.ink);
 }
-// 4 — AR(0) through AR(3), including JKV rank three and rank four
+// 4 — what the AR bootstrap does to size and power
 {
- const s=slide('4 · Error dynamics','What did AR(1)–AR(3) actually improve?','AR(p) predicts today’s residual using the previous p months, separately by maturity.',4,'AR(1) modestly improves whole-curve prediction; AR(3) adds no consistent gain.',
- 'wk12/results/joint_forecast_summary.csv. Values are median ratios of joint one-step yield-curve MSE to AR(0), over three 48-month holdout folds. Lower is better; AR(0)=1 by construction. AR(3) JKV17 rank3 ratio 0.975, nearly identical to AR(1) 0.976, but rank4 AR(3) is worse than AR(1). Treasury8 rank3 AR(2) is 0.9727666, rounded to 0.973; rank4 AR(3) is worse than AR(1). This is fit evidence, not size or power.');
- image(s,'ar_eq_short.png',54,187,312,45);
- txt(s,'AR(1) uses one lag; AR(2) and AR(3) use two and three. We compare the full yield-curve forecast, not just residual prediction.',388,178,817,72,19,C.ink);
- section(s,'Holdout yield MSE / AR(0), lower is better',52,264,1156);
- const widths=[354,200,200,200,202],xs=[52,406,606,806,1006];
- ['Panel / fixed rank','AR(0)','AR(1)','AR(2)','AR(3)'].forEach((v,i)=>cell(s,v,xs[i],307,widths[i],47,true,17,i===0));
- const rows=[['JKV 17 · three factors','1.000','0.976','0.977','0.975'],['JKV 17 · four factors','1.000','0.992','0.993','0.995'],['Treasury 8 · three factors','1.000','0.973','0.973','0.978'],['Treasury 8 · four factors','1.000','0.992','0.992','0.993']];
- rows.forEach((r,j)=>r.forEach((v,i)=>cell(s,v,xs[i],354+j*47,widths[i],47,j%2===1,i?19:18,i===0)));
- txt(s,'Example: JKV three factors, AR(3) = 0.975 versus AR(1) = 0.976. The tiny difference does not solve the test-calibration problem.',54,548,1140,62,18,C.ink);
+ const s=slide('4 · AR bootstrap','AR bootstrap: what happens to size and power?','True errors have AR(0.3); power adds a half-strength fourth factor at month 120.',4,'Global AR controls size, but weak-factor power falls to 13–17%.',
+ 'Fit check: wk12/results/joint_forecast_summary.csv, AR(1)–AR(3) per-maturity residual forecasts in three 48-month holdout folds. Ratios previously displayed (e.g. JKV rank3 AR1=0.976 relative to AR0=1) are forecast MSE ratios, not size/power; AR2/3 gave no stable additional gain and are omitted from this short size/power report. Bootstrap test: wk10/results/bootstrap_study_summary.csv, true error rho0.3, T240, R200, B199, nominal5%, half-strength fourth factor at T/2. Global AR1 fitted on fixed-rank residuals; local AR1 on local-fit residuals. The tests and fit check are distinct experiments.');
+ image(s,'ar_eq_short.png',54,184,312,45);
+ txt(s,'Bootstrap creates no-change reference data. AR(1) preserves one-month error persistence; AR(2)–AR(3) gave no consistent extra fit, so we use AR(1) here.',388,177,817,74,19,C.ink);
+ section(s,'Rejection at nominal 5%: size / weak-factor power (%)',52,260,1156);
+ const w=[356,200,200,200,200],x=[52,408,608,808,1008];
+ ['Bootstrap','JKV size','JKV power','Treasury size','Treasury power'].forEach((v,i)=>cell(s,v,x[i],303,w[i],49,true,18,i===0));
+ [['Independent months','95','100','62.5','89'],['AR(1) on fixed-fit residuals','3','17','4.5','13'],['AR(1) on local-fit residuals','11','43.5','9','28.5']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,x[i],352+j*65,w[i],65,j%2===1,i?22:19,i===0)));
+ rect(s,52,558,1156,51,C.pale);
+ txt(s,'Size = false alarms with no change. Power = detection with a planted fourth factor.',69,564,1123,40,19,C.navy,true);
 }
-// 5 — bootstrap tradeoff and the conditional targeted candidate
+// 5 — explain the conditional targeted method with a timeline and shape plot
 {
- const s=slide('5 · Test results','AR bootstrap improves size, but weak power falls','Size: false rejection without change. Power: detection of a weak fourth factor at T/2.',5,'The targeted candidate helps under stable AR errors; noise-volatility shifts remain a serious limit.',
- 'Bootstrap: wk10/results/bootstrap_study_summary.csv, AR0.3, T240, R200, B199, nominal5%, half-strength fourth factor at T/2. Global AR1 is estimated from fixed-fit residuals; local AR1 from local-fit residuals. Targeted candidate: wk12/ns_shape_refined.py and results/ns_shape_refined_summary_start1000.csv, R500, B199, nominal5%, first 120 months assumed stable. Targeted results are a different test and cannot be read as a direct repair of the Su–Wang statistic. Volatility-only null scale×1.5: wk12/results/ns_shape_refined_volshift_summary.csv, R100, false rejection 93–99%.');
- section(s,'Generic bootstrap under AR(0.3): size / power (%)',52,179,1156);
- const w=[342,208,208,199,199],x=[52,394,602,810,1009];
- ['Bootstrap','JKV size','JKV power','Treasury size','Treasury power'].forEach((v,i)=>cell(s,v,x[i],221,w[i],41,true,16,i===0));
- [['IID-month','95','100','62.5','89'],['AR(1), global','3','17','4.5','13'],['AR(1), local','11','43.5','9','28.5']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,x[i],262+j*43,w[i],43,j%2===1,i?19:18,i===0)));
- txt(s,'Global AR = fixed-fit residuals; local AR = locally fitted residuals. Neither AR bootstrap keeps both size and weak power.',54,395,1148,45,18,C.ink);
- section(s,'Targeted test: stable first 120 months, then fourth shape; size / power (%)',52,442,1156);
- const wx=[52,340,556,772,988],ww=[288,216,216,216,220];
- ['Panel','AR .3 size','AR .3 power','AR .6 size','AR .6 power'].forEach((v,i)=>cell(s,v,wx[i],483,ww[i],38,true,16,i===0));
- [['JKV 17','4.0','90.4','4.8','73.4'],['Treasury 8','5.4','72.6','5.6','58.4']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,wx[i],521+j*35,ww[i],35,j%2===1,i?18:17,i===0)));
- txt(s,'Limit: changing noise volatility alone (×1.5) causes 93–99% false rejection.',54,595,1147,28,18,C.navy,true);
+ const s=slide('5 · Targeted candidate','A targeted fourth-shape test is promising','Prespecify months 1–120 as stable; then test for a new maturity pattern later.',5,'Best conditional size/power so far; a volatility change still causes false rejection.',
+ 'Method: wk12/ns_shape_refined.py. BASE=120 of T240 months, candidate cut dates 120,132,...,180; estimate three Nelson–Siegel loading shapes and AR errors on baseline, project residuals onto candidate fourth NSS curvature directions and compare pre/post variance, with full refitting in each bootstrap draw. The maturity plot uses JKV-calibrated rank4 loadings from wk10/bootstrap_study.py read_models, normalized only for visual shape comparison; the actual statistic removes the component spanned by the first three loadings. Results wk12/results/ns_shape_refined_summary_start1000.csv: R500, B199, nominal5%, half-strength factor; JKV rho.3 size4.0 power90.4, rho.6 size4.8 power73.4; Treasury rho.3 size5.4 power72.6, rho.6 size5.6 power58.4. Volatility-only null scale×1.5 produces 93–99% false rejection across JKV/Treasury rho .3/.6, wk12/results/ns_shape_refined_volshift_summary.csv, R100. This narrower test is not a validated real-data break test or a repair of Su–Wang.');
+ rect(s,52,182,535,88,C.pale);
+ txt(s,'Months 1–120 · assumed stable',68,190,505,36,22,C.navy,true);
+ txt(s,'Fit three factors and persistent errors.',68,227,505,31,19,C.ink);
+ rect(s,587,182,621,88,C.mist);
+ txt(s,'Months 121–240 · look for change',605,190,590,36,22,C.navy,true);
+ txt(s,'Candidate dates are 120, 132, …, 180.',605,227,590,31,19,C.ink);
+ section(s,'Extra curvature across maturities',52,287,548);
+ image(s,'targeted_fourth_shape.png',52,324,548,212);
+ txt(s,'Illustrative JKV loadings. The time kernel weights months; this fourth shape weights maturities.',54,536,543,46,18,C.ink);
+ section(s,'Stable-AR simulation: size / power (%)',638,287,570);
+ const wx=[638,818,1013],ww=[180,195,195];
+ ['Panel','AR(0.3)','AR(0.6)'].forEach((v,i)=>cell(s,v,wx[i],330,ww[i],48,true,18,i===0));
+ [['JKV 17','4.0 / 90.4','4.8 / 73.4'],['Treasury 8','5.4 / 72.6','5.6 / 58.4']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,wx[i],378+j*64,ww[i],64,j%2===1,20,i===0)));
+ txt(s,'Each cell: false alarms / weak-factor detection.',640,514,566,49,18,C.ink);
+ txt(s,'Limit: noise volatility ×1.5 alone → 93–99% false rejection.',640,564,566,43,18,C.navy,true);
 }
 
 await fs.mkdir(build,{recursive:true});
