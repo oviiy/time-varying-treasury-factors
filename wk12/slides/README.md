@@ -1,6 +1,6 @@
 # Week 12 research update (English)
 
-The [five-slide advisor summary](Treasury_AR_Five_Minute_Update.pptx) accompanies the short bandwidth and AR-bootstrap message. It defines the separate JKV zero-coupon and Treasury H.15 CMT panels, gives the actual bandwidth and month-window changes, shows AR(0)–AR(3) holdout results for both three- and four-factor fits, and separates the generic-bootstrap tradeoff from the conditional targeted-test result. Its editable source is [build_treasury_ar_five_minute.mjs](build_treasury_ar_five_minute.mjs).
+The [five-slide advisor summary](Treasury_AR_Five_Minute_Update.pptx) accompanies the short bandwidth and AR-bootstrap message. It defines the separate JKV zero-coupon and Treasury H.15 CMT panels, shows all seven fixed-rank real-data bandwidth diagnostics (×0.25–3), all three tested bandwidths in the size simulation (×0.5, 1, 2), Su–Wang's original rule and a kernel schematic, AR(0)–AR(3) holdout results for three- and four-factor fits, and the bootstrap tradeoff and conditional targeted-test result. The deck source is [build_treasury_ar_five_minute.mjs](build_treasury_ar_five_minute.mjs); [build_bandwidth_summary_figures.py](build_bandwidth_summary_figures.py) regenerates the chart and formula assets from saved results.
 
 [Week12_Research_Update_EN_Final.pptx](Week12_Research_Update_EN_Final.pptx) is an 18-slide, self-contained advisor deck. It follows the original cream, navy, teal, and Georgia style and includes typeset equations, yield-curve and empirical-test figures, and editable result charts.
 

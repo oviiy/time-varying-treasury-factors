@@ -9,7 +9,7 @@ const build=path.join(root,'wk12','.slide-build');
 const output=path.join(root,'wk12','slides','Treasury_AR_Five_Minute_Update.pptx');
 const assets=path.join(root,'wk12','slides','assets');
 const pics={};
-for(const n of ['bandwidth_eq.png','dgp_error_eq.png','ar_eq.png','yield_curves.png']) pics[n]=new Uint8Array(await fs.readFile(path.join(assets,n)));
+for(const n of ['dgp_error_eq.png','ar_eq.png','yield_curves.png','bandwidth_grid_short.png','bandwidth_kernel_short.png','bandwidth_original_eq.png']) pics[n]=new Uint8Array(await fs.readFile(path.join(assets,n)));
 const C={paper:'#F6F3EC',navy:'#172554',teal:'#0F766E',ink:'#152033',muted:'#5E6878',white:'#FFFFFF',mist:'#E7ECF3',pale:'#D8EAE7',red:'#AA4D43'};
 const P=Presentation.create({slideSize:{width:1280,height:720}});
 function rect(s,x,y,w,h,fill,stroke='none'){return s.shapes.add({geometry:'rect',position:{left:x,top:y,width:w,height:h},fill,line:{style:'solid',fill:stroke,width:stroke==='none'?0:1}})}
@@ -30,14 +30,6 @@ function slide(kicker,title,sub,num,take,notes){
 }
 function section(s,v,x,y,w){txt(s,v.toUpperCase(),x,y,w,28,18,C.teal,true);rect(s,x,y+29,w,2,C.teal)}
 function cell(s,v,x,y,w,h,shade=false,fs=19,bold=false){rect(s,x,y,w,h,shade?C.mist:C.white,C.paper);txt(s,v,x+11,y+5,w-22,h-10,fs,bold?C.navy:C.ink,bold)}
-function hbar(s,label,y,v1,v2,x=290,w=823){
- txt(s,label,59,y-2,217,42,19,C.navy,true);
- const max=100,bh=16;
- rect(s,x,y,w*v1/max,bh,C.navy);rect(s,x,y+22,w*v2/max,bh,C.teal);
- txt(s,`${v1}%`,x+w*v1/max+9,y-4,80,23,18,C.navy,true);
- txt(s,`${v2}%`,x+w*v2/max+9,y+18,80,23,18,C.teal,true);
-}
-
 // 1 — data, model, and the meaning of residual autoregression
 {
  const s=slide('1 · Research setting','Two yield panels; one stability question','Can a fixed three- or four-factor model describe the curve over time?',1,'A persistent residual can look like changing loadings; test calibration must come first.',
@@ -53,32 +45,28 @@ function hbar(s,label,y,v1,v2,x=290,w=823){
  txt(s,'AR = autoregressive: this month’s residual partly follows earlier months. AR(3) uses the previous three months.',732,512,459,68,18,C.ink);
  txt(s,'Three factors summarize level, slope, and curvature. Fixed loadings mean each maturity responds to them in the same way over time.',54,534,622,66,18,C.ink);
 }
-// 2 — advisor's bandwidth question and what the real data say
+// 2 — full fitted-residual grid and the paper's kernel rule
 {
- const s=slide('2 · Advisor question','What changed when we halved the bandwidth?','Su–Wang local PCA, with the number of factors held fixed at three or four.',2,'Smaller h lowers residual AR, but this alone does not validate the test.',
- 'Advisor message 18 Nov 2026. Exact real-data rows: wk11/results/bandwidth_real_grid.csv. JKV full 17 maturities 1970–2009; Treasury CMT full 8 maturities 1981–2026. Residual lag-one correlation is the maturity median after local fit. A 6-month blocked CV assesses withheld reconstruction, not a test p-value.');
- image(s,'bandwidth_eq.png',58,186,245,41);
- txt(s,'Paper rule → half: JKV h 0.149 → 0.074 (±71 → ±36 months); Treasury h 0.157 → 0.078 (±85 → ±42 months).',335,176,848,72,19,C.ink);
- section(s,'Median residual lag-1 correlation',52,262,1156);
- cell(s,'Panel / fixed rank',52,305,442,45,true,18,true);cell(s,'c = 1',494,305,354,45,true,18);cell(s,'c = 0.5',848,305,360,45,true,18);
- const rows=[['JKV 17 · three factors','0.452','0.355'],['JKV 17 · four factors','0.331','0.259'],['Treasury 8 · three factors','0.619','0.517'],['Treasury 8 · four factors','0.474','0.315']];
- rows.forEach((r,i)=>{const y=350+i*48,shade=i%2===1;cell(s,r[0],52,y,442,48,shade,19,true);cell(s,r[1],494,y,354,48,shade,20);cell(s,r[2],848,y,360,48,shade,20)});
- txt(s,'h controls the months used around each date. The figures above describe fitted residuals in the actual yield panels, not size.',54,551,1140,59,19,C.ink);
+ const s=slide('2 · Advisor question','How much bandwidth did we explore?','Fixed factor counts: three or four. The real-data fit grid covers seven values of c = h / h original.',2,'Narrower h lowers fitted residual AR; blocked CV does not always select it.',
+ 'Advisor message 18 Nov 2026. Source wk11/results/bandwidth_real_grid.csv: c=.25,.5,.75,1,1.5,2,3 across 12 panels and both ranks. Plot displays JKV full17 1970–2009 and H.15 CMT full8 1981–2026. JKV h_original=.148657 (T480,N17), half-window ±71.36 months; CMT h_original=.156563 (T540,N8), ±84.54 months. Su–Wang (2017) Section 5 uses Epanechnikov and Silverman h=(2.35/sqrt12)T^-1/5 N^-1/10 in simulations; Assumption A.3 requires h→0 as N,T grow, plus further rate conditions. Boundary weights are adjusted in implementation; the kernel plot shows the interior. Six-month blocked CV source wk11/results/bandwidth_cv_selection.csv: JKV d3/d4 picks c=.5/3; CMT d3/d4 picks c=1/1.5. CV is a reconstruction diagnostic, not a test p-value.');
+ image(s,'bandwidth_original_eq.png',54,184,470,53);
+ txt(s,'Su–Wang: compact kernel, h → 0 as N and T grow; simulations use Epanechnikov + Silverman’s rule. Here h = c × h original.',534,178,667,74,17,C.ink);
+ section(s,'Fitted residual AR across c = 0.25, 0.5, 0.75, 1, 1.5, 2, 3',52,251,1156);
+ image(s,'bandwidth_grid_short.png',52,288,817,265);
+ image(s,'bandwidth_kernel_short.png',876,300,332,243);
+ txt(s,'At c=1: JKV h=0.149 (±71 months), CMT h=0.157 (±85). Six-month blocked cross-validation selects c=0.5/3 (JKV d=3/4) and 1/1.5 (CMT d=3/4).',54,554,1149,58,17,C.ink);
 }
-// 3 — known-truth size under serial errors
+// 3 — complete tested size grid under serial errors
 {
- const s=slide('3 · Size check','Better fit did not fix false rejection','Known truth: fixed loadings, correct three- or four-factor rank, no structural change.',3,'At AR(0.3), halving h reduced fitted AR but raised the iid-bootstrap false-rejection rate.',
- 'wk11/results/bandwidth_test_summary.csv; N=17 JKV or N=8 Treasury; T=240; 200 panels/cell, up to B=199 draws, nominal 5%. Null3 and null4 match the rank used by the test. Only error persistence is imposed by the AR(0.3) DGP; its marginal variance is held fixed. Current test is an equation-based Su–Wang-style Python implementation, not exact author-MATLAB replication; see wk12/SIZE_SIMULATION_AUDIT.md.');
+ const s=slide('3 · Size check','Changing h alone did not calibrate size','Known truth: fixed loadings, correct three- or four-factor rank, no structural change.',3,'Across c=0.5, 1, and 2, AR-null false rejection stays far above the nominal 5%.',
+ 'wk11/results/bandwidth_test_summary.csv; JKV N17, Treasury N8; T240, R200 panels per cell, up to B199 draws, nominal5%. Tested c=.5,1,2 on the same simulated panels across fixed bandwidths. Null3/null4 match the rank used in the test. AR0.3 DGP changes error persistence while holding its marginal variance fixed. JKV iid rank3 size 3.5/3.5/2.5 for c=.5/1/2. AR-null size: JKV rank3 98.5/92/62.5, rank4 97.5/91/73; Treasury rank3 89.5/60/28.5, rank4 55.5/49/29.5. Power under 3-to-4 arrival was also evaluated across c; it is apparent detection because size is highly inflated. Current test is an equation-based Su–Wang-style Python implementation, not exact author MATLAB replication; see wk12/SIZE_SIMULATION_AUDIT.md.');
  image(s,'dgp_error_eq.png',54,184,426,47);
  txt(s,'ρ = 0.3; scaling keeps the error’s marginal variance unchanged.',508,183,684,50,20,C.ink);
- section(s,'False rejection at nominal 5%; n = 200 panels per cell',52,265,1156);
- rect(s,775,310,20,14,C.navy);txt(s,'paper h (c = 1)',803,302,177,29,17,C.muted);
- rect(s,997,310,20,14,C.teal);txt(s,'half h (c = 0.5)',1025,302,180,29,17,C.muted);
- hbar(s,'JKV · rank 3',341,92,98.5,303,755);
- hbar(s,'JKV · rank 4',397,91,97.5,303,755);
- hbar(s,'Treasury · rank 3',453,60,89.5,303,755);
- hbar(s,'Treasury · rank 4',509,49,55.5,303,755);
- txt(s,'This is our Treasury-calibrated Su–Wang-style Python test; it is not a numerical replication of the authors’ MATLAB.',54,569,1145,43,17,C.muted);
+ section(s,'AR(0.3): size and apparent power (%); 200 panels per cell',52,264,1156);
+ const widths=[460,232,232,232],xs=[52,512,744,976];
+ ['Scenario','c = 0.5','c = 1 (original)','c = 2'].forEach((v,i)=>cell(s,v,xs[i],307,widths[i],40,true,17,i===0));
+ [['JKV · 3-factor null: size','98.5','92.0','62.5'],['JKV · 4-factor null: size','97.5','91.0','73.0'],['JKV · 3→4 factor: detection*','100.0','99.5','93.0'],['Treasury · 3-factor null: size','89.5','60.0','28.5'],['Treasury · 4-factor null: size','55.5','49.0','29.5'],['Treasury · 3→4 factor: detection*','98.5','88.5','65.0']].forEach((r,j)=>r.forEach((v,i)=>cell(s,v,xs[i],347+j*39,widths[i],39,j%2===1,i?19:17,i===0)));
+ txt(s,'* Detection is not reliable power while size is inflated. Under IID noise, JKV three-factor size is 2.5–3.5% across this grid.',54,586,1148,34,17,C.ink);
 }
 // 4 — AR(0) through AR(3), including JKV rank three and rank four
 {
