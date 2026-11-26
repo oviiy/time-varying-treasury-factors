@@ -1,0 +1,6 @@
+JKV17 1990-2009 r= 3 PC factors + centred J, wild bootstrap: J=2.71 p=0.053 AR p=6
+JKV17 1990-2009 r= 4 PC factors + centred J, wild bootstrap: J=1.40 p=0.311 AR p=6
+Treasury8 1990-2009 r= 3 PC factors + centred J, wild bootstrap: J=4.27 p=0.006 AR p=6
+Treasury8 1990-2009 r= 4 PC factors + centred J, wild bootstrap: J=0.60 p=0.457 AR p=6
+JKV17 1970-2009 r= 3 PC factors + centred J, wild bootstrap: J=9.75 p=0.001 AR p=6
+JKV17 1970-2009 r= 4 PC factors + centred J, wild bootstrap: J=6.35 p=0.001 AR p=6
