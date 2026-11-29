@@ -1,5 +1,7 @@
 # 用 Breitung–Tenhofen (2011) 的 GLS 改进 Su–Wang 载荷稳定性检验（wk13）
 
+> **2026-11-29 更新：本文件已由 [wk14/BT_GLS_SUWANG_FINAL_ZH.md](../wk14/BT_GLS_SUWANG_FINAL_ZH.md) 取代。** wk14 发现 bootstrap 没有复制数据的去均值/标准化（导致本文件的检验偏保守、power 偏低），因子步与 BT 原文不一致，实证用的是未中心化数据。§0、§4 解读 3、§5 的结论以 wk14 为准。
+
 *2026-11-26。导师建议：用 Breitung & Tenhofen (2011, JASA) 改进 Su–Wang 检验。本文件说明这篇文章能带来什么、和我们已有的 sieve-AR GLS-J 是什么关系、我们新做的 BT-GLS J 检验，以及模拟和实证结果。代码在 `wk13/code/`，结果在 `wk13/results/`；`Claude/` 和更早各周的文件都没有改。*
 
 ## 0. 一句话结论

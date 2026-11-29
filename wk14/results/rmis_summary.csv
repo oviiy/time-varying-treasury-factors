@@ -1,0 +1,11 @@
+dataset,scenario,fit_rank,pmax,method,reps,reject_pct,sec,mc_se_pts
+JKV17,alt_load_ar06,4,6,bt_wp+std,100,34.00,4.23,4.74
+JKV17,null_ar06,4,6,bt_wp+std,100,4.00,1.59,1.96
+JKV17,null_iid,4,6,bt_wp+std,100,5.00,1.66,2.18
+JKV17,null_r4_ar06,3,6,bt_wp+std,100,12.00,2.09,3.25
+JKV17,null_r4_iid,3,6,bt_wp+std,100,25.00,3.09,4.33
+Treasury8,alt_load_ar06,4,6,bt_wp+std,100,34.00,1.77,4.74
+Treasury8,null_ar06,4,6,bt_wp+std,100,4.00,0.74,1.96
+Treasury8,null_iid,4,6,bt_wp+std,100,3.00,0.72,1.71
+Treasury8,null_r4_ar06,3,6,bt_wp+std,100,12.00,1.07,3.25
+Treasury8,null_r4_iid,3,6,bt_wp+std,100,13.00,1.04,3.36

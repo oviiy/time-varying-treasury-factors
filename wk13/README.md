@@ -1,5 +1,7 @@
 # wk13：Breitung–Tenhofen (2011) GLS 改进 Su–Wang 检验
 
+> 已由 [wk14](../wk14/README.md) 定稿版本取代。
+
 - [BT_GLS_SUWANG_ZH.md](BT_GLS_SUWANG_ZH.md)：主文档。BT (2011) 的内容、和已有 sieve-AR GLS-J 的关系、新检验 BT-GLS J、size/power 和实证结果、下一步
 - `code/bt_gls_suwang.py`：BT 两步 GLS 因子、GLS 形式的中心化/标准化 Su–Wang J、bootstrap 和 N(0,1) 检验。`python wk13/code/bt_gls_suwang.py` 自检（和原 M_GLS 一致）
 - `code/run_wk13.py`：Monte Carlo（与 `Claude/code/run_pilot.py` 同 DGP、同 seed），默认 3 个进程

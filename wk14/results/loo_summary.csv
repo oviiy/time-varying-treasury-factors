@@ -1,0 +1,7 @@
+dataset,scenario,fit_rank,pmax,method,reps,reject_pct,sec,mc_se_pts
+Treasury8,alt_load_ar06,3,6,bt_wp+loo+std,100,43.00,2.36,4.95
+Treasury8,alt_load_ar06_s075,3,6,bt_wp+loo+std,100,69.00,3.11,4.62
+Treasury8,alt_load_vol_s1,3,6,bt_wp+loo+std,100,78.00,3.36,4.14
+Treasury8,null_ar06,3,6,bt_wp+loo+std,100,1.00,0.56,0.99
+Treasury8,null_volslope_ar03,3,6,bt_wp+loo+std,100,0.00,0.26,0.00
+Treasury8,null_volslope_ar06,3,6,bt_wp+loo+std,100,0.00,0.26,0.00
