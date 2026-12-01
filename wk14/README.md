@@ -2,7 +2,7 @@
 
 - [BT_GLS_SUWANG_FINAL_ZH.md](BT_GLS_SUWANG_FINAL_ZH.md)：**主文档，自成一体**。结论（§0）、BT 公式核对（§2）、最终检验（§3）、wk13 两个弱点的诊断（§4）、理论草稿（§5）、模拟总表 A–D（§6）、实证表 E–G（§7）、自审（§8）、复现（§9）
 - [treasury_curve_research_wk14.ipynb](treasury_curve_research_wk14.ipynb)：**本周结果 notebook**（已运行），从 `results/` 重现表 A–G 和图 12–14，最后现场重算一次 Tsy8 1990–2009 的统计量
-- `slides/`：[Weekly_Report_2026-12-01.pptx](slides/Weekly_Report_2026-12-01.pptx)（给导师的周报，8 页）和 [Research_Update_Full_Storyline.pptx](slides/Research_Update_Full_Storyline.pptx)（总 deck，30 页，4 个部分）；两者由公共仓库 `slides/build_slides.py` 生成
+- `slides/`：[Weekly_Report_2026-12-01.pptx](slides/Weekly_Report_2026-12-01.pptx)（给导师的周报，5 页）和 [Research_Update_Full_Storyline.pptx](slides/Research_Update_Full_Storyline.pptx)（总 deck，30 页，4 个部分）；两者由公共仓库 `slides/build_slides.py` 生成
 - `figures/`：图 12–14（size、power、实证 p 值），由公共仓库 `code/run.py` 从同一组数字画出
 - `code/bt14.py`：最终检验 `test(x, r, B, seed, factors="bt_wp", prep="std")` 和所有试过的变体
 - `code/run_wk14.py`：Monte Carlo（与 wk13 同 DGP、同 seed）；`code/empirical14.py`、`code/empirical_data14.py`：实证网格（JKV17、Tsy8，新增 CMT8 1982–2026、GSW17 1981–2026）
