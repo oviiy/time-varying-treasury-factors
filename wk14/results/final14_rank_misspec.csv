@@ -1,0 +1,11 @@
+scenario,dataset,fit_rank,method,mean,size
+alt_load_ar06,JKV17,4,bt_wp+std,0.34,100
+alt_load_ar06,Treasury8,4,bt_wp+std,0.34,100
+null_ar06,JKV17,4,bt_wp+std,0.04,100
+null_ar06,Treasury8,4,bt_wp+std,0.04,100
+null_iid,JKV17,4,bt_wp+std,0.05,100
+null_iid,Treasury8,4,bt_wp+std,0.03,100
+null_r4_ar06,JKV17,3,bt_wp+std,0.12,100
+null_r4_ar06,Treasury8,3,bt_wp+std,0.12,100
+null_r4_iid,JKV17,3,bt_wp+std,0.25,100
+null_r4_iid,Treasury8,3,bt_wp+std,0.13,100
