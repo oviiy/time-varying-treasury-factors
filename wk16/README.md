@@ -7,6 +7,7 @@
 | `paper/tables/`, `paper/figures/` | 论文中所有表格和图（notebook 自动生成）。 |
 | `slides/wk16_SuWang_GLS_deck.pptx` | 13 页正文 + 4 页附录。每页的备注栏里有中文讲解。 |
 | `slides/wk16_SuWang_GLS_deck.pdf` | 幻灯片的 PDF 版本。 |
+| `slides/wk16_pitch_5slides.pptx` / `.pdf` | 5 页 pitch：问题、参考文献、方法和理论、模拟、相对 Su–Wang 和 PSY 的改进，每页有中文备注。 |
 | `REVIEW_ZH.md` | 审稿式自查记录：已修正的问题、新增内容、留给作者的待检查项。 |
 | `notebook/wk16_results.ipynb` | 先自动核对模拟结果（重复次数、缺失、跨来源一致性），再读取 `data/results/` 中的模拟结果，生成全部表格、图和 `slides/slide_data.json`。 |
 | `data/raw/` | 美债收益率面板：JKV17, Tsy8, CMT8, GSW17。 |
