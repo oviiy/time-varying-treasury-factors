@@ -11,7 +11,7 @@ L.section(deck, "Report");
     ["Breitung–Tenhofen helps, and we assessed it step by step.", "Its two steps remove two separate sources of false alarms."],
     ["New: centring fixed (leverage correction); test now near 5% in Su–Wang's own designs.", "Size 2.4–7.4% asymptotic, 3–6.5% bootstrap, where Su–Wang rejects up to 100%."],
     ["Real data: robust rejection 1970–2009 and 1982–2007; no robust evidence within 1990–2009.", "Bootstrap now B = 999 on four Treasury data sets."],
-    ["New: experiments in Su–Wang's own designs, and the theory behind the fix.", "Slides 6–7."],
+    ["How this compares with Peng–Su–Yan (2025), the closest competitor.", "Slides 6–7: they robustify, we model."],
   ];
   items.forEach((it, k) => {
     const y = 3.7 + k * 0.78;
@@ -90,43 +90,49 @@ L.section(deck, "Report");
     { x: 0.75, y: 5.35, w: 11.8, h: 0.6, fontSize: 12.5, color: K.GRAY });
   L.takeaway(s, "Loadings shift across regimes; within 1990–2009 there is no robust evidence of change.");
 }
-// 6 NEW paper: experiments
-L.section(deck, "Experiments");
+// 6 Peng–Su–Yan brief
+L.section(deck, "Literature");
 {
-  const s = L.content(deck, "EXPERIMENTS", "What we ran this week, and what each experiment shows",
-    "Four Monte Carlo experiments, ~43,000 replications; A–C use Su–Wang's own DGPs with only the errors changed",
-    "results/summary15_*.csv; code wk15/code/sim15.py, sim_yield15.py.");
-  const B = (t) => ({ t, o: { bold: true, color: K.TEAL } });
-  L.table(s, [["Experiment", "Design", "What it shows", "Headline result"],
-    ["A  Size, asymptotic", "Su–Wang DGPs 1–3; 9 error types (i.i.d., AR .3/.6/.9, het. AR, cross-corr., AR(2), GARCH, ARMA); N, T ∈ {100, 200}; 500 reps", "Su–Wang breaks; ours holds 5% with N(0,1)", B("GLS 2.4–7.4%; Su–Wang 99.8–100%")],
-    ["B  Size, bootstrap", "Same designs, N = T = 100, B = 199, 200 reps; Su–Wang's own bootstrap for comparison", "Resampling cannot rescue Su–Wang; our bootstrap fixes AR(0.9), ARMA", B("GLS 3–6.5%; Su–Wang's bootstrap 88–100%")],
-    ["C  Power", "Su–Wang DGPs 4–6: single break, multiple breaks, smooth change; i.i.d. vs AR(0.6); size-adjusted; 300 reps", "GLS gains power when errors are persistent", B("AR(0.6), break b = 0.2: GLS 90% vs Su–Wang 9%")],
-    ["D  Yield-calibrated", "Slide 4: Nelson–Siegel factors, N = 17 / 8, T = 240", "Works on yield-like small-N panels", B("Bootstrap 1.5–6.5% for AR errors")]],
-    { y: 1.8, colW: [2.0, 4.7, 2.6, 2.5], fs: 11.5, rowH: 0.68, left: [1, 2, 3], hl: [3] });
-  L.txt(s, [{ text: "Limits: ", options: { bold: true, color: K.RED } }, { text: "ARMA and measurement-error designs over-reject (8.5–17%), since we model finite AR. Under i.i.d. errors Su–Wang has more power against smooth change." }],
-    { x: 0.75, y: 5.65, w: 11.8, h: 0.45, fontSize: 12 });
-  L.takeaway(s, "In Su–Wang's own designs: their test rejects up to 100% under AR errors; ours stays near 5%.");
+  const s = L.content(deck, "CLOSEST COMPETITOR", "Peng–Su–Yan (2025, JoE): a test robust to serial correlation",
+    "Same question as ours: are factor loadings constant, against breaks or smooth change, when errors are serially correlated?",
+    "Peng, Su & Yan (2025), Journal of Econometrics 251, 106042 (arXiv 2406.00941): Section 3.3, Theorem 3, Proposition 2, Table 1.");
+  L.card(s, 0.75, 1.8, 3.8, 3.3, "Problem they solve", [
+    "Su–Wang (2017, 2020) and Fu–Hong–Wang (2023) assume no serial dependence in the errors",
+    "In PSY's own simulation with AR(0.2) errors, Su–Wang rejects a true null 82–93%",
+  ], { bs: 13, rule: K.RED });
+  L.card(s, 4.75, 1.8, 3.8, 3.3, "Their method", [
+    "Estimate factors and loadings once by global PCA",
+    "Statistic: kernel-weighted cross-products of PCA residuals, aggregated over series",
+    "Variance by HAC: robust to serial dependence of unknown form",
+    "Critical values: N(0,1) or simulated from an i.i.d. Gaussian design",
+  ], { bs: 13 });
+  L.card(s, 8.75, 1.8, 3.8, 3.3, "What they deliver", [
+    "Size ≈ 6% with AR(0.2) errors",
+    "Local power (NT)^(−½) h^(−¼) if E fₜ ≠ 0",
+    "Slower N^(−½) h^(¼) if E fₜ = 0 (e.g. demeaned data)",
+    "Alternatives: breaks and smooth changes in loadings",
+  ], { bs: 13 });
+  s.addShape("rect", { x: 0.75, y: 5.25, w: 11.8, h: 0.8, fill: { color: K.LIGHT }, line: { color: K.LIGHT }, objectName: "strip" });
+  L.txt(s, [{ text: "In one line: ", options: { bold: true, color: K.NAVY } }, { text: "PSY robustify. They leave the serial correlation unmodelled and correct the variance (HAC), like Newey–West for a regression." }],
+    { x: 0.9, y: 5.3, w: 11.55, h: 0.7, fontSize: 14, valign: "middle" });
+  L.takeaway(s, "PSY already fix Su–Wang's size problem, so our angle has to be different from just 'fixing size'.");
 }
-// 7 NEW paper: structure, theory, status
+// 7 our angle
 {
-  const s = L.content(deck, "THEORY AND NEXT STEPS", "Why Su–Wang fails, why GLS works, and what is left",
-    "Su–Wang's model and assumptions kept; only the errors become heterogeneous AR(pᵢ)",
-    "Code: wk15/code/; results: wk15/results/.");
-  L.card(s, 0.75, 1.8, 3.7, 4.25, "What we set out to check", ["Keep Su–Wang's model; only the errors become AR(pᵢ)", "Why does Su–Wang over-reject? (Prop. 1)", "Does GLS restore N(0,1)? (Thm 1)", "Does GLS cost or gain power? (Thms 2–3)", "Is the bootstrap valid for small N? (Thm 4)"], { bs: 13 });
-  const th = [["Prop. 1 · Su–Wang fails", "With AR errors and AR factors, a bias term ϑ ≠ 0 makes Ĵ_SW → ∞ under H₀", K.RED],
-    ["Thm 1 · Null", "GLS Ĵ → N(0,1): after whitening, errors are ≈ m.d.s.", K.TEAL],
-    ["Thm 2 · Local power", "Su–Wang's rate; noncentrality × ≈ 2.1 for AR(0.6) errors (GLS gain)", K.TEAL],
-    ["Thm 3 · Consistency", "Diverges under fixed alternatives", K.TEAL],
-    ["Thm 4 · Bootstrap", "Wild sieve bootstrap is valid", K.TEAL]];
-  th.forEach((t, k) => {
-    const yy = 1.8 + k * 0.66;
-    s.addShape("rect", { x: 4.65, y: yy, w: 7.9, h: 0.58, fill: { color: K.WHITE }, line: { color: K.LINE, width: 0.75 }, objectName: "th" + k });
-    s.addShape("rect", { x: 4.65, y: yy, w: 0.06, h: 0.58, fill: { color: t[2] }, line: { color: t[2] }, objectName: "tb" + k });
-    L.txt(s, [{ text: t[0] + "   ", options: { bold: true, color: t[2] } }, { text: t[1] }], { x: 4.85, y: yy, w: 7.6, h: 0.58, fontSize: 13, valign: "middle" });
-  });
-  s.addShape("rect", { x: 4.65, y: 5.15, w: 7.9, h: 0.9, fill: { color: K.LIGHT }, line: { color: K.LIGHT }, objectName: "status" });
-  L.txt(s, [{ text: "Next steps: ", options: { bold: true, color: K.NAVY } }, { text: "three proof steps still lean on Su–Wang's supplement; compare with Peng–Su–Yan (2025), more bootstrap reps, sieve AR filter for ARMA errors." }],
-    { x: 4.8, y: 5.18, w: 7.65, h: 0.84, fontSize: 12.5, valign: "middle" });
-  L.takeaway(s, "One GLS step removes the bias that breaks Su–Wang and raises power; next: benchmarks and tighter proofs.");
+  const s = L.content(deck, "OUR ANGLE", "A simple, targeted fix of Su–Wang: model the AR errors with BT GLS",
+    "Keep Su–Wang's model, statistic and kernel; change one thing: whiten the errors first",
+    "Theorem 2 (GLS gain); nesting at ρᵢ = 0; Thm 4 (bootstrap); slides 4–5 (yield designs and data). PSY: Theorem 3 and Proposition 2.");
+  const Y = (t) => ({ t, o: { color: K.TEAL, bold: true } }), R = (t) => ({ t, o: { color: K.RED, bold: true } }), A = (t) => ({ t, o: { color: K.AMBER, bold: true } });
+  L.table(s, [["", "Peng–Su–Yan (2025)", "Ours: Su–Wang + BT GLS"],
+    ["Serial correlation", "Robustify: HAC variance, any form", "Model it: AR(pᵢ) per series, GLS whitening"],
+    ["Relation to Su–Wang", "New statistic", Y("Same statistic; equals Su–Wang when ρᵢ = 0")],
+    ["Power under AR errors", "No gain from the persistence", Y("Noncentrality × ≈ 2.1 at AR(0.6)")],
+    ["Changes that cancel across series", A("Residuals aggregated over series first"), Y("Squared series by series: still detected")],
+    ["Small N (yields: N = 8–17)", "N(0,1) or i.i.d. Gaussian simulation", Y("Wild sieve bootstrap redoes every step")],
+    ["More general where", Y("Any dependence; faster N-rate if E fₜ ≠ 0"), R("Finite AR only: ARMA / measurement error over-reject")]],
+    { y: 1.8, colW: [3.0, 4.2, 4.6], fs: 12.5, rowH: 0.48, left: [1, 2], hl: [2] });
+  L.txt(s, [{ text: "Next: ", options: { bold: true, color: K.NAVY } }, { text: "run PSY in our designs (AR 0.6, yield panels) to measure the power trade-off directly." }],
+    { x: 0.75, y: 5.6, w: 11.8, h: 0.45, fontSize: 13 });
+  L.takeaway(s, "Our angle: model instead of robustify. A one-step change to Su–Wang that keeps their test and gains power.");
 }
 L.finish(deck, "Weekly_Report_2026-12-04_wk15.pptx");
