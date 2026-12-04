@@ -6,12 +6,12 @@ L.section(deck, "Report");
 // 1 title
 {
   const s = L.titleSlide(deck, "Report", "WEEKLY REPORT · WEEK 15 · 4 DECEMBER 2026", "A Breitung–Tenhofen version of the Su–Wang test",
-    "Following your suggestion: GLS for factor models with persistent errors. Now written up as a paper draft.");
+    "Following your suggestion: GLS for factor models with persistent errors");
   const items = [
     ["Breitung–Tenhofen helps, and we assessed it step by step.", "Its two steps remove two separate sources of false alarms."],
     ["New: centring fixed (leverage correction); test now near 5% in Su–Wang's own designs.", "Size 2.4–7.4% asymptotic, 3–6.5% bootstrap, where Su–Wang rejects up to 100%."],
     ["Real data: robust rejection 1970–2009 and 1982–2007; no robust evidence within 1990–2009.", "Bootstrap now B = 999 on four Treasury data sets."],
-    ["Paper draft (29 pp.): model, proofs, Monte Carlo, application.", "Slides 6–7."],
+    ["New: experiments in Su–Wang's own designs, and the theory behind the fix.", "Slides 6–7."],
   ];
   items.forEach((it, k) => {
     const y = 3.7 + k * 0.78;
@@ -24,7 +24,7 @@ L.section(deck, "Report");
 {
   const s = L.content(deck, "THE NEW TEST", "BT-GLS J: remove the persistence, then compare as Su–Wang do",
     "Built on Breitung and Tenhofen (2011): GLS estimation of factor models with autocorrelated errors",
-    "wk15/paper Section 2; code wk15/code/bt15.py. AR order by pooled AIC (p ≤ 6); h = 2 × Su–Wang rule.");
+    "Code wk15/code/bt15.py. AR order by pooled AIC (p ≤ 6); h = 2 × Su–Wang rule.");
   const cols = [["1  Whiten the errors", "Fit an AR model to each maturity's errors; estimate loadings and factors by GLS (Breitung–Tenhofen)."],
     ["2  Compare", "Local vs fixed loadings on the whitened data, as in Su–Wang's Ĵ."],
     ["3  Centre and calibrate", "New: leverage-corrected centring. Then N(0,1), or a bootstrap that puts the persistence back and repeats every step."]];
@@ -58,7 +58,7 @@ L.section(deck, "Report");
 {
   const s = L.content(deck, "SIZE AND POWER · YIELD-CALIBRATED", "Size near 5% in most designs, and 10–30 points more power",
     "3 persistent Nelson–Siegel factors, T = 240; 200 simulated panels per cell; bootstrap B = 199; 5% level, %",
-    "wk15 paper Table 5; results/summary15_yield.csv. Before = week-12 sieve-AR GLS-J with the old bootstrap. Tsy = Treasury, 8 maturities.");
+    "results/summary15_yield.csv. Before = week-12 sieve-AR GLS-J with the old bootstrap. Tsy = Treasury, 8 maturities.");
   const y = (sc, ds) => L.yld(sc, ds).Jc_boot;
   const c = (x) => L.sizeCell(x, 1.5, 8.5);
   const sz = [["null_iid", "Independent"], ["null_ar06", "AR(0.6)"], ["null_ar09", "AR(0.9)"], ["null_hetero", "AR 0.2–0.7, by maturity"],
@@ -79,7 +79,7 @@ L.section(deck, "Report");
 {
   const s = L.content(deck, "REAL DATA", "Real data: loadings shift across regimes, not robustly within 1990–2009",
     "Bootstrap p-values of the final test (B = 999, standardised yields). Teal: robust rejection, p < 0.01",
-    "wk15 paper Tables 6–7; results/empirical15.csv. CMT = H.15 constant-maturity, 8 maturities; GSW = Gürkaynak–Sack–Wright, 17 maturities.");
+    "results/empirical15.csv. CMT = H.15 constant-maturity, 8 maturities; GSW = Gürkaynak–Sack–Wright, 17 maturities.");
   const smp = [["JKV17 1970-2009", "JKV 1970–2009 (across the Volcker years)", "Robust rejection"], ["CMT8 1982-2007", "Treasury CMT 1982–2007", "Robust rejection"],
     ["GSW17 1982-2007", "GSW 1982–2007", "Robust rejection"], ["Tsy8 2010-2026", "Treasury 2010–2026 (after 2008)", "Robust for r = 3 only"],
     ["JKV17 1990-2009", "JKV 1990–2009", "Not rejected"], ["CMT8 1990-2009", "Treasury CMT 1990–2009", "Only at 5%, not robust"], ["GSW17 1990-2009", "GSW 1990–2009", "Only r = 4; depends on R"]];
@@ -91,11 +91,11 @@ L.section(deck, "Report");
   L.takeaway(s, "Loadings shift across regimes; within 1990–2009 there is no robust evidence of change.");
 }
 // 6 NEW paper: experiments
-L.section(deck, "Paper");
+L.section(deck, "Experiments");
 {
-  const s = L.content(deck, "THE PAPER · EXPERIMENTS", "What we ran for the paper, and what each experiment shows",
+  const s = L.content(deck, "EXPERIMENTS", "What we ran this week, and what each experiment shows",
     "Four Monte Carlo experiments, ~43,000 replications; A–C use Su–Wang's own DGPs with only the errors changed",
-    "wk15/paper Section 4, Tables 1–5; results/summary15_*.csv; code wk15/code/sim15.py, sim_yield15.py.");
+    "results/summary15_*.csv; code wk15/code/sim15.py, sim_yield15.py.");
   const B = (t) => ({ t, o: { bold: true, color: K.TEAL } });
   L.table(s, [["Experiment", "Design", "What it shows", "Headline result"],
     ["A  Size, asymptotic", "Su–Wang DGPs 1–3; 9 error types (i.i.d., AR .3/.6/.9, het. AR, cross-corr., AR(2), GARCH, ARMA); N, T ∈ {100, 200}; 500 reps", "Su–Wang breaks; ours holds 5% with N(0,1)", B("GLS 2.4–7.4%; Su–Wang 99.8–100%")],
@@ -109,10 +109,10 @@ L.section(deck, "Paper");
 }
 // 7 NEW paper: structure, theory, status
 {
-  const s = L.content(deck, "THE PAPER · THEORY AND STATUS", "Paper draft: why Su–Wang fails, why GLS works, and what is left",
-    "29-page draft: Su–Wang's model and assumptions kept; only the errors become heterogeneous AR(pᵢ)",
-    "wk15/paper/main.pdf; proofs in Appendix A (Lemmas A.1–A.6); open items in wk15/PAPER_NOTES_ZH.md.");
-  L.card(s, 0.75, 1.8, 3.7, 4.25, "Structure", ["1  Introduction", "2  Model and test", "3  Theory: Prop. 1, Thms 1–4", "4  Monte Carlo (A–D)", "5  Treasury application", "6  Conclusion", "App. A proofs, App. B details"], { bs: 13 });
+  const s = L.content(deck, "THEORY AND NEXT STEPS", "Why Su–Wang fails, why GLS works, and what is left",
+    "Su–Wang's model and assumptions kept; only the errors become heterogeneous AR(pᵢ)",
+    "Code: wk15/code/; results: wk15/results/.");
+  L.card(s, 0.75, 1.8, 3.7, 4.25, "What we set out to check", ["Keep Su–Wang's model; only the errors become AR(pᵢ)", "Why does Su–Wang over-reject? (Prop. 1)", "Does GLS restore N(0,1)? (Thm 1)", "Does GLS cost or gain power? (Thms 2–3)", "Is the bootstrap valid for small N? (Thm 4)"], { bs: 13 });
   const th = [["Prop. 1 · Su–Wang fails", "With AR errors and AR factors, a bias term ϑ ≠ 0 makes Ĵ_SW → ∞ under H₀", K.RED],
     ["Thm 1 · Null", "GLS Ĵ → N(0,1): after whitening, errors are ≈ m.d.s.", K.TEAL],
     ["Thm 2 · Local power", "Su–Wang's rate; noncentrality × ≈ 2.1 for AR(0.6) errors (GLS gain)", K.TEAL],
@@ -125,8 +125,8 @@ L.section(deck, "Paper");
     L.txt(s, [{ text: t[0] + "   ", options: { bold: true, color: t[2] } }, { text: t[1] }], { x: 4.85, y: yy, w: 7.6, h: 0.58, fontSize: 13, valign: "middle" });
   });
   s.addShape("rect", { x: 4.65, y: 5.15, w: 7.9, h: 0.9, fill: { color: K.LIGHT }, line: { color: K.LIGHT }, objectName: "status" });
-  L.txt(s, [{ text: "Status: ", options: { bold: true, color: K.NAVY } }, { text: "all parts written. Three proof steps still cite Su–Wang's supplement. Next: compare with Peng–Su–Yan (2025), more bootstrap reps, sieve AR filter for ARMA errors." }],
+  L.txt(s, [{ text: "Next steps: ", options: { bold: true, color: K.NAVY } }, { text: "three proof steps still lean on Su–Wang's supplement; compare with Peng–Su–Yan (2025), more bootstrap reps, sieve AR filter for ARMA errors." }],
     { x: 4.8, y: 5.18, w: 7.65, h: 0.84, fontSize: 12.5, valign: "middle" });
-  L.takeaway(s, "One GLS step removes the bias that breaks Su–Wang and raises power; all four promised parts are drafted.");
+  L.takeaway(s, "One GLS step removes the bias that breaks Su–Wang and raises power; next: benchmarks and tighter proofs.");
 }
 L.finish(deck, "Weekly_Report_2026-12-04_wk15.pptx");
