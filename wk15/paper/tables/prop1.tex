@@ -1,0 +1,21 @@
+\begin{table}[t]\centering\small
+\begin{threeparttable}
+\caption{Proposition~\ref{prop:sw}: the Su--Wang statistic with serially uncorrelated factors}\label{tab:prop1}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{$N=T=100$} & \multicolumn{3}{c}{$N=T=200$} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Design & mean SW $\hat J$ & SW & $\hat J$ & mean SW $\hat J$ & SW & $\hat J$ \\
+\midrule
+\iid, \iid\ factors & 1.27 & 37.0 & 7.0 & 0.31 & 13.7 & 5.3 \\
+AR(0.6), \iid\ factors & 3.52 & 84.0 & 3.0 & 2.15 & 62.3 & 3.0 \\
+AR(0.9), \iid\ factors & 23.98 & 100.0 & 0.0 & 16.10 & 100.0 & 1.0 \\
+\iid, AR factors & 1.16 & 35.4 & 3.8 & 0.10 & 12.4 & 2.6 \\
+AR(1), $\rho=0.6$, AR factors & 11.90 & 100.0 & 4.0 & 12.94 & 100.0 & 4.6 \\
+AR(1), $\rho=0.9$, AR factors & 40.15 & 100.0 & 1.2 & 36.35 & 100.0 & 1.8 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Notes: ``\iid\ factors'': as in Table~\ref{tab:size} but with serially uncorrelated factors ($\Gamma_F(\ell)=0$, $\ell\ge1$), so $\vartheta=0$ in Proposition~\ref{prop:sw}. Rejection rates (\%) use $N(0,1)$ critical values at 5\%. 300 replications (\iid-factor rows).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

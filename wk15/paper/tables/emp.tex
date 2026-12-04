@@ -1,0 +1,31 @@
+\begin{table}[t]\centering\small
+\begin{threeparttable}
+\caption{U.S.\ Treasury yields: tests of constant factor loadings}\label{tab:emp}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrr rrrr rrrr}
+\toprule
+ & & & \multicolumn{4}{c}{$R=3$} & \multicolumn{4}{c}{$R=4$} \\ \cmidrule(lr){4-7}\cmidrule(lr){8-11}
+Panel, sample & $T$ & $\bar\rho_1$ & SW $\hat J$ & $\hat J$ & $p_{N(0,1)}$ & $p_{\rm boot}$ & SW $\hat J$ & $\hat J$ & $p_{N(0,1)}$ & $p_{\rm boot}$ \\
+\midrule
+JKV17 1970--1989 & 240 & 0.51 & 80.2 & 2.12 & 0.017 & 0.012 & 38.1 & 2.30 & 0.011 & 0.011 \\
+JKV17 1980--1999 & 240 & 0.45 & 35.1 & 3.78 & 0.000 & $<$0.001 & 39.7 & 1.77 & 0.038 & 0.082 \\
+JKV17 1985--2007 & 276 & 0.68 & 75.1 & 2.83 & 0.002 & 0.012 & 45.7 & 1.87 & 0.031 & 0.057 \\
+JKV17 1990--2009 & 240 & 0.64 & 41.2 & 0.88 & 0.190 & 0.198 & 32.3 & 0.29 & 0.387 & 0.394 \\
+JKV17 1970--2009 & 480 & 0.63 & 91.0 & 5.73 & 0.000 & $<$0.001 & 65.1 & 6.33 & 0.000 & $<$0.001 \\
+CMT8 1982--1999 & 216 & 0.54 & 13.2 & -0.23 & 0.592 & 0.500 & 61.7 & 4.06 & 0.000 & 0.016 \\
+CMT8 1982--2007 & 312 & 0.65 & 46.0 & 4.77 & 0.000 & 0.002 & 75.8 & 3.73 & 0.000 & 0.007 \\
+CMT8 1990--2009 & 240 & 0.69 & 44.2 & 2.05 & 0.020 & 0.025 & 48.4 & 1.11 & 0.133 & 0.115 \\
+Tsy8 1990--2007 & 216 & 0.68 & 55.8 & 3.94 & 0.000 & 0.003 & 54.1 & 2.87 & 0.002 & 0.028 \\
+Tsy8 1990--2009 & 240 & 0.69 & 44.2 & 2.05 & 0.020 & 0.029 & 48.4 & 1.11 & 0.133 & 0.113 \\
+Tsy8 1990--2026 & 441 & 0.78 & 114.9 & 4.03 & 0.000 & $<$0.001 & 96.0 & 1.47 & 0.070 & 0.098 \\
+Tsy8 2010--2026 & 201 & 0.84 & 161.5 & 14.21 & 0.000 & $<$0.001 & 83.8 & 1.82 & 0.034 & 0.123 \\
+GSW17 1982--2007 & 312 & 0.71 & 56.2 & 9.34 & 0.000 & $<$0.001 & 65.4 & 4.15 & 0.000 & 0.002 \\
+GSW17 1990--2009 & 240 & 0.70 & 36.1 & 1.54 & 0.062 & 0.069 & 43.5 & 4.21 & 0.000 & 0.006 \\
+GSW17 2010--2026 & 200 & 0.82 & 166.4 & 16.48 & 0.000 & $<$0.001 & 52.0 & 6.12 & 0.000 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Notes: Monthly yields, each maturity demeaned and standardized. JKV17: unsmoothed Fama--Bliss zero yields, 17 maturities (3 months--10 years) from \citet{JungbackerKoopmanVanderWel2014}. CMT8: H.15 constant-maturity yields, 8 maturities (3m, 6m, 1y, 2y, 3y, 5y, 7y, 10y). Tsy8: Treasury par yield curve, same maturities. GSW17: \citet{GSW2007} Svensson zero yields (1--10 years) with 3- and 6-month constant-maturity yields. $\bar\rho_1$: median first-order autocorrelation of the three-factor PC residuals. SW $\hat J$: \citet{SuWang2017} statistic (rule-of-thumb bandwidth). $\hat J$: proposed statistic, $h=2h_{\rm RoT}$, pooled AIC with $\bar p=6$, wild sieve bootstrap with $B=999$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

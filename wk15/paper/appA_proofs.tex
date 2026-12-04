@@ -1,0 +1,141 @@
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Conventions.} $C$ is a generic constant. For a $T\times T$ matrix $A$, $\|A\|$ is the spectral norm and $\|A\|_F$ the Frobenius norm. We write $a\asymp b$ if $a/b$ is bounded away from zero and infinity in probability. Indices $s,r,t$ run over the effective sample after quasi-differencing; the loss of $\hat p\le\bar p$ observations is immaterial and suppressed. Because $\hat M$, $\hat B$ and $\hat V$ are invariant to the scale of $\hat v_i$ series by series (Section~\ref{sec:stat}), we may replace $\hat\sigma_i$ by $\sigma_i$ at the cost of a factor $1+\Op(T^{-1/2})$ common to numerator and denominator. We often treat a single $i$ and suppress the index.
+
+The proofs follow the architecture of \citet{SuWang2017}, Appendix~A and their online supplement (proofs of Theorems~4.1--4.5). Where a step is a line-by-line adaptation of theirs (with $F_s'H_0\bar\Sigma_FH_0'F_r$ replaced by $z_{0,is}'\Sigma_{z,i}^{-1}z_{0,ir}$ and $e_{it}$ by $\varepsilon_{it}$) we say so and give the order of magnitude rather than repeating their moment calculations. The new parts are the treatment of the filter estimation error, the leverage centering, the GLS factor step and the variance estimator, which we give in more detail.
+
+\subsection{Preliminary results}
+
+\begin{lemma}[BT estimators]\label{lem:bt}
+Under Assumptions~\ref{ass:sw}--\ref{ass:err} and $H_0$ or $H_1(a_{NT})$:
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item $\hat\rho_i-\rho_i=(\sum_tE_{i,t-1}E_{i,t-1}')^{-1}\sum_tE_{i,t-1}\varepsilon_{it}+R_{\rho,i}$, with $\max_i\|R_{\rho,i}\|=\Op(N^{-1/2}+T^{-1})$; in particular $\hat\rho_i-\rho_i=\Op(T^{-1/2})$.
+\item $\eta_t\equiv\hat F_t-H'F_t=\eta^{(1)}_t+G_{NT}F_t+\eta^{(3)}_t$, where $\eta^{(1)}_t=(\Lambda'\Omega^{-1}\Lambda)^{-1}\Lambda'\Omega^{-1}e_t$ with $\Omega=\mathrm{diag}(\omega_i^2)$ (up to the rotation), $G_{NT}$ is an $R\times R$ matrix with $\|G_{NT}\|=\Op(T^{-1/2})$, and $T^{-1}\sum_t\|\eta^{(3)}_t\|^2=\Op(N^{-1}T^{-1}+T^{-2})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is the standard expansion of the OLS estimator of an AR($p$) coefficient on generated residuals; the generated-regressor part $R_{\rho,i}$ is bounded using $\tilde e_{it}-e_{it}=\Op(N^{-1/2}+T^{-1/2})$ uniformly in the sense of \citet[Lemma~B.1--B.3]{Bai2003}, together with the uniform bounds in Su and Wang's A.4. (b) The BT factor step is a weighted cross-section regression of $X_t$ on $\hat\lambda$: $\hat F_t=(\hat\Lambda'\hat\Omega^{-1}\hat\Lambda)^{-1}\hat\Lambda'\hat\Omega^{-1}(\Lambda F_t+e_t)$. Writing $\hat\Lambda=\Lambda H'^{-1}+\Delta$ with $\|\Delta\|/\sqrt N=\Op(T^{-1/2})$ (by (a) and \citealp[Theorem~2]{BreitungTenhofen2011}), $\hat F_t-H'F_t=(\hat\Lambda'\hat\Omega^{-1}\hat\Lambda)^{-1}\hat\Lambda'\hat\Omega^{-1}(e_t-\Delta H'F_t)$. The term in $\Delta H'F_t$ is $G_{NT}F_t$ with $G_{NT}=-(\hat\Lambda'\hat\Omega^{-1}\hat\Lambda)^{-1}\hat\Lambda'\hat\Omega^{-1}\Delta H'=\Op(T^{-1/2})$; the term in $e_t$ is $\eta^{(1)}_t$ plus a remainder from replacing $(\hat\Lambda,\hat\Omega)$ by $(\Lambda H'^{-1},\Omega)$, which is $\Op((NT)^{-1/2})$ per $t$ by Su and Wang's A.1(vi). Demeaning adds an $\Op(T^{-1/2})$ constant which is absorbed into $\eta^{(3)}$ after the standardization of the data. The weights only need $\min_i\omega_i^2>0$; their estimation error is $\Op(T^{-1/2})$ and enters at higher order. See \citet[Theorem~1]{BreitungTenhofen2011} for the corresponding pointwise result.
+\end{proof}
+
+\begin{lemma}[Kernel matrices]\label{lem:kernel}
+Uniformly in $i$ and $s,r$, with $z_{0,is}=\rho_i(L)H'F_s$:
+\[
+C^i_{ts}=\frac{1}{T}(k_{h,st}-1)\,z_{0,it}'\Sigma_{z,i}^{-1}z_{0,is}\,\{1+\Op(\epsilon_{NT})\},\qquad W^i_{sr}=W^i_{0,sr}\{1+\Op(\epsilon_{NT})\}+\Op\big(T^{-1}\epsilon_{NT}\big),
+\]
+where $W^i_{0,sr}$ is defined in \eqref{eq:W0}, and $\epsilon_{NT}=(Th)^{-1/2}(\log T)^{1/2}+T^{-1/2}+N^{-1/2}$. Moreover $\sum_sW^i_{0,ss}\asymp h^{-1}$ and $\sum_{s\neq r}(W^i_{0,sr})^2\asymp h^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Under $H_0$ and stationarity of $z_{0,it}$ (A.1(ii) of Su and Wang, applied to the finite filter $\rho_i(L)$), $\sup_t\|T^{-1}A_{0,i}(t)-\Sigma_{z,i}\|=\Op((Th)^{-1/2}(\log T)^{1/2})$ by the uniform law of large numbers for kernel-weighted averages of strong mixing processes used in Su and Wang's Theorem~3.5; the boundary kernel guarantees $T^{-1}\sum_sk_{h,st}=1$ also near the endpoints. $T^{-1}A_{0,i}-\Sigma_{z,i}=\Op(T^{-1/2})$. Replacing $(\rho_i,H'F)$ by $(\hat\rho_i,\hat F)$ in $z$ changes $A_i(t)/T$ by $\Op(T^{-1/2}+N^{-1/2})$ uniformly by Lemma~\ref{lem:bt}. The expansion of $W^i_{sr}=\sum_tC^i_{ts}C^i_{tr}$ uses $T^{-1}\sum_t(k_{h,st}-1)(k_{h,rt}-1)z_{0,it}z_{0,it}'=\Sigma_{z,i}\,[\bar k_{sr}/h-1]+\Op((Th)^{-1/2}h^{-1}(\log T)^{1/2})$, the convolution identity $T^{-1}\sum_tk_{h,st}k_{h,rt}=h^{-1}\bar K((s-r)/(Th))\{1+O((Th)^{-1})\}$ in the interior, and $T^{-1}\sum_tk_{h,st}=1$. The last two statements follow because $W^i_{0,sr}=O_P((Th)^{-1})$ for $|s-r|\le2Th$, $O_P(T^{-1})$ otherwise, so $\sum_sW^i_{0,ss}=\{\bar K(0)/h-1\}T^{-1}\sum_sz_{0,is}'\Sigma_{z,i}^{-1}z_{0,is}\to_PR\{\bar K(0)/h-1\}$ and $\sum_{s\neq r}(W^i_{0,sr})^2\asymp T^{-2}\cdot T\cdot Th\cdot h^{-2}=h^{-1}$.
+\end{proof}
+
+\subsection{The leading term}
+
+Let $v_{it}=\varepsilon_{it}/\sigma_i$ and $U_0=\sum_i\sum_{s\neq r}W^i_{0,sr}v_{is}v_{ir}=\sum_{r}Y_r$, $Y_r=2\sum_i\sum_{s<r}W^i_{0,sr}v_{is}v_{ir}$.
+
+\begin{lemma}[CLT for the leading term]\label{lem:clt}
+Under $H_0$ and Assumptions~\ref{ass:sw}--\ref{ass:rate}, $\E(Y_r\mid\mathcal F_{NT,r-1})=0$, $\Var(U_0)=V_{NT}\asymp N/h$ and $U_0/V_{NT}^{1/2}\to_dN(0,1)$.
+\end{lemma}
+
+\begin{proof}
+$W^i_{0,sr}$ with $s<r$ is a function of $(F_s,\dots,F_{s-p},F_r,\dots,F_{r-p})$ and of the nonrandom $\Sigma_{z,i}$, hence $\mathcal F_{NT,r-1}$-measurable, and $v_{is}$, $s<r$, is $\mathcal F_{NT,r-1}$-measurable; so
+\[\E(Y_r\mid\mathcal F_{NT,r-1})=2\sum_i\sum_{s<r}W^i_{0,sr}v_{is}\E(v_{ir}\mid\mathcal F_{NT,r-1})=0.\]
+ The variance formula follows from orthogonality of martingale differences. That $V_{NT}\asymp N/h$ follows from Lemma~\ref{lem:kernel}, $\min_i\sigma_i^2>0$ and the cross-sectional condition in Assumption~\ref{ass:err}(ii), which bounds $\sum_{i\neq j}$ terms by $C\cdot N\cdot h^{-1}$.
+
+For the CLT we verify the two conditions of \citet[Corollary~3.1]{HallHeyde1980}: (a) $V_{NT}^{-2}\sum_r\E(Y_r^4)\to0$ (Lyapunov) and (b) $V_{NT}^{-1}\sum_r\E(Y_r^2\mid\mathcal F_{NT,r-1})\to_P1$. Both are verified exactly as in Su and Wang's proof of their Theorem~4.1, which handles the identical structure
+\[Z_{NT,s}=2T^{-1}N^{-1/2}h^{-1/2}\sum_{r<s}\sum_i\bar k_{sr}F_s'H_0\bar\Sigma_FH_0'F_re_{is}e_{ir}.\]
+ Their argument uses only (i) the m.d.s.\ property, (ii) strong mixing of $\{(e_{it},F_t)\}$ with the rate in A.7(ii) to decouple blocks separated by $T_0$ periods, (iii) $8+4\delta$ moments (A.7(iii)) and (iv) the cross-sectional bound A.7(iv). Under Assumption~\ref{ass:err}(ii), (i)--(iv) hold with $(e_{it},F_s'H_0\bar\Sigma_FH_0'F_r)$ replaced by $(\varepsilon_{it},z_{0,is}'\Sigma_{z,i}^{-1}z_{0,ir})$: $z_{0,is}$ is a finite moving average of $F$, so $\{(\varepsilon_{it},z_{0,it})\}$ is strong mixing with coefficients $\alpha(\ell-\bar p)$ and has the same moments up to constants depending on $\max_i\sum_j|\rho_{ij}|$. The kernel factor $T^{-1}(\bar k_{sr}/h-1)$ in $W_0$ differs from Su and Wang's $T^{-1}N^{-1/2}h^{-1/2}\bar k_{sr}$ by the normalization $(N/h)^{1/2}$, which we carry in $V_{NT}$, and by the $-1$, which contributes $\Op(T^{-1})$ per pair and is negligible in both conditions. For (b), $\sum_r\E(Y_r^2\mid\mathcal F_{NT,r-1})=4\sum_r\sum_{i,j}\sum_{s,s'<r}W^i_{0,sr}W^j_{0,s'r}v_{is}v_{js'}\sigma_{ij,r}/(\sigma_i\sigma_j)$; the terms with $s=s'$ give $V_{NT}(1+\op(1))$ by a law of large numbers for mixing arrays, and the terms with $s\neq s'$ are a degenerate form whose second moment is $O(N^2h^{-1}\cdot h)=o(V_{NT}^2)$ under $Th\to\infty$. Time variation in $\sigma_{ij,r}$ is allowed because the conditional variance enters (b) only through these averages.
+\end{proof}
+
+\subsection{Centering: leverage and filter estimation}
+
+\begin{lemma}[Centering]\label{lem:center}
+Under $H_0$ and Assumptions~\ref{ass:sw}--\ref{ass:rate}, with $\varepsilon^\dagger_i=\varepsilon_i-E_{i,-1}(\hat\rho_i-\rho_i)$,
+\begin{align}
+\sum_i\sigma_i^{-2}\varepsilon_i^{\dagger\prime}W^i\varepsilon^\dagger_i-\sum_i\sigma_i^{-2}\varepsilon_i'W^i\varepsilon_i&=-\sum_i\tr(W^iP^i_E)\,\{1+\op(1)\}+\op\big((N/h)^{1/2}\big),\label{eq:c1}\\
+\sum_i\sum_sW^i_{ss}\Big[\frac{\hat v_{is}^2}{1-\pi^i_s}-v_{is}^2\Big]&=\op\big((N/h)^{1/2}\big),\label{eq:c2}
+\end{align}
+and $\sum_i\hat s_i^2\tr(W^iP^i_E)=\sum_i\tr(W^iP^i_E)\{1+\Op(T^{-1/2})\}$. Both $\sum_i\tr(W^iP^i_E)$ and $\sum_i\sum_sW^i_{ss}\pi^i_s$ are $\Op(N/(Th))$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:bt}(a), $\varepsilon^\dagger_i=M^i_E\varepsilon_i-E_{i,-1}R_{\rho,i}$ with $M^i_E=I-P^i_E$. Then
+\[
+\varepsilon_i^{\dagger\prime}W^i\varepsilon_i^\dagger-\varepsilon_i'W^i\varepsilon_i=-2\varepsilon_i'P^i_EW^i\varepsilon_i+\varepsilon_i'P^i_EW^iP^i_E\varepsilon_i+(\text{terms in }R_{\rho,i}).
+\]
+Since $P^i_E=E_{i,-1}(E_{i,-1}'E_{i,-1})^{-1}E_{i,-1}'$ has rank $\bar p$, write $\varepsilon_i'P^i_EW^i\varepsilon_i=a_i'(E_{i,-1}'E_{i,-1}/T)^{-1}b_i$ with $a_i=T^{-1/2}E_{i,-1}'\varepsilon_i=\Op(1)$ and $b_i=T^{-1/2}E_{i,-1}'W^i\varepsilon_i$. Decompose $\E$ and fluctuation. Conditionally on $F$, $\E(a_ib_i')=T^{-1}\sum_{q,s,r}\E(E_{i,q-1}\varepsilon_{iq}\varepsilon_{ir}E_{i,s-1}')W^i_{sr}$; by the m.d.s.\ property the nonzero terms have $q=r$ (if $s-1<r$) or involve $\varepsilon_{iq}$ inside $E_{i,s-1}$ ($q\le s-1$); under conditional homoskedasticity the first group gives $\sigma_i^2T^{-1}\sum_{s,r}W^i_{sr}\E(E_{i,r-1}E_{i,s-1}')=\sigma_i^2\tr(W^i\,\E P^i_E)\,T\cdot T^{-1}$ to first order, and the second group is of the same order and is what makes $\E[\varepsilon'_iM_E W M_E\varepsilon_i]=\sigma_i^2\tr(W M_E)$ hold to first order. Hence $\E[\varepsilon^{\dagger\prime}_iW^i\varepsilon^\dagger_i-\varepsilon_i'W^i\varepsilon_i]=-\sigma_i^2\tr(W^iP^i_E)\{1+o(1)\}$, using $\tr(P_EWP_E)=\tr(WP_E)$. With conditional heteroskedasticity, the expectation picks up $\sigma_{ii,r}$ in place of $\sigma_i^2$ inside the sum; the difference is $\op(N/(Th))$ under the summability in Assumption~\ref{ass:err}(iii) because $W^i$ varies smoothly over windows of length $Th$ (this is the one place where the $\hat s_i^2$ plug-in is a first-order rather than exact correction). The order: $P^i_{E,sr}=\Op(T^{-1})$ and decays geometrically in $|s-r|$ (it inherits the autocovariance of $e_{it}$), so $\tr(W^iP^i_E)=\sum_{s,r}W^i_{sr}P^i_{E,rs}=\Op(T\cdot(Th)^{-1}\cdot T^{-1})=\Op((Th)^{-1})$ per $i$. The fluctuation of $\sum_i\varepsilon_i'P^i_EW^i\varepsilon_i$ around its mean has standard deviation $\Op(N^{1/2}(Th)^{-1/2}\cdot h^{-1/2}T^{-1/2})$, which is $\op((N/h)^{1/2})$. The terms in $R_{\rho,i}$ are smaller by a factor $N^{-1/2}+T^{-1/2}$. Dividing by $(N/h)^{1/2}$, the mean correction is $\Op((N/(T^2h))^{1/2})$, which is $O(1)$ by Assumption~\ref{ass:rate}. This proves \eqref{eq:c1}.
+
+For \eqref{eq:c2}: $\hat u_i=\tilde X_i-z_i\hat\lambda^G_i=M^i_z\xi_i$ with $\xi_i$ in \eqref{eq:xi}; to first order $\hat u_i\approx M^i_zM^i_E\varepsilon_i\approx M^i_X\varepsilon_i$, where $M^i_X$ projects off $x_{is}=(z_{is}',E_{i,s-1}')'$, because $T^{-1}z_i'E_{i,-1}=\Op(T^{-1/2})$ (Assumption~\ref{ass:err}(iv)). Under homoskedasticity, $\E(\hat u_{is}^2)=\sigma_i^2(1-\pi^i_s)\{1+O(T^{-1/2})\}$, so $\E\sum_sW^i_{ss}[\hat v_{is}^2/(1-\pi^i_s)-v^2_{is}]=O(T^{-1/2})\sum_sW^i_{ss}\pi^i_s=O(T^{-3/2}h^{-1})$; summed over $i$ this is $O(NT^{-3/2}h^{-1})=o((N/h)^{1/2})$. The fluctuation $\sum_i\sum_sW^i_{ss}(v_{is}^2-1)$ is common to $\hat M$'s diagonal and to $\hat B$ and cancels; the remaining fluctuation is $\Op(N^{1/2}h^{-1}T^{-1})=\op((N/h)^{1/2})$. With conditional heteroskedasticity, $\E(\hat u_{is}^2)=\sum_q(M^i_X)_{sq}^2\sigma_{ii,q}$, which differs from $\sigma_{ii,s}(1-\pi^i_s)$ by $O(T^{-1})$ times a local average of $|\sigma_{ii,q}-\sigma_{ii,s}|$; the same bound applies. Finally, $\sum_sW^i_{ss}\pi^i_s=\Op(T\cdot(Th)^{-1}\cdot T^{-1})=\Op((Th)^{-1})$ per $i$.
+\end{proof}
+
+\subsection{Factor estimation error}
+
+\begin{lemma}[Factor estimation]\label{lem:factor}
+Let $\varphi_{is}=b_i'\hat\rho_i(L)\eta_s$. Under $H_0$ and Assumptions~\ref{ass:sw}--\ref{ass:rate},
+\[
+\sum_i\sigma_i^{-2}\big[\varphi_i'W^i\varphi_i-2\varphi_i'W^i\varepsilon^\dagger_i\big]=\Op(h^{-1})=\op\big((N/h)^{1/2}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:bt}(b). (i) The component $G_{NT}F_s$: $b_i'\hat\rho_i(L)G_{NT}F_s=b_i'G_{NT}H'^{-1}\,\hat\rho_i(L)H'F_s$, and $\hat\rho_i(L)H'F_s=z_{is}-\hat\rho_i(L)\eta_s$; the first part lies in the column space of $z_i$ and is annihilated by $C^i$ (identity \eqref{eq:identity}); the second is of smaller order. (ii) The component $\eta^{(1)}_s=\sum_j\gamma_je_{js}$ with weights $\gamma_j=O(N^{-1})$: write $\eta^{(1)}_s=\gamma_ie_{is}+\eta^{(1,-i)}_s$. The leave-$i$-out part satisfies $\E\|\eta^{(1,-i)}_s\|^2=O(N^{-1})$ and has autocovariances that decay geometrically; the quadratic form $\varphi'W\varphi$ is then bounded by $\|C^i\varphi^{(-i)}_i\|^2$ where $(C^i\varphi)_t$ is a kernel-local average over $Th$ periods of an $O_P(N^{-1/2})$ weakly dependent process, i.e.\ $\Op((NTh)^{-1/2})$; summing $T$ squares and $N$ series gives $\Op(h^{-1})$. The cross term with $\varepsilon^\dagger_i$ has mean zero up to the dependence between $e_{js}$ and $\varepsilon_{ir}$ for $j\neq i$, which is controlled by A.7(iv), and standard deviation $\Op(N^{1/2}\cdot(NTh)^{-1/2}\cdot(T/h)^{1/2}\cdot T^{-1/2})=\Op(h^{-1})$. The own-noise part $\gamma_ie_{is}$ enters $\varphi_i$ with coefficient $O(N^{-1})$ and is correlated with $\varepsilon_i$; its contribution to the cross term has mean $O(N^{-1})\cdot\tr(W^i\cdot\text{autocov. of }e_i)=O(N^{-1}h^{-1})$ per $i$, i.e.\ $O(h^{-1})$ in total, and it does not cancel between $\hat\lambda_i(t)$ and $\hat\lambda^G_i$ if $\Var(\varepsilon_{it})$ varies over $t$. (iii) $\eta^{(3)}$ is of smaller order. Relative to $V_{NT}^{1/2}\asymp(N/h)^{1/2}$, all terms are $\Op((Nh)^{-1/2})=\op(1)$ because $Nh^2\to\infty$ under A.3(ii$^*$).
+\end{proof}
+
+\subsection{Variance estimator}
+
+\begin{lemma}\label{lem:var}
+Under $H_0$ or $H_1(a_{NT})$ and Assumptions~\ref{ass:sw}--\ref{ass:rate}, $\hat V/V_{NT}\to_P1$.
+\end{lemma}
+
+\begin{proof}
+Let $D^0_{sr}=\sum_iW^i_{0,sr}v_{is}v_{ir}$ and $V^0=2\sum_{s\neq r}(D^0_{sr})^2$. Then $\E V^0=V_{NT}$ by definition. $V^0-V_{NT}$ is a sum over pairs $(s,r)$ with $|s-r|\le2Th$ (up to $O(T^{-1})$ terms) of centered fourth-order products; the strong mixing and moment conditions (Assumption~\ref{ass:err}(ii)) give $\Var(V^0)=O(N^2h^{-2}\cdot(Th)^{-1})$ \citep[the same calculation as for $\hat V_{1NT}$ in][Theorem~4.2]{SuWang2017}, so $V^0/V_{NT}\to_P1$ because $Th\to\infty$. Replacing $W_0$ by $W$ (Lemma~\ref{lem:kernel}) and $v$ by $\hat v$ (Lemmas~\ref{lem:bt}, \ref{lem:center}, \ref{lem:factor}) changes $V^0$ by a factor $1+\op(1)$. Under $H_1(a_{NT})$ the signal adds a deterministic component of order $a_{NT}^2T=N^{-1/2}h^{-1/2}$ to each $\hat v_{is}\hat v_{ir}$-product in local windows, which changes $\hat V$ by a relative $o(1)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:null}}\label{app:null}
+
+By \eqref{eq:identity} and \eqref{eq:xi}, $\hat M=\sum_i\sigma_i^{-2}(\varepsilon^\dagger_i-\varphi_i)'W^i(\varepsilon^\dagger_i-\varphi_i)\{1+\Op(T^{-1/2})\}$, where the factor in braces is common to $\hat M,\hat B,\hat V^{1/2}$ and cancels in $\hat J$. Decompose
+\begin{align*}
+\hat M-\hat B={}&\underbrace{\sum_i\sigma_i^{-2}\sum_{s\neq r}W^i_{sr}\varepsilon_{is}\varepsilon_{ir}}_{U}\\
+&+\underbrace{\Big[\sum_i\sigma_i^{-2}\sum_sW^i_{ss}\varepsilon_{is}^2-\sum_i\sum_s\frac{W^i_{ss}\hat v^2_{is}}{1-\pi^i_s}\Big]}_{\text{(a)}}\\
+&+\underbrace{\Big[\sum_i\sigma_i^{-2}(\varepsilon^{\dagger\prime}_iW^i\varepsilon^\dagger_i-\varepsilon_i'W^i\varepsilon_i)+\sum_i\hat s_i^2\tr(W^iP^i_E)\Big]}_{\text{(b)}}+\text{(c)},
+\end{align*}
+with (c) the factor-estimation terms. (a) and (b) are $\op((N/h)^{1/2})$ by Lemma~\ref{lem:center}, and (c) by Lemma~\ref{lem:factor}. $U-U_0=\op((N/h)^{1/2})$ by Lemma~\ref{lem:kernel}: the difference is a degenerate quadratic form with weights $W^i_{sr}-W^i_{0,sr}=\Op(\epsilon_{NT})W^i_{0,sr}+\Op(T^{-1}\epsilon_{NT})$, whose standard deviation is $\Op(\epsilon_{NT})V_{NT}^{1/2}$ (the dependence of the weights on $\hat\rho,\hat F$ is handled by the same leave-out and decoupling arguments as in Su and Wang's treatment of the local PCA estimates). Lemma~\ref{lem:clt} and Lemma~\ref{lem:var} give part (i). For part (ii), $\hat J_0-\hat J=(\hat B-\hat D_0)/\hat V^{1/2}$ and $\hat B-\hat D_0=\sum_i[\sum_sW^i_{ss}\hat v^2_{is}\pi^i_s/(1-\pi^i_s)-\hat s^2_i\tr(W^iP^i_E)]$, whose probability limit after division by $V_{NT}^{1/2}$ is $\beta_{NT}$ by Lemma~\ref{lem:center}; its order is $N(Th)^{-1}/(N/h)^{1/2}=(N/(T^2h))^{1/2}$. \qed
+
+\subsection{Proof of Proposition~\ref{prop:sw}}\label{app:sw}
+
+Under the stated high-level condition, $TN^{1/2}h^{1/2}\hat M_{SW}-\hat B_{NT}=\sum_sZ_{NT,s}+\op((N/h)^{1/2})$; Su and Wang's proof that $\hat B_{NT}-B_{NT}=\op(1)$ uses only consistency of $\hat e^2_{is}$ for $e^2_{is}$ in kernel averages, which remains valid. With $F$ independent of $e$,
+\[
+\E\sum_sZ_{NT,s}=\frac{2}{TN^{1/2}h^{1/2}}\sum_{s}\sum_{r<s}\bar k_{sr}\sum_i\tr\big(H_0\bar\Sigma_FH_0'\Gamma_F(s-r)\big)\gamma_i(s-r).
+\]
+Put $\ell=s-r$. Since $\sum_\ell\|\Gamma_F(\ell)\||\gamma_i(\ell)|<\infty$ uniformly in $i$ (geometric decay of both under Assumptions~\ref{ass:sw}--\ref{ass:err}) and $\bar k_{s,s-\ell}=\bar K(\ell/(Th))\to\bar K(0)$ for each fixed $\ell$, dominated convergence gives $\E\sum_sZ_{NT,s}=2\bar K(0)N^{1/2}h^{-1/2}\vartheta_N(1+o(1))$. The centered sum $\sum_s(Z_{NT,s}-\E Z_{NT,s})$ has variance $O(1+N/(Th))$ by the mixing and moment conditions (the same calculation as Su and Wang's, now with the additional terms from $\E(e_{is}e_{ir}e_{js'}e_{jr'})$ for nearby indices, each bounded by summable autocovariances). This proves (i).
+
+For (ii),
+\[\hat V_{1NT}=2T^{-2}N^{-1}h^{-1}\sum_{s\neq r}\bar k_{sr}^2(\hat F_s'\hat\Sigma_F\hat F_r)^2(\hat e_r'\hat e_s)^2\]
+and $\E[(e_r'e_s)^2\mid F]=\sum_{i,j}\E(e_{ir}e_{is}e_{jr}e_{js})=O(N)+N^2\bar\gamma(r-s)^2$. The $O(N)$ part reproduces $V_1$. The second part contributes
+\[2T^{-2}N^{-1}h^{-1}\sum_s\sum_{\ell\neq0}\bar K(\ell/(Th))^2\E[(F_s'H_0\bar\Sigma_FH_0'F_{s-\ell})^2]N^2\bar\gamma(\ell)^2=\frac{N}{Th}\nu_N(1+o(1)),\]
+using again that $\bar\gamma(\ell)$ is summable; replacing $(\hat F,\hat e)$ by $(H_0'F,e)$ is justified by Su and Wang's Theorem~4.2. Combining (i) and (ii), $\hat J_{NT}=\{2\bar K(0)\vartheta(N/h)^{1/2}+\Op(1+(N/Th)^{1/2})\}/\{V_1+\nu N/(Th)\}^{1/2}(1+\op(1))$, and the rates follow from $(N/h)^{1/2}=T^{1/2}(N/(Th))^{1/2}$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:local}}
+
+Under $H_1(a_{NT})$, $\tilde X_{it}=z_{it}'b_i+a_{NT}\,m_{it}+\xi_{it}$ with $m_{it}=g_i(t/T)'\rho_i(L)F_t+O(T^{-1})$ off a set of at most $p$ dates per discontinuity of $g_i$, where the $O(T^{-1})$ comes from $\lambda_{i,t-j}-\lambda_{it}$ for smooth parts. Since the BT estimators remain consistent at the same rates when $a_{NT}\to0$, the null analysis applies to $\xi$. By \eqref{eq:identity}, the signal enters $\hat M$ through $a_{NT}(C^im_i)_t$. By Lemma~\ref{lem:kernel},
+\[
+(C^im_i)_t=z_{0,it}'\Sigma_{z,i}^{-1}\frac1T\sum_s(k_{h,st}-1)z_{0,is}z_{0,is}'\tilde g_i(s/T)=z_{0,it}'\tilde g_i(t/T)+\Op\big(h+(Th)^{-1/2}\big),
+\]
+where $\tilde g_i=H^{-1}g_i$, using $\int g_i=0$ for the global part and the Lipschitz property for the local part (at discontinuities the error is $O(1)$ on a set of $O(Th)$ dates, which is negligible after summation). Hence
+\[
+a_{NT}^2\sum_i\sigma_i^{-2}\|C^im_i\|^2=a_{NT}^2T\sum_i\sigma_i^{-2}\int_0^1g_i(u)'\Sigma^\rho_{F,i}g_i(u)\,du\,(1+\op(1)),
+\]
+because $z_{0,it}'\tilde g_i=(\rho_i(L)F_t)'g_i$ is rotation free. With $a_{NT}^2T=N^{-1/2}h^{-1/2}$ this equals $(N/h)^{1/2}\cdot N^{-1}\sum_i\sigma_i^{-2}\int g_i'\Sigma^\rho_{F,i}g_i$. The cross term $2a_{NT}\sum_i\sigma_i^{-2}m_i'C^{i\prime}C^i\xi_i$ has mean zero and variance $O(a_{NT}^2\,T\,N)=O(N^{1/2}h^{-1/2})=o(N/h)$, and $\hat B$, $\hat V$ are unaffected to first order (Lemma~\ref{lem:var}). Dividing by $V_{NT}^{1/2}$ gives the result. \qed
+
+\subsection{Proof of Theorem~\ref{thm:consistency}}
+
+Under a fixed alternative, $(NT)^{-1}\hat M$ converges to the population counterpart of the average squared local-minus-global GLS fit, which is positive by assumption. $\hat B=\Op(N/h)$ and $\hat V=\Op(N/h)$ (the latter because the alternative adds bounded terms to $\hat v_{is}\hat v_{ir}$ in each window; cf.\ Su and Wang's proof of their Theorem~4.4). Hence $\hat J\ge c\,NT/(N/h)^{1/2}=c\,TN^{1/2}h^{1/2}$ w.p.a.1. \qed
+
+\subsection{Proof of Theorem~\ref{thm:boot}}\label{app:boot}
+
+Condition on the data. In the bootstrap world, (i) the factors $\hat F_t$ are fixed; the conditions of Su and Wang's A.1 and A.4 that involve only $F$ hold in probability because they hold for $\hat F$ with probability approaching one (Lemma~\ref{lem:bt} and the moment condition on $\hat u$); (ii) the loadings $\check\lambda_i$ are constant; (iii) $e^*_{it}$ is an AR($\hat p$) with coefficients $\hat\rho_i$, which satisfy the root condition of Assumption~\ref{ass:err}(i) w.p.a.1 because $\hat\rho_i\to_P\rho_i$; (iv) the innovations $u^*_{it}=\hat u_{it}w_t$ satisfy $\E^*(u^*_{it}\mid\mathcal F^*_{t-1})=\hat u_{it}\E^*(w_t)=0$, $\E^*(u^*_{it}u^*_{jt}\mid\mathcal F^*_{t-1})=\hat u_{it}\hat u_{jt}$, and they are independent over $t$ conditionally on the data, so the mixing condition holds trivially and the moment conditions follow from the assumed moment bound on $\hat u$. The preprocessing step (demeaning and standardizing $X^*$) is a series-specific affine transformation, under which the GLS statistic is invariant except through the demeaning of $e^*$; the demeaned $e^*$ have the same structure as the demeaned data errors, which is what makes the bootstrap reproduce the effect of demeaning on the original statistic. Therefore the proof of Theorem~\ref{thm:null} applies conditionally: $(\hat M^*-\hat B^*)/V^{*1/2}_{NT}\to_{d^*}N(0,1)$ and $\hat V^*/V^*_{NT}\to_{P^*}1$ in probability, with $V^*_{NT}=2\sum_{s\neq r}\sum_{i,j}W^{*i}_{0,sr}W^{*j}_{0,sr}\hat v_{is}\hat v_{js}\hat v_{ir}\hat v_{jr}$. Uniform convergence of the distribution function follows from P\'olya's theorem. Under a fixed alternative, the bootstrap data still satisfy the null (with the pseudo-true factors), so $\hat J^*=\Op^*(1)$, while $\hat J\to\infty$ by Theorem~\ref{thm:consistency}. \qed
+
+\subsection{What is and is not fully proved}\label{app:status}
+
+For transparency we list the steps whose detailed moment bounds are not written out here: (1) the conditional-variance condition (b) in Lemma~\ref{lem:clt} and the decoupling argument for $U-U_0$ rely on the corresponding calculations in Su and Wang's supplement, adapted to series-specific kernels $z_{0,is}'\Sigma_{z,i}^{-1}z_{0,ir}$; (2) the uniform bound on the BT factor estimation error in kernel-weighted sums (Lemma~\ref{lem:factor}) uses pointwise rates from \citet{BreitungTenhofen2011} and Bai-type uniform bounds, which we have not re-derived for the weighted cross-section step; (3) Proposition~\ref{prop:sw} takes the remainder of Su and Wang's expansion as a high-level condition. None of these affects the structure of the argument, and each is supported by the simulations in Section~\ref{sec:mc} (the $N(0,1)$ approximation is accurate in the large-$N$ designs, and the distortion of the Su--Wang statistic is much smaller, and decreasing in $N$ and $T$, when the factors are serially uncorrelated, as Proposition~\ref{prop:sw} predicts).

@@ -1,0 +1,41 @@
+\begin{table}[t]\centering\small
+\begin{threeparttable}
+\caption{Yield-curve calibrated designs, $T=240$ (\% rejections at the 5\% level)}\label{tab:yield}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{8}{r}}
+\toprule
+ & \multicolumn{4}{c}{JKV17 ($N=17$)} & \multicolumn{4}{c}{Treasury8 ($N=8$)} \\ \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & PC fac. & $\hat J_0$ & $\hat J$ & $\hat J$ & PC fac. & $\hat J_0$ & $\hat J$ & $\hat J$ \\
+ & boot & boot & boot & $N(0,1)$ & boot & boot & boot & $N(0,1)$ \\
+\midrule
+\multicolumn{9}{l}{\emph{Size (loadings constant)}}\\
+\iid & 8.0 & 5.0 & 5.0 & 1.5 & 3.0 & 6.0 & 6.0 & 4.0 \\
+AR(0.6) & 8.0 & 3.0 & 2.5 & 2.5 & 5.0 & 4.0 & 4.0 & 5.0 \\
+AR(0.9) & -- & 6.5 & 6.5 & 7.5 & -- & 2.0 & 1.5 & 3.5 \\
+Heterogeneous AR(0.2--0.7) & -- & 6.0 & 6.0 & 1.5 & -- & 6.5 & 6.5 & 5.5 \\
+AR(2) & -- & 9.5 & -- & -- & -- & 6.5 & -- & -- \\
+ARMA(1,1) & 13.0 & 14.5 & 15.0 & 11.0 & 7.0 & 8.5 & 8.5 & 8.5 \\
+Persistent comp.\ + meas.\ error & 19.0 & 16.5 & 17.0 & 18.5 & 13.0 & 11.0 & 11.0 & 13.5 \\
+Cross-maturity corr.\ (constant) & -- & 3.5 & -- & -- & -- & 5.5 & -- & -- \\
+Cross-maturity corr.\ changes & -- & 4.0 & -- & -- & -- & 6.5 & -- & -- \\
+Volatility $\times1.5$ (all maturities) & 8.0 & 5.0 & -- & -- & 10.0 & 7.0 & -- & -- \\
+Vol.\ change by maturity, AR(0.3) & 26.0 & 8.5 & -- & -- & 15.0 & 14.5 & -- & -- \\
+Vol.\ change by maturity, AR(0.6) & 30.0 & 5.0 & 5.0 & 4.5 & 15.0 & 15.5 & 15.5 & 15.0 \\
+True rank 4, $R=4$, \iid & 13.0 & 13.5 & -- & -- & 6.0 & 7.0 & -- & -- \\
+True rank 4, $R=4$, AR(0.6) & -- & 8.5 & -- & -- & -- & 7.5 & -- & -- \\
+\multicolumn{9}{l}{\emph{Power (loadings change at mid-sample unless noted)}}\\
+Loading shift, 0.25, AR(0.6) & -- & 19.5 & -- & -- & -- & 18.0 & -- & -- \\
+Loading shift, 0.5, AR(0.6) & 41.0 & 41.0 & 41.0 & 29.0 & 54.0 & 63.0 & 63.0 & 60.5 \\
+Loading shift, 0.75, AR(0.6) & 63.0 & 69.0 & 68.5 & 58.5 & 76.0 & 85.5 & 85.5 & 85.5 \\
+Loading shift, 1.0, AR(0.6) & -- & 80.0 & -- & -- & -- & 99.0 & -- & -- \\
+Loading shift, 0.75, heterog.\ AR & -- & 71.0 & -- & -- & -- & 86.5 & -- & -- \\
+Loading shift + vol.\ $\times1.5$ & 76.0 & 69.0 & -- & -- & 94.0 & 93.0 & -- & -- \\
+4th factor appears, 1.0, AR(0.6) & -- & 88.5 & -- & -- & -- & 80.0 & -- & -- \\
+4th factor appears, 0.5, AR(0.3) & -- & 38.5 & -- & -- & -- & 17.5 & -- & -- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Notes: Three-factor Nelson--Siegel(--Svensson) model calibrated to the JKV17 and Treasury8 panels (persistent VAR factors), $T=240$, $R=3$ unless noted; volatility, correlation and loading changes occur at $T/2$. ``PC fac.'': GLS statistic with principal-component factors instead of the BT factor step (100 replications). $\hat J_0$ boot: wk14 statistic with the wild sieve bootstrap (200 replications; re-run here with identical seeds, the statistic agrees replication by replication). $\hat J$: proposed statistic, bootstrap and $N(0,1)$ (200 replications; -- = not re-run). $B=199$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

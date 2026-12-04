@@ -1,0 +1,27 @@
+\begin{table}[t]\centering\small
+\begin{threeparttable}
+\caption{Sensitivity of bootstrap $p$-values to the lag rule and the bandwidth}\label{tab:emp_sens}
+\begin{tabular}{lr rrr rr}
+\toprule
+ & & \multicolumn{3}{c}{AR order rule ($h=2h_{\rm RoT}$)} & \multicolumn{2}{c}{Bandwidth (AIC, $\bar p=6$)} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Panel, sample & $R$ & AIC, $\bar p=6$ & AIC, $\bar p=12$ & BIC, $\bar p=12$ & $h_{\rm RoT}$ & $3h_{\rm RoT}$ \\
+\midrule
+JKV17 1970--1989 & 3 & 0.012 (3) & 0.016 (3) & 0.004 (2) & 0.010 (3) & 0.010 (3) \\
+JKV17 1970--1989 & 4 & 0.011 (3) & 0.054 (12) & 0.018 (2) & 0.004 (3) & 0.008 (3) \\
+JKV17 1990--2009 & 3 & 0.198 (6) & 0.216 (7) & 0.004 (1) & 0.144 (6) & 0.396 (6) \\
+JKV17 1990--2009 & 4 & 0.394 (6) & 0.364 (7) & 0.196 (1) & 0.306 (6) & 0.504 (6) \\
+JKV17 1970--2009 & 3 & $<$0.001 (6) & $<$0.002 (12) & $<$0.002 (2) & $<$0.002 (6) & $<$0.002 (6) \\
+JKV17 1970--2009 & 4 & $<$0.001 (6) & $<$0.002 (12) & $<$0.002 (2) & $<$0.002 (6) & $<$0.002 (6) \\
+CMT8 1982--2007 & 3 & 0.002 (6) & $<$0.002 (12) & 0.006 (2) & 0.006 (6) & $<$0.002 (6) \\
+CMT8 1982--2007 & 4 & 0.007 (6) & $<$0.002 (12) & 0.008 (3) & $<$0.002 (6) & 0.010 (6) \\
+CMT8 1990--2009 & 3 & 0.025 (6) & 0.022 (6) & 0.006 (2) & 0.026 (6) & 0.080 (6) \\
+CMT8 1990--2009 & 4 & 0.115 (6) & 0.108 (6) & 0.008 (1) & 0.032 (6) & 0.064 (6) \\
+GSW17 1982--2007 & 3 & $<$0.001 (6) & $<$0.002 (2) & $<$0.002 (1) & -- & -- \\
+GSW17 1982--2007 & 4 & 0.002 (6) & $<$0.002 (12) & 0.004 (3) & -- & -- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Notes: Bootstrap $p$-values of $\hat J$; selected AR order in parentheses. Main specification ($B=999$) in the first column; other columns $B=499$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
