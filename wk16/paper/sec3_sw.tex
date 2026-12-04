@@ -29,11 +29,11 @@ with $\bar\gamma(\ell)=N^{-1}\sum_i\gamma_i(\ell)$, and suppose $\vartheta_N\to\
 \text{(i)}\ \ (h/N)^{1/2}\big(TN^{1/2}h^{1/2}\hat M_{SW}-\hat B_{NT}\big)\to_P2\bar K(0)\vartheta;\qquad
 \text{(ii)}\ \ \hat V_{1NT}=V_1+\frac{N}{Th}\,\nu+\op\big(1+\tfrac{N}{Th}\big).
 \]
-Consequently $\hat J_{NT}$ diverges at rate $(N/h)^{1/2}(1+N/(Th))^{-1/2}=\min\{T^{1/2},(N/h)^{1/2}\}$ up to constants; under Su and Wang's rate condition $Th/N\to0$, $T^{-1/2}\hat J_{NT}\to_P2\bar K(0)\vartheta/\nu^{1/2}$. If $\vartheta>0$, in particular if the factors and the errors are positively autocorrelated, $\hat J_{NT}\to+\infty$ in probability under $H_0$.
+Consequently $\hat J_{NT}$ diverges at rate $(N/h)^{1/2}(1+N/(Th))^{-1/2}=\min\{T^{1/2},(N/h)^{1/2}\}$ up to constants; under Su and Wang's rate condition $Th/N\to0$, $T^{-1/2}\hat J_{NT}\to_P2\bar K(0)\vartheta/\nu^{1/2}$. If $\vartheta>0$, then $\hat J_{NT}\to+\infty$ in probability under $H_0$. A sufficient condition is that $\gamma_i(\ell)\ge0$ and $\Gamma_F(\ell)$ is positive semidefinite for all $\ell\ge1$, with strict inequality for some $\ell$; this covers, for example, factors that are independent AR(1) processes with positive coefficients and positively autocorrelated errors, as in all our designs.
 \end{theorem}
 
 \begin{corollary}[Size of the Su--Wang test tends to one]\label{cor:size}
-Under the conditions of Theorem~\ref{prop:sw} with $\vartheta>0$, for every nominal level $\alpha\in(0,1)$, $P\big(\hat J_{NT}>z_{1-\alpha}\mid H_0\big)\to1$. The same holds for Su and Wang's bootstrap test, whose bootstrap statistic is $O_P(1)$ because the bootstrap errors are independent over time.
+Under the conditions of Theorem~\ref{prop:sw} with $\vartheta>0$, for every nominal level $\alpha\in(0,1)$, $P\big(\hat J_{NT}>z_{1-\alpha}\mid H_0\big)\to1$. The same holds for Su and Wang's bootstrap test, whose bootstrap statistic is $O_P(1)$ because the bootstrap errors are independent over time. If instead $\vartheta<0$, the one-sided test has size tending to zero and no power; either way its critical values are invalid.
 \end{corollary}
 
 

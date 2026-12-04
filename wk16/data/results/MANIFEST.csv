@@ -3,11 +3,14 @@ mc_size_asym.csv.gz,18000.0,"Su-Wang designs, null, N(0,1) tests, 500 reps (wk15
 mc_power_asym.csv.gz,16200.0,"Su-Wang DGPs 4-6, 300 reps (wk15); SW at h_RoT, Jc at 2h_RoT"
 mc_prop1.csv.gz,1800.0,Theorem 1 check: serially uncorrelated factors
 mc_boot_100.csv.gz,26000.0,"warp-speed wild sieve bootstrap, N=T=100, 2000 reps"
+mc_boot_200.csv.gz,9000.0,"warp-speed wild sieve bootstrap, N=T=200, 1000 reps"
+mc_boot_mid.csv.gz,9000.0,"warp-speed bootstrap, (N,T)=(100,200),(200,100), 500 reps"
 mc_swboot.csv.gz,4000.0,"Su-Wang Gaussian bootstrap (warp-speed), N=T=100, 1000 reps"
-mc_comp_size.csv.gz,1496.0,"competitors under the null, 500 reps"
-mc_comp_power.csv.gz,1464.0,"competitors, DGPs 4-6, 300 reps"
+mc_comp_size.csv.gz,18000.0,"competitors under the null, 500 reps"
+mc_comp_power.csv.gz,14400.0,"competitors, DGPs 4-6, 300 reps"
 mc_smallN.csv.gz,19500.0,"small-N case N=20, T=200: all tests"
 mc_yield.csv.gz,44000.0,"yield-calibrated designs, T=240, 1000 reps (N column = panel)"
+mc_pgrid.csv.gz,12500.0,"factor x error persistence grid, N=T=100, 500 reps"
 empirical_gls.csv,,GLS test and Su-Wang J on 15 Treasury samples (B=999)
 empirical_psy.csv,,Peng-Su-Yan test on the same samples
 yield_pcfactors_wk14.csv,,yield designs with PC instead of BT factors (wk14)

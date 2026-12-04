@@ -1,1 +1,21 @@
-% persistence grid not yet available
+\begin{table}[p]\centering\scriptsize
+\begin{threeparttable}
+\caption{Factor persistence $\phi$ $\times$ error persistence $\rho_e$, $N=T=100$: size (\%, 5\%)}\label{tab:pgrid}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{l*{15}{r}}
+\toprule
+ & \multicolumn{3}{c}{$\rho_e=0.00$} & \multicolumn{3}{c}{$\rho_e=0.30$} & \multicolumn{3}{c}{$\rho_e=0.60$} & \multicolumn{3}{c}{$\rho_e=0.90$} & \multicolumn{3}{c}{$\rho_e=0.95$} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+$\phi$ & SW & $\hat J$ & boot & SW & $\hat J$ & boot & SW & $\hat J$ & boot & SW & $\hat J$ & boot & SW & $\hat J$ & boot \\
+\midrule
+0.00 & 41.8 & 4.4 & 4.2 & 50.2 & 5.2 & 4.8 & 83.6 & 2.4 & 3.6 & 100.0 & 0.2 & 3.4 & 100.0 & 0.0 & 1.8 \\
+0.30 & 35.0 & 4.8 & 5.6 & 95.6 & 5.0 & 7.0 & 100.0 & 5.8 & 6.6 & 100.0 & 0.8 & 2.2 & 100.0 & 0.6 & 3.2 \\
+0.60 & 33.8 & 3.2 & 3.8 & 100.0 & 6.6 & 5.8 & 100.0 & 6.4 & 4.8 & 100.0 & 1.4 & 1.4 & 100.0 & 0.2 & 1.4 \\
+0.90 & 36.2 & 0.6 & 3.8 & 100.0 & 1.4 & 5.6 & 100.0 & 7.2 & 7.0 & 100.0 & 11.6 & 5.2 & 100.0 & 17.6 & 7.2 \\
+0.95 & 57.8 & 0.2 & 3.2 & 100.0 & 1.2 & 7.0 & 100.0 & 2.8 & 8.2 & 100.0 & 22.4 & 14.0 & 100.0 & 31.4 & 16.2 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item Notes: both factors AR(1) with coefficient $\phi$; AR(1) errors with coefficient $\rho_e$. SW and $\hat J$: $N(0,1)$; boot: $\hat J$ with the wild sieve bootstrap (warp-speed). Theorem~\ref{prop:sw}: SW's divergent term is proportional to $\sum_\ell\Gamma_F(\ell)\gamma(\ell)$ and vanishes in the first row and the first column.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
