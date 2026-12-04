@@ -1,0 +1,87 @@
+\section{Asymptotic theory for the GLS test}\label{sec:theory}
+
+\AIbox{AI-generated theorems and discussion. The proofs in Appendix~\ref{app:proofs} are AI-generated and have not been checked by the authors. Writing notes: the advisor's three required results are (1) SW's size $\to1$ (Theorem~\ref{prop:sw}), (2) the null distribution of $\hat J$ (Theorem~\ref{thm:null}), (3) consistency (Theorem~\ref{thm:consistency}); local power and the bootstrap are additional.}
+
+Throughout, $(N,T)\to\infty$ jointly and $H$ denotes the BT rotation matrix, so that $\hat F_t\approx H'F_t$. Notation $\bar K$, $\kappa_2$, $\bar k_{sr}$ is as in Section~\ref{sec:sw}.
+
+\subsection{Null distribution}
+
+Let $W_0^i$ be the matrix in \eqref{eq:W0} below, the probability limit version of $W^i$ built from the true filter and the rotated true factors, and define the infeasible variance
+\[
+V_{NT}=2\sum_{s\neq r}\sum_{i,j=1}^NW^i_{0,sr}W^j_{0,sr}\,\E\big(v_{is}v_{js}v_{ir}v_{jr}\big),\qquad v_{it}=\varepsilon_{it}/\sigma_i .
+\]
+Under Assumption~\ref{ass:err}, $V_{NT}\asymp N/h$; with cross-sectionally independent, homoskedastic innovations, $V_{NT}=(N/h)\cdot 2\kappa_2R\,(1+o(1))$.
+
+\begin{theorem}[Null distribution]\label{thm:null}
+Under $H_0$ and Assumptions~\ref{ass:sw}--\ref{ass:rate}:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item If $N/(T^2h)\to0$: $(\hat M-\hat B)/V_{NT}^{1/2}\to_dN(0,1)$ and $\hat V/V_{NT}\to_P1$; hence $\hat J\to_dN(0,1)$, and so does $\hat J_0$.
+\item If $N/(T^2h)\to c\in(0,\infty)$: $\hat J=Z_{NT}+\gamma_{NT}+\op(1)$ and $\hat J_0=Z_{NT}+\gamma_{NT}+\beta_{NT}+\op(1)$, where $Z_{NT}\to_dN(0,1)$,
+\[
+\beta_{NT}=V_{NT}^{-1/2}\sum_{i=1}^N\Big[\sum_sW^i_{0,ss}\pi^i_{0,s}-\tr(W_0^iP^i_{0,E})\Big],\qquad
+\gamma_{NT}=V_{NT}^{-1/2}\sum_{i=1}^N\E\Big[(\hat\rho_i-\rho_i)'\sum_{s\neq r}\partial_\rho W^i_{0,sr}v_{is}v_{ir}\Big].
+\]
+Here $\pi^i_{0,s}$ and $P^i_{0,E}$ are the population leverage and AR-lag projection, and $\partial_\rho W^i_0$ is the derivative of the kernel matrix with respect to the filter coefficients. Both terms are $O((N/(T^2h))^{1/2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[The two bias terms]\label{rem:bias}
+$\beta_{NT}$ comes from residualization and AR estimation in the \emph{residuals}, and $\hat B$ removes it. $\gamma_{NT}$ comes from AR estimation in the \emph{regressors}: the kernel weights are built from $z_i=\hat\rho_i(L)\hat F$, and $\hat\rho_i$ is correlated with the innovations. $\hat B$ does not remove it. For one factor with AR coefficient $\phi$ and AR(1) errors with coefficient $\rho$, the per-series contributions in units of $\bar K(0)/(Th)$ are as follows. The diagonal leverage term is $E(q^2)+E(q)=3+1$. The AR-projection term is $-\sum_\ell\rho_z(\ell)\rho^{|\ell|}$ ($-1.0$ for $\rho=\phi=0.6$). The $\gamma$ term is $2(1-\rho^2)\sum_{k\ge0}\rho^k\,\E\partial_\rho q_{s,s-k-1}$ ($-1.3$ for $\rho=\phi=0.6$, and between $-0.1$ and $-3.6$ over $\rho,\phi\in\{0.3,0.6,0.9\}$). In the AR(0.6) designs of Section~\ref{sec:mc} ($R=2$, factor coefficients 0.6 and 0.3, $h=2h_{\rm RoT}$), these formulas give $\gamma_{NT}\approx-0.07$, $-0.10$, $-0.13$ and $-0.19$ for $(N,T)=(100,200)$, $(200,200)$, $(100,100)$ and $(200,100)$, and $\beta_{NT}$ about five times larger with the opposite sign. The Monte Carlo means of $\hat J$ in Table~\ref{tab:size} follow the same ranking (they are between $-0.2$ and $+0.06$ and most negative for $(200,100)$). The observed $\hat J_0-\hat J$ is 0.3--0.8, against predicted values of $\beta_{NT}$ of 0.35--0.96. The asymptotic test is therefore slightly conservative when $N/(T^2h)$ is not small. The bootstrap re-estimates $\hat\rho_i$ in each draw and so reproduces $\gamma_{NT}$. A plug-in correction for $\gamma_{NT}$ is possible (it requires $\partial_\rho W^i$, which can be obtained by numerical differentiation), but we do not pursue it.
+\end{remark}
+
+The proof (Appendix~\ref{app:null}) has five steps. (1) By the identity \eqref{eq:identity}, $\hat\sigma_i d_{it}=\sum_sC^i_{ts}\xi_{is}$ with
+\begin{equation}\label{eq:xi}
+\xi_{is}=\varepsilon_{is}-(\hat\rho_i-\rho_i)'E_{i,s-1}-b_i'\hat\rho_i(L)\eta_s,\qquad \eta_s=\hat F_s-H'F_s,\quad b_i=H^{-1}\lambda_{i0},
+\end{equation}
+so $\hat M$ is a quadratic form in innovations plus two estimation-error terms. (2) The kernel matrices are replaced by their limits:
+\begin{equation}\label{eq:W0}
+W^i_{sr}=W^i_{0,sr}\{1+\Op((Th)^{-1/2}\log T)\},\qquad W^i_{0,sr}=\frac1T\Big[\frac{\bar k_{sr}}{h}-1\Big]\,z_{0,is}'\Sigma_{z,i}^{-1}z_{0,ir},
+\end{equation}
+with $z_{0,is}=\rho_i(L)H'F_s$. Because $z_{0,is}$ depends only on $F_s,\dots,F_{s-p}$, the off-diagonal form $U_0=\sum_r Y_r$, $Y_r=2\sum_i\sum_{s<r}W^i_{0,sr}v_{is}v_{ir}$, is a sum of martingale differences with respect to $\mathcal F_{NT,r-1}$. (3) A martingale CLT \citep[Corollary~3.1]{HallHeyde1980}, applied conditionally on the factor path, gives $U_0/V_{NT}^{1/2}\to_dN(0,1)$ (Lemma~\ref{lem:clt}). Replacing the estimated kernel weights by $W_0$ leaves the term $\gamma_{NT}$ (Lemma~\ref{lem:weights}). (4) The AR-estimation term in \eqref{eq:xi} contributes, to first order, $-\sigma_i^2\tr(W^iP^i_E)$ to the mean of $\hat M$, and residualization contributes $-\sigma_i^2\sum_sW^i_{ss}\pi^i_s$ to the mean of the diagonal; both are $\Op(N/(Th))$ and are estimated consistently by the two terms of $\hat B$ (Lemma~\ref{lem:center}). Their remaining fluctuations are $\Op((N/T^2h)^{1/2}T^{-1/2})$. (5) The factor-estimation term is $\Op(h^{-1})$ in total, i.e.\ $\Op((Nh)^{-1/2})$ relative to $V_{NT}^{1/2}$; its component linear in $F$ is annihilated by $C^i$, and the remaining ``own-noise'' component (the contribution of $e_{it}$ to $\hat F_t$ through its own weight) creates a bias of the same relative order (Lemma~\ref{lem:factor}).
+
+\subsection{Small cross sections}\label{sec:smallN}\label{rem:smallN}
+
+Step (5) shows that the accuracy of the normal approximation is governed by $(Nh)^{-1/2}$, the relative order of the factor-estimation terms. In the small-$N$ design of Section~\ref{sec:mc} ($N=20$, $T=200$, $h\approx0.33$) and in the Treasury panels ($N\in\{8,17\}$), $(Nh)^{-1/2}$ is between 0.4 and 0.6, so these terms are not negligible. Two of them matter.
+\begin{itemize}[itemsep=1pt,leftmargin=*]
+\item \emph{The own-noise term.} Series $i$ enters $\hat F_t$ with weight of order $N^{-1}$, so its own innovation is correlated with the regressor $z_{it}$. Its effect cancels between the local and global fits when the innovation variance is constant over time, but not when the variance of a given series changes over time.
+\item \emph{The estimation error in $\hat G$.} It is of order $\delta_{NT}^{-1}$ and enters the statistic through the quadratic and cross terms of Lemma~\ref{lem:factor}.
+\end{itemize}
+We do not have a fixed-$N$ theory. With $N$ fixed, $\hat F_t=\hat GX_t$ is a fixed linear combination of the data in the limit, and under $H_0$ with time-invariant innovation covariances the population GLS projection of $\tilde X_{it}$ on $z_{it}$ still has constant coefficients. The test therefore still tests the right hypothesis, but its null distribution is no longer the one in Theorem~\ref{thm:null}. The wild sieve bootstrap recomputes the factor step in every draw and so reproduces these terms at the actual $N$; we recommend it for small $N$. The simulations support this recommendation (Table~\ref{tab:size}, small-$N$ rows). The exception is innovation variances that change over time differently across series. There the own-noise term moves the pseudo-true projection coefficients even under $H_0$, and a leave-one-out version of the factor step (Appendix~\ref{app:impl}) is a natural robustness check.
+
+
+\subsection{Local power and consistency}
+
+Consider, as in \citet{SuWang2017}, the local alternatives
+\[
+H_1(a_{NT}):\ \lambda_{it}=\lambda_{i0}+a_{NT}\,g_i(t/T),\qquad \int_0^1g_i(u)\,du=0,
+\]
+with $g_i$ piecewise Lipschitz with finitely many discontinuities.
+
+\begin{theorem}[Local power]\label{thm:local}
+Under Assumptions~\ref{ass:sw}--\ref{ass:rate} and $H_1(a_{NT})$ with $a_{NT}=T^{-1/2}N^{-1/4}h^{-1/4}$, $\hat J\to_dN(\mu,1)$, where
+\[
+\mu=\lim_{N\to\infty}\frac{N^{-1}\sum_{i=1}^N\sigma_i^{-2}\int_0^1g_i(u)'\,\Sigma^{\rho}_{F,i}\,g_i(u)\,du}{\big(\lim\,(h/N)V_{NT}\big)^{1/2}},\qquad \Sigma^{\rho}_{F,i}=\E\big[\rho_i(L)F_t\,(\rho_i(L)F_t)'\big].
+\]
+\end{theorem}
+
+The rate is the same as for Su and Wang's test; what changes is the noncentrality. For the original test under \iid\ errors the corresponding signal-to-noise ratio involves $\Sigma_F/\Var(e_{it})$; for the GLS test it involves $\Sigma^{\rho}_{F,i}/\Var(\varepsilon_{it})$. With an AR(1) error with coefficient $\rho$ and a scalar AR(1) factor with coefficient $\phi$,
+\[
+\frac{\Sigma^{\rho}_{F}/\sigma_\varepsilon^2}{\Sigma_F/\sigma_e^2}=\frac{1+\rho^2-2\rho\phi}{1-\rho^2}.
+\]
+GLS gains power when the factor is less persistent than the error ($\phi<\rho$) and loses power when it is more persistent ($\phi>\rho$): quasi-differencing a near-unit-root level factor leaves little variation with which to identify its loading. Of course, under serial correlation the original test has no valid size, so the comparison is between a valid test and an invalid one; but the formula explains the power patterns in Section~\ref{sec:mc}.
+
+\begin{theorem}[Consistency]\label{thm:consistency}
+Suppose that under a fixed alternative the BT factors converge to a pseudo-true factor process and that the population counterpart of $(NT)^{-1}\hat M$ is bounded away from zero (Su and Wang's Assumption A.9, stated for the quasi-differenced equations). Then $\hat J$ diverges at rate $TN^{1/2}h^{1/2}$ and $P(\hat J>c_{NT})\to1$ for any nonstochastic $c_{NT}=o(TN^{1/2}h^{1/2})$.
+\end{theorem}
+
+\subsection{Bootstrap validity}
+
+\begin{theorem}[Wild sieve bootstrap]\label{thm:boot}
+Let $P^*$ denote the bootstrap probability conditional on the data. Under $H_0$ or $H_1(a_{NT})$, Assumptions~\ref{ass:sw}--\ref{ass:rate}, and $\max_{i}T^{-1}\sum_t|\hat u_{it}|^{8+4\delta}=\Op(1)$,
+\[
+\sup_{x\in\R}\big|P^*(\hat J^*\le x)-\Phi(x)\big|\to_P0 .
+\]
+Under a fixed alternative satisfying the conditions of Theorem~\ref{thm:consistency}, $\hat J^*=\Op^*(1)$ while $\hat J\to\infty$, so the bootstrap test is consistent.
+\end{theorem}
+
+The bootstrap world satisfies the assumptions of Theorem~\ref{thm:null} with probability approaching one: $u^*_{it}=\hat u_{it}w_t$ is an m.d.s.\ with respect to the bootstrap filtration because $w_t$ is independent and mean zero; its conditional covariance $\hat u_t\hat u_t'$ reproduces the cross-sectional dependence and any time pattern in the variances; the AR polynomial $\hat\rho_i(z)$ satisfies the root condition with probability approaching one; and the common component $\check\lambda_i'\hat F_t$ has constant loadings by construction. The argument of Theorem~\ref{thm:null} then applies conditionally (Appendix~\ref{app:boot}). We do not claim an asymptotic refinement. The practical motivation for the bootstrap is different: it recomputes the factor step in every draw and therefore reproduces the $(Nh)^{-1/2}$ factor-estimation terms of Section~\ref{sec:smallN} at the actual $N$.

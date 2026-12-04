@@ -1,0 +1,31 @@
+\begin{table}[t]\centering\small
+\begin{threeparttable}
+\caption{Theorem~\ref{prop:sw} in simulations, and Su and Wang's own bootstrap}\label{tab:prop1}
+\begin{tabular}{lrrrrrr}
+\toprule
+\multicolumn{7}{l}{\emph{Panel A. Su--Wang statistic with autocorrelated vs.\ serially uncorrelated factors}}\\
+ & & \multicolumn{2}{c}{AR factors} & \multicolumn{3}{c}{\iid\ factors ($\vartheta=0$)} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Errors & $N=T$ & mean $\hat J_{SW}$ & SW rej. & mean $\hat J_{SW}$ & SW rej. & $\hat J$ rej. \\
+\midrule
+\iid & 100 & 1.16 & 35.4 & 1.27 & 37.0 & 7.0 \\
+\iid & 200 & 0.10 & 12.4 & 0.31 & 13.7 & 5.3 \\
+AR(1), $\rho=0.6$ & 100 & 11.90 & 100.0 & 3.52 & 84.0 & 3.0 \\
+AR(1), $\rho=0.6$ & 200 & 12.94 & 100.0 & 2.15 & 62.3 & 3.0 \\
+AR(1), $\rho=0.9$ & 100 & 40.15 & 100.0 & 23.98 & 100.0 & 0.0 \\
+AR(1), $\rho=0.9$ & 200 & 36.35 & 100.0 & 16.10 & 100.0 & 1.0 \\
+\midrule
+\multicolumn{7}{l}{\emph{Panel B. Bootstrap tests, $N=T=100$}}\\
+ & SW $N(0,1)$ & \multicolumn{2}{c}{SW bootstrap} & \multicolumn{2}{c}{$\hat J$ bootstrap} & \\
+ & 5\% & 5\% & 1\% & 5\% & 1\% & \\
+\midrule
+\iid & 35.1 & 2.2 & 0.4 & 5.0 & 1.4 & \\
+AR(1), $\rho=0.3$ & 99.7 & 88.7 & 64.3 & 5.4 & 0.9 & \\
+AR(1), $\rho=0.6$ & 100.0 & 100.0 & 99.9 & 5.3 & 0.9 & \\
+Heterog.\ AR & 99.9 & 98.1 & 94.4 & 5.6 & 1.0 & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Notes: Panel A: rejection rates (\%) at 5\% with $N(0,1)$ critical values; ``\iid\ factors'' sets $\Gamma_F(\ell)=0$ for $\ell\ge1$, so the divergent term of Theorem~\ref{prop:sw} vanishes; 300 replications (500 for AR factors). Panel B: Su and Wang's Gaussian bootstrap (their Section 4.6), which draws errors independently over time, and the wild sieve bootstrap of Section~\ref{sec:boot}; warp-speed method; 1000 (SW) and 2000 ($\hat J$) replications.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

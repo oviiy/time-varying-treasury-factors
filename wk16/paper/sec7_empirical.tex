@@ -1,0 +1,32 @@
+\section{Empirical application: the Treasury yield curve}\label{sec:empirical}
+
+\AIbox{AI-drafted from the wk15 empirical results (all numbers computed by \texttt{empirical15.py}). Writing notes: per the advisor, this section is an illustration, not the focus; keep it short. Consider adding a macro panel (FRED-MD, as in PSY) as a second illustration.}
+
+Three factors, usually labelled level, slope and curvature, explain almost all of the cross-sectional variation in Treasury yields \citep{LittermanScheinkman1991}, and dynamic Nelson--Siegel models fix their loadings as smooth functions of maturity \citep{DieboldLi2006}. Whether these loadings are stable over long samples, which span very different monetary policy regimes, is an old question; parametric models with time-varying decay parameters \citep{KoopmanMalleeVanderWel2010} suggest they are not. The Su--Wang test is a natural nonparametric tool for this question, but yield-curve residuals are strongly autocorrelated, which is exactly the situation in which it fails.
+
+\paragraph{Data.} We use four monthly panels: JKV17, the unsmoothed Fama--Bliss zero-coupon yields at 17 maturities between 3 months and 10 years, 1970--2009 \citep{FamaBliss1987,JungbackerKoopmanVanderWel2014}; CMT8, Federal Reserve H.15 constant-maturity yields at 3 and 6 months and 1, 2, 3, 5, 7 and 10 years, 1982--2026; Tsy8, the U.S.\ Treasury par yield curve at the same maturities, 1990--2026; and GSW17, the \citet{GSW2007} Svensson zero-coupon curve at 1--10 years combined with 3- and 6-month constant-maturity yields (9 months interpolated), 1981--2026. GSW17 is a fitted smooth curve, so its idiosyncratic components are fitting errors of a six-parameter function rather than measurement errors; we treat it as auxiliary evidence. Each maturity is demeaned and standardized within each sample. The test uses the pre-specified settings of Section~\ref{sec:boot} ($h=2h_{\rm RoT}$, pooled AIC with $\bar p=6$, $B=999$). Given the simulation evidence on misspecified error dynamics and on the $N=8$ panels, we call a rejection \emph{robust} if $p<0.01$, and we report both $R=3$ and $R=4$, because an omitted fourth factor \citep[e.g.\ the hidden factor of][]{Duffee2011} would look like loading instability with $R=3$.
+
+\RESbox{Table~\ref{tab:emp} (computed; includes the PSY test, new in wk16) and Figure~\ref{fig:emp}.}
+
+\input{tables/emp}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.9\linewidth]{figures/fig_empirical.png}
+\caption{Bootstrap $p$-values of the GLS test and $p$-values of the PSY test, $R=3$.}\label{fig:emp}
+\end{figure}
+
+\paragraph{The PSY test.} The robust test of \citet{PengSuYan2025} rejects with $R=3$ in most samples that include the 1990s, including JKV17 1990--2009 ($p<0.001$), but rarely with $R=4$. In the calibrated designs of Table~\ref{tab:yield}, PSY over-rejects heavily when the idiosyncratic components are very persistent or contain measurement error (27--59\%), and its power against loading shifts is low. Its rejections on these panels are therefore hard to interpret.
+
+\paragraph{The original test.} The Su--Wang statistic (Table~\ref{tab:emp}) ranges from 13 to 166 across samples and is above 30 in all but one. Taken at face value, it rejects constant loadings everywhere, for $R=3$ and $R=4$. But the median first-order autocorrelation of the three-factor residuals is between 0.45 and 0.84, and the level factor is close to a unit root, so Theorem~\ref{prop:sw} predicts statistics of exactly this size under the null; in the yield-calibrated simulations, the original test rejects a true null in essentially every replication. The rejections are uninformative.
+
+\paragraph{The GLS test.} The robust test gives a differentiated picture.
+\begin{enumerate}[itemsep=2pt]
+\item \emph{Samples that span the Volcker disinflation reject robustly.} For JKV17 1970--2009, CMT8 1982--2007 and GSW17 1982--2007, $p\le0.007$ for both $R=3$ and $R=4$, and Table~\ref{tab:emp_sens} shows that this holds for every lag rule and bandwidth. With 17 maturities, where the bootstrap size is most reliable, rejection with $R=4$ also rules out the simplest omitted-factor explanation.
+\item \emph{2010--2026 rejects with $R=3$} ($p=0.001$ in Tsy8 and GSW17). This period contains seven years at the zero lower bound, when short yields barely move; with $R=4$, GSW17 still rejects ($p=0.001$) but Tsy8 does not ($p=0.12$). A change in the short-end loadings at the lower bound, rather than a smooth drift, is the most plausible reading.
+\item \emph{Within 1990--2009 the evidence is not robust.} JKV17 does not reject ($p=0.20$ with $R=3$, $0.39$ with $R=4$; 0.14--0.40 across bandwidths and AIC rules). The two 8-maturity panels, which coincide over this period, reject only at the 5\% level with $R=3$ ($p=0.025$--$0.029$) and not with $R=4$ ($p\approx0.11$); in the simulations, $N=8$ panels have the largest size distortion when volatility changes differently across maturities. GSW17 gives $p=0.069$ with $R=3$ but $0.006$ with $R=4$. The BIC rule selects one or two lags and produces small $p$-values throughout, but under-fitting the AR order leaves serial correlation in the innovations and generates spurious rejections in simulations, so we do not count it as evidence. Ending the sample in 2007, before the financial crisis, gives $p=0.003$ for Tsy8 with $R=3$, so even the 8-maturity evidence depends on the sample end.
+\item \emph{1970--1989} is borderline: $p=0.011$--$0.012$ for JKV17 with $R=3$ and $R=4$ in the main specification and 0.004--0.054 across the alternatives.
+\end{enumerate}
+
+In short, the three-factor loadings of the Treasury curve are not constant over samples that cross monetary regimes, but within the Great Moderation period the apparent instability found by the original test is an artifact of serial correlation. Since the robust test has power of about 40--65\% against a mid-sample loading shift of half the calibrated size (Table~\ref{tab:yield}), the absence of rejection within 1990--2009 should not be read as proof that the loadings were constant.
+
+\input{tables/emp_sens}

@@ -1,0 +1,62 @@
+\section{Monte Carlo simulations}\label{sec:mc}
+
+\AIbox{AI-drafted text around computed tables. Writing notes: per the advisor, the designs follow \citet[Section~5]{SuWang2017} exactly (DGPs 1--6, same factors, loadings and sample sizes) except for the idiosyncratic errors; one small-$N$ case is added because the empirical $N$ is small; PSY (2025) is reported in the same tables as Su--Wang and our test. Numbers quoted in the text must be re-checked against the tables after the last simulation runs.}
+
+\subsection{Designs}
+
+The data are generated as in Su and Wang's DGPs 1--6: $R=2$ factors $F_{1t}=0.6F_{1,t-1}+u_{1t}$ and $F_{2t}=0.3F_{2,t-1}+u_{2t}$ with unit variance, loadings drawn once and held fixed across replications. Under the null, $\lambda_{i0}\sim N(0,I_2)$. Under the alternatives we use Su and Wang's DGP 4 (a break of size $b$ in all loadings at $T/2$), DGP 5 (multiple breaks) and DGP 6 (a smooth logistic change in the second loading), with smaller values of $b$ than in their paper, where every test rejects in every replication.
+
+We replace Su and Wang's \iid, heteroskedastic and cross-sectionally dependent errors by nine error processes, scaled so that $\Var(e_{it})=1$ (or $\sigma_i^2\sim U(0.5,1.5)$ where indicated): \iid; AR(1) with $\rho\in\{0.3,0.6,0.9\}$; heterogeneous AR(1) with $\rho_i\sim U(0,0.8)$ and $\sigma_i\sim U(0.5,1.5)$ (the analogue of their DGP 2); AR(0.6) with Toeplitz cross-sectional correlation $0.5^{|i-j|}$ in the innovations (the analogue of their DGP 3); AR(2) with coefficients $(0.5,0.2)$; AR(0.6) with GARCH(1,1) innovations; and ARMA(1,1) with coefficients $(0.6,0.3)$, which a finite AR only approximates.
+
+The sample sizes are Su and Wang's $(N,T)\in\{100,200\}^2$ plus one small-$N$ case, $(N,T)=(20,200)$, which is close to the cross-section of the Treasury panels in Section~\ref{sec:empirical}.
+
+We compare three tests:
+\begin{itemize}[itemsep=1pt]
+\item \textbf{SW}: Su and Wang's statistic with $N(0,1)$ critical values and their rule-of-thumb bandwidth $h_{\rm RoT}=(2.35/\sqrt{12})T^{-1/5}N^{-1/10}$;
+\item \textbf{PSY}: the residual-based test of \citet{PengSuYan2025} with $N(0,1)$ critical values;
+\item \textbf{$\hat J$}: our test with $h=2h_{\rm RoT}$ and AR order chosen by the pooled AIC ($\bar p=6$), with $N(0,1)$ critical values and with the wild sieve bootstrap.
+\end{itemize}
+Bootstrap rejection rates are computed with the warp-speed method of \citet{GiacominiPolitisWhite2013}, which makes 1000--2000 replications per cell affordable. Appendix~\ref{app:tables} reports two further competitors (the pooled break test of \citet{BreitungEickmeier2011} and the Su--Wang statistic on prewhitened data), comparisons at equal bandwidths, designs calibrated to the Treasury panels, and a grid over factor and error persistence.
+
+\subsection{Size}
+
+\RESbox{Table~\ref{tab:size} and Figure~\ref{fig:size}.}
+
+\input{tables/size}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig_size.png}
+\caption{Size at the 5\% level, $N=T=200$. Dashed line: nominal level.}\label{fig:size}
+\end{figure}
+
+Table~\ref{tab:size} has four findings.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{SW.} The Su--Wang test rejects a true null in essentially every replication once the errors are autocorrelated, for every sample size, as Theorem~\ref{prop:sw} predicts; under \iid\ errors its $N(0,1)$ version also over-rejects, which is why Su and Wang recommend a bootstrap. Their bootstrap, which draws errors independently over time, does not repair the problem (Table~\ref{tab:prop1}, Panel B).
+\item \emph{PSY.} The robust test of \citet{PengSuYan2025} is conservative under \iid\ and mildly autocorrelated errors, close to nominal under AR(0.6), and over-rejects under very persistent errors (AR(0.9)) and AR(2) errors.
+\item \emph{$\hat J$ with $N(0,1)$ critical values} has size close to 5\% in all designs with AR, heterogeneous AR, cross-sectionally dependent and GARCH errors, and is conservative under AR(0.9) and ARMA errors at $T=100$. Its Monte Carlo mean is slightly negative, as Remark~\ref{rem:bias} predicts.
+\item \emph{$\hat J$ with the bootstrap} has size close to the nominal level at both 5\% and 1\% in every design, including the small-$N$ case.
+\end{enumerate}
+
+\subsection{Power}
+
+\RESbox{Table~\ref{tab:power} and Figure~\ref{fig:power}.}
+
+\input{tables/power}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig_power.png}
+\caption{Size-adjusted power with AR(0.6) errors. Left: $N=T=100$. Right: small-$N$ case.}\label{fig:power}
+\end{figure}
+
+Table~\ref{tab:power} reports size-adjusted power, which makes the tests comparable even though SW is not size-controlled. Three patterns emerge.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item Against breaks (DGPs 4 and 5) with autocorrelated errors, $\hat J$ is the most powerful test. SW's statistic is dominated by a serial-correlation bias that varies from sample to sample by more than the signal, and PSY's power is low because the cross-sectional average of the residuals carries little signal when the factors have mean zero (Section~\ref{sec:psy}).
+\item With AR(0.6) errors the power of $\hat J$ is often higher than with \iid\ errors. This is the GLS efficiency gain of Theorem~\ref{thm:local}: the errors are more persistent than the factors.
+\item Against the smooth change of DGP 6 with \iid\ errors, SW is more powerful than $\hat J$: Su and Wang's local principal components re-estimate the factors in each window, while our comparison conditions on global factors. This advantage cannot be used in practice under serial correlation, because SW has no valid critical value there.
+\end{enumerate}
+
+\subsection{Theorem~\ref{prop:sw} in simulations}
+
+\input{tables/prop1}
+
+Panel A of Table~\ref{tab:prop1} repeats three designs with serially uncorrelated factors, so that $\vartheta=0$ in Theorem~\ref{prop:sw}. The mean of the Su--Wang statistic falls sharply relative to the designs with autocorrelated factors, as the theorem predicts; lower-order distortions remain in finite samples.

@@ -1,0 +1,49 @@
+\section{The Su--Wang test under serial correlation}\label{sec:sw}
+
+\AIbox{AI-drafted review of \citet{SuWang2017} and \citet{PengSuYan2025}, and an AI-generated theorem. Writing notes: (1) re-derive the SW statistic in your own notation from SW Section~3 (eqs.~(3.1)--(3.6)) and Theorem~4.1; (2) Theorem~\ref{prop:sw} is the advisor's first required result (``size $\to1$''); its proof (Appendix~\ref{app:sw}) keeps SW's remainder as a high-level condition, which must be checked; (3) describe PSY from their Section~2 and Theorem~3 in your own words.}
+
+\subsection{The Su--Wang statistic}
+
+Let $\bar K(u)=\int K(v)K(u-v)\,dv$ be the two-fold convolution of the Epanechnikov kernel $K$, $\kappa_2=\int_{-2}^{2}\bar K(u)^2du$, and $\bar k_{sr}=\bar K((s-r)/(Th))$. \citet{SuWang2017} estimate the loadings at each date $t$ by local principal components on the kernel-weighted panel $\{k_{h,st}^{1/2}X_{is}\}$, and the constant loadings by global principal components. Their statistic is the average squared distance between the local and global estimates of the common component,
+\[
+\hat M_{SW}=\frac1{NT}\sum_{i=1}^N\sum_{t=1}^T\big(\hat\lambda_{it}'\hat F_t-\tilde\lambda_i'\tilde F_t\big)^2,
+\]
+centred by an estimate $\hat B_{NT}$ of its mean, which involves only the squared residuals $\hat e_{is}^2$, and scaled by an estimate $\hat V_{1NT}$ of the variance of the leading degenerate $U$-statistic. Under their Assumption A.7(i) (m.d.s.\ errors), $\hat J_{NT}=(TN^{1/2}h^{1/2}\hat M_{SW}-\hat B_{NT})/\hat V_{1NT}^{1/2}\to_dN(0,1)$ under $H_0$ \citep[Theorem~4.1]{SuWang2017}, and they recommend a Gaussian bootstrap that draws errors independently over time (their Section~4.6).
+
+\subsection{Size distortion}
+
+Su and Wang show that under their assumptions, $TN^{1/2}h^{1/2}\hat M_{SW}-B_{NT}=\sum_{s=2}^TZ_{NT,s}+\op(1)$ with
+\[
+Z_{NT,s}=\frac{2}{TN^{1/2}h^{1/2}}\sum_{r<s}\sum_{i=1}^N\bar k_{sr}\,F_s'H_0\bar\Sigma_FH_0'F_r\,e_{is}e_{ir},
+\]
+a martingale difference array when $e_{it}$ is an m.d.s. When the errors are serially correlated, $\E(e_{is}e_{ir})=\gamma_i(s-r)\neq0$, and if $F$ is also autocorrelated the summands no longer have mean zero.
+
+\begin{theorem}[The Su--Wang test under serial correlation]\label{prop:sw}
+Let Assumptions~\ref{ass:sw} and~\ref{ass:err} hold, with $\{F_t\}$ independent of $\{e_{it}\}$, factor autocovariances $\Gamma_F(\ell)=\E(F_{t+\ell}F_t')$ and error autocovariances $\gamma_i(\ell)=\E(e_{it}e_{i,t-\ell})$. Suppose that the remainder in Su and Wang's expansion of $TN^{1/2}h^{1/2}\hat M_{SW}-\hat B_{NT}$ is $\op\big((N/h)^{1/2}\big)$. Define
+\[
+\vartheta_N=\frac1N\sum_{i=1}^N\sum_{\ell=1}^\infty\tr\big(H_0\bar\Sigma_FH_0'\,\Gamma_F(\ell)\big)\gamma_i(\ell),\qquad
+\nu_N=2\bar K(0)^2\sum_{\ell\neq0}\E\big[(F_s'H_0\bar\Sigma_FH_0'F_{s-\ell})^2\big]\bar\gamma(\ell)^2,
+\]
+with $\bar\gamma(\ell)=N^{-1}\sum_i\gamma_i(\ell)$, and suppose $\vartheta_N\to\vartheta\neq0$, $\nu_N\to\nu$. Then
+\[
+\text{(i)}\ \ (h/N)^{1/2}\big(TN^{1/2}h^{1/2}\hat M_{SW}-\hat B_{NT}\big)\to_P2\bar K(0)\vartheta;\qquad
+\text{(ii)}\ \ \hat V_{1NT}=V_1+\frac{N}{Th}\,\nu+\op\big(1+\tfrac{N}{Th}\big).
+\]
+Consequently $\hat J_{NT}$ diverges at rate $(N/h)^{1/2}(1+N/(Th))^{-1/2}=\min\{T^{1/2},(N/h)^{1/2}\}$ up to constants; under Su and Wang's rate condition $Th/N\to0$, $T^{-1/2}\hat J_{NT}\to_P2\bar K(0)\vartheta/\nu^{1/2}$. If $\vartheta>0$, in particular if the factors and the errors are positively autocorrelated, $\hat J_{NT}\to+\infty$ in probability under $H_0$.
+\end{theorem}
+
+\begin{corollary}[Size of the Su--Wang test tends to one]\label{cor:size}
+Under the conditions of Theorem~\ref{prop:sw} with $\vartheta>0$, for every nominal level $\alpha\in(0,1)$, $P\big(\hat J_{NT}>z_{1-\alpha}\mid H_0\big)\to1$. The same holds for Su and Wang's bootstrap test, whose bootstrap statistic is $O_P(1)$ because the bootstrap errors are independent over time.
+\end{corollary}
+
+
+The theorem identifies the mechanism. The bias correction $\hat B_{NT}$ uses squared residuals only, i.e.\ the variance of $e_{it}$; with serial correlation the kernel-smoothed local estimator has variance proportional to the long-run variance instead, and the difference, weighted by the autocorrelation of the factors, accumulates over the $N$ series and the $Th$ observations in each window. Serial correlation also inflates the variance estimator, because $\E(\hat e_r'\hat e_s)\approx N\bar\gamma(r-s)\neq0$ for nearby dates, but only to order $N/(Th)$, which is not enough to offset the mean shift. The divergent term vanishes if the factors are serially uncorrelated ($\Gamma_F(\ell)=0$ for $\ell\ge1$). Lower-order distortions remain in that case and are sizeable in finite samples, but they shrink as $N$ and $T$ grow (Table~\ref{tab:prop1}). The distortion is largest when both factors and errors are persistent, the typical situation for yields. The proof (Appendix~\ref{app:sw}) computes $\E\sum_sZ_{NT,s}$; the high-level remainder condition is the one part of Su and Wang's expansion that we do not re-derive under serial correlation.
+
+
+\subsection{Robustifying instead of modelling: the Peng--Su--Yan test}\label{sec:psy}
+
+\citet{PengSuYan2025} propose a residual-based test of the same null hypothesis that is robust to serial correlation of unknown form. It uses only the global principal-component residuals $\hat e_{it}$. Its statistic is a kernel-weighted quadratic form in the residuals at nearby dates, summed over all pairs of series,
+\[
+\hat L=\frac1{T^2N^2}\sum_{i,j=1}^N\sum_{s,t}K_h(s-t)\,\hat e_{is}\hat e_{jt}=\frac1{T^2}\sum_{s,t}K_h(s-t)\,\bar e_s\bar e_t,\qquad \bar e_t=\frac1N\sum_i\hat e_{it},
+\]
+which is centred and scaled with a Bartlett-kernel long-run variance of the residuals, so that the standardized statistic is $N(0,1)$ under $H_0$ whether or not the errors are serially correlated. Under $H_1$ the global residuals contain $(\lambda_{it}-\lambda_{i0})'F_t$, whose cross-sectional average is smoothed by the kernel. Two features matter for our comparison. First, the test does not model the dependence; it pays for robustness through the long-run variance, which grows with the persistence of the errors. Second, its fastest local power is achieved when the factors have a nonzero mean; with demeaned data the signal in $\bar e_t$ is a kernel average of $(\bar\lambda_t-\bar\lambda_0)'F_t$, which is small when $\E F_t=0$ \citep[Theorem~3 and Proposition~2]{PengSuYan2025}. PSY also show by simulation that the Su--Wang test and the test of \citet{FuHongWang2023} over-reject under AR errors. Our test takes the opposite route: it models the persistence with a finite-order AR and whitens the data by GLS before applying Su and Wang's local-versus-global comparison. This makes it efficient when the AR model is adequate (Theorem~\ref{thm:local}), at the cost of over-rejection when it is not (Section~\ref{sec:mc}). We include the PSY test in all Monte Carlo tables.

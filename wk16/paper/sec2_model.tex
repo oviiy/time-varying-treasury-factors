@@ -1,0 +1,50 @@
+\section{Model, hypotheses and assumptions}\label{sec:model}
+
+\AIbox{Model and assumptions follow \citet[Sections 2--4]{SuWang2017} verbatim except for the error assumption (Assumption~\ref{ass:err}), which is the AR model of \citet{BreitungTenhofen2011}. Writing notes: state SW's A.1--A.7 explicitly in the final version (here they are cited); explain why (v) (factors independent of innovations) is needed only for the proofs.}
+
+\subsection{Model and hypotheses}
+
+We use the time-varying factor model of \citet{SuWang2017}:
+\begin{equation}\label{eq:model}
+X_{it}=\lambda_{it}'F_t+e_{it},\qquad \lambda_{it}=\lambda_i(t/T),\qquad i=1,\dots,N,\ t=1,\dots,T,
+\end{equation}
+where $F_t\in\R^R$ are latent factors, $\lambda_i(\cdot):[0,1]\to\R^R$ are nonrandom loading functions and $e_{it}$ are idiosyncratic errors. The number of factors $R$ is known (or consistently estimated; see Remark~\ref{rem:rank}). The hypotheses are
+\[
+H_0:\ \lambda_{it}=\lambda_{i0}\ \text{for all } i,t \qquad\text{versus}\qquad H_1:\ \lambda_{it}\neq\lambda_{i0}\ \text{for some } i \text{ and a set of } t \text{ of positive measure},
+\]
+and, as in Su and Wang, $\lambda_i(\cdot)$ may be piecewise smooth under $H_1$, so that both breaks and smooth changes are covered.
+
+The only change relative to \citet{SuWang2017} concerns the time-series behaviour of $e_{it}$. Instead of their m.d.s.\ condition we assume
+\begin{equation}\label{eq:ar}
+\rho_i(L)e_{it}=\varepsilon_{it},\qquad \rho_i(L)=1-\rho_{i1}L-\dots-\rho_{ip}L^p,
+\end{equation}
+with series-specific coefficients and m.d.s.\ innovations $\varepsilon_{it}$. Applying $\rho_i(L)$ to \eqref{eq:model} gives the quasi-differenced equation
+\begin{equation}\label{eq:qd}
+\rho_i(L)X_{it}=\lambda_{i0}'\,\rho_i(L)F_t+\varepsilon_{it}\quad\text{under }H_0,
+\end{equation}
+in which the regressors $z_{it}\equiv\rho_i(L)F_t$ are series-specific but the coefficient is still constant, and the error is an m.d.s. This is the observation that underlies \citet{BreitungTenhofen2011}'s GLS estimator and our test. Under $H_1$, $\rho_i(L)[\lambda_{it}'F_t]=\lambda_{it}'z_{it}+\sum_{j}\rho_{ij}(\lambda_{it}-\lambda_{i,t-j})'F_{t-j}$; the second term is $O(T^{-1})$ for smooth changes and nonzero only at $p$ dates for a break, so local loadings in the quasi-differenced equation still identify $\lambda_i(\cdot)$.
+
+\subsection{Assumptions}
+
+Let $\mathcal F_{NT,t}=\sigma(F_{t+1},F_t,\dots;\varepsilon_t,\varepsilon_{t-1},\dots)$ with $\varepsilon_t=(\varepsilon_{1t},\dots,\varepsilon_{Nt})'$; this is Su and Wang's filtration with $e$ replaced by $\varepsilon$. Let $z_{it}=\rho_i(L)F_t$, $\Sigma_{z,i}=\E(z_{it}z_{it}')$ and $\sigma_i^2=\E(\varepsilon_{it}^2)$.
+
+\begin{assumption}[Su--Wang conditions]\label{ass:sw}
+Assumptions A.1, A.3(i), A.3(ii$^*$) and A.4 of \citet{SuWang2017} hold. (These conditions already allow weak serial dependence in $e_{it}$; see their A.1(v)--(vii).)
+\end{assumption}
+
+\begin{assumption}[Serially correlated errors]\label{ass:err}
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $e_{it}$ satisfies \eqref{eq:ar} with a known upper bound $\bar p$ on the order; the roots of $\rho_i(z)$ lie outside $\{|z|\le1+c\}$ for some $c>0$ and all $i$; $\max_i\sum_j|\rho_{ij}|<\infty$.
+\item The innovations satisfy Su and Wang's Assumption A.7 with $e_{it}$ replaced by $\varepsilon_{it}$: $\E(\varepsilon_{it}\mid\mathcal F_{NT,t-1})=0$; $\{(\varepsilon_{it},F_t)\}$ is strong mixing with the rate in A.7(ii); $\max_{i,t}\|F_t\varepsilon_{it}\|_{8+4\delta}+\|\varepsilon_{it}\|_{8+4\delta}\le C$; and the cross-sectional condition A.7(iv) holds with $F_s$ replaced by $\Sigma_{z,i}^{-1/2}z_{is}$.
+\item $\E(\varepsilon_{it}\varepsilon_{jt}\mid\mathcal F_{NT,t-1})=\sigma_{ij,t}$ may depend on $t$ and on $\mathcal F_{NT,t-1}$; $\min_i\sigma_i^2>0$; $\E\big(\varepsilon_{it}\varepsilon_{i,t-j}\,\varepsilon_{is}^2\big)$-type fourth-order cross moments are absolutely summable in the lag, uniformly in $i$.
+\item $\Sigma_{z,i}$ is positive definite uniformly in $i$, and $\max_i\|T^{-1}\sum_t z_{it}E_{i,t-1}'\|=O_P(T^{-1/2})$, where $E_{i,t-1}=(e_{i,t-1},\dots,e_{i,t-\bar p})'$.
+\item $\{F_t\}$ is independent of $\{\varepsilon_{it}\}$. With $\bar\omega_{ij}=\sup_t\|\sigma_{ij,t}\|_\infty/(\sigma_i\sigma_j)$, $\max_i\sum_j\bar\omega_{ij}\le C$. The fourth-order cumulants of the innovations are summable over cross-sectional indices: $\max_i\sum_{j,k,l}\sup_{t_1,\dots,t_4}|\mathrm{cum}(\varepsilon_{it_1},\varepsilon_{jt_2},\varepsilon_{kt_3},\varepsilon_{lt_4})|\le C$.
+\end{enumerate}
+\end{assumption}
+
+\begin{assumption}[Rates]\label{ass:rate}
+In addition to A.3(ii$^*$) of \citet{SuWang2017} (which implies $Nh\to\infty$), $N/(T^2h)=O(1)$.
+\end{assumption}
+
+Assumption~\ref{ass:err}(i) is the error model of \citet{BreitungTenhofen2011}; (ii) is literally Su and Wang's A.7 imposed on innovations rather than on errors; (iii) allows conditional heteroskedasticity of GARCH type, deterministic variance changes that differ across series, and cross-sectional correlation. Part (iv) excludes feedback from errors to factors at the $\sqrt T$ order. Part (v) is used in the proofs to condition on the factor path. It holds in all our simulation designs. Without it, the conditioning arguments must be replaced by Su and Wang's mixing-and-blocking arguments (Appendix~\ref{app:status}). Assumption~\ref{ass:rate} is mild: Su and Wang already require $Th/N\to0$, so together $Th\ll N\lesssim T^2h$. A sieve version with $p=p_{NT}\to\infty$ (to cover ARMA errors) is possible but not pursued; Section~\ref{sec:mc} reports the finite-sample consequences of approximating ARMA errors by a finite AR.
+

@@ -1,0 +1,28 @@
+\section{Implementation details and design choices}\label{app:impl}
+
+\paragraph{Computation.} For each $i$ the matrices $A_i(t)$, $t=1,\dots,T$, are $R\times R$, and $C^i$ is $T\times T$; $\hat M$, the diagonal of $W^i$ and $\tr(W^iP^i_E)=\|C^i\tilde E_i\|_F^2$ (with $\tilde E_i$ an orthonormal basis of the lagged residuals) cost $O(NT^2R)$; $\hat V$ requires the $T\times T$ matrix $\hat D=\sum_i(C^i\circ\mathbf 1\hat v_i')'(C^i\circ\mathbf 1\hat v_i')$, which costs $O(NT^3)$ but is a single matrix product of an $NT\times T$ matrix with its transpose. One evaluation takes about 0.05\,s for $N=T=100$ and 0.3\,s for $N=T=200$ on one CPU core; a bootstrap test with $B=199$ and early stopping takes a few seconds.
+
+\paragraph{Early stopping.} In the simulations the bootstrap loop stops as soon as the 5\% decision is determined, i.e.\ when $(1+\#\{\hat J^*_b\ge\hat J\})/(B+1)\ge0.05$. The decision is identical to the one with all $B$ draws. In the empirical application all $B=999$ draws are used.
+
+\paragraph{Variants that were tried and not adopted.} The final procedure was selected among several variants on the yield-calibrated designs (wk10--wk14 of the project log). We report them because each failure is informative.
+\begin{enumerate}[itemsep=1pt]
+\item \emph{Original $J$ with a dependent wild bootstrap} \citep{Shao2010}, with a smooth multiplier common to all series: size 19--50\% under AR(0.6) errors. Resampling cannot repair a statistic whose centering and studentization are built for m.d.s.\ errors.
+\item \emph{Quasi-differencing followed by the original Su--Wang $\hat J$}: size is controlled in large-$N$ designs but power is close to zero in the yield designs because the quasi-differenced level factor is nearly white noise.
+\item \emph{A common AR filter for all series}: 12\% size under heterogeneous AR errors.
+\item \emph{PC factors instead of the BT factor step}: with maturity-specific volatility changes, size 26--30\% ($N=17$) and 15\% ($N=8$), against 5--8.5\% with BT factors.
+\item \emph{Full two-way GLS for the factors} \citep[eqs.~(16)--(17)]{BreitungTenhofen2011}: power collapses when $N=8$, because using the factor dynamics in the GLS step absorbs loading changes into the factors.
+\item \emph{Leave-one-series-out factors}, which remove the own-noise term of Lemma~\ref{lem:factor} exactly: size falls from about 15\% to 0--1\% in the $N=8$ volatility-change designs, at a cost of 15--20 percentage points of power. We use it as a robustness check for $N=8$.
+\item \emph{Bootstrap refinements} (Kilian's \citeyearpar{Kilian1998} bias correction of $\hat\rho_i$, re-selecting $\hat p$ in each draw, Gaussian instead of Rademacher multipliers, adding back the factor-space component of the errors): no change in size beyond Monte Carlo error.
+\item \emph{Bootstrap without re-applying the preprocessing}: conservative (size 0.4--3\%) with a 10--30 point loss of raw power; see Section~\ref{sec:boot}.
+\end{enumerate}
+
+\section{Replication}\label{app:repl}
+
+All code is in \texttt{wk15/code/} (Python 3, NumPy, SciPy, pandas). Main entry points:
+\begin{itemize}[itemsep=1pt]
+\item \texttt{bt15.py}: the test (\texttt{test(x, R, B, seed)} returns $\hat J$, the uncorrected $\hat J_0$, $N(0,1)$ and bootstrap $p$-values); \texttt{python bt15.py} checks that $\hat J_0$ coincides with the wk14 implementation to machine precision.
+\item \texttt{swdgp.py}, \texttt{sim15.py}: Su--Wang designs with serially correlated errors (Tables~\ref{tab:size}--\ref{tab:power}).
+\item \texttt{dgp.py}, \texttt{sim\_yield15.py}: yield-calibrated designs; the data and bootstrap seeds are those of wk14, and the statistic $\hat J_0$ reproduces the wk14 values replication by replication (Table~\ref{tab:yield}).
+\item \texttt{empirical15.py}, \texttt{empirical\_data.py}: the application (Tables~\ref{tab:emp}--\ref{tab:emp_sens}).
+\item \texttt{make\_tables15.py}: builds all tables of this paper from \texttt{wk15/results/*.jsonl}.
+\end{itemize}
